@@ -57,6 +57,26 @@ test("renders an accessible Cloud, Local, and Hybrid comparison table", async ()
   assert.match(html, /Pending CAPEX/);
 });
 
+test("keeps the input rail on document scroll and renders searchable long selectors", async () => {
+  const response = await render();
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.equal((html.match(/aria-haspopup="listbox"/g) ?? []).length, 3);
+  assert.match(html, /aria-expanded="false"/);
+
+  const [page, styles] = await Promise.all([
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(page, /function SearchableSelectField/);
+  assert.match(page, /searchCloudOptions: "Search provider, model or API model ID"/);
+  assert.match(page, /searchCloudOptions: "搜索云厂商、模型或 API 模型 ID"/);
+  assert.match(page, /aria-activedescendant/);
+  const railBlock = styles.match(/\.input-rail\s*{([^}]+)}/)?.[1] ?? "";
+  assert.match(railBlock, /position:\s*static/);
+  assert.doesNotMatch(railBlock, /max-height|overflow-y|overscroll-behavior/);
+});
+
 test("keeps CAPEX and provenance guardrails in source", async () => {
   const [catalog, engine, page, packageJson] = await Promise.all([
     readFile(new URL("../app/catalog.ts", import.meta.url), "utf8"),

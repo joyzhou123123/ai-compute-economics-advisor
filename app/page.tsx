@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   cloudOfferings,
   models,
@@ -65,6 +65,12 @@ const copy = {
     configuredContext: "Configured context",
     localProduct: "Local compute product",
     cloudComparator: "Cloud comparator",
+    searchModelOptions: "Search name, provider or model ID",
+    searchCloudOptions: "Search provider, model or API model ID",
+    searchProductOptions: "Search product, GPU or product ID",
+    noModelOptions: "No matching model variants.",
+    noCloudOptions: "No matching cloud models.",
+    noProductOptions: "No matching local products.",
     modelCard: "Model profile",
     computeCard: "Local compute profile",
     cloudCard: "Official cloud rate card",
@@ -331,6 +337,12 @@ const copy = {
     configuredContext: "配置 Context",
     localProduct: "本地计算产品",
     cloudComparator: "云端对比模型",
+    searchModelOptions: "搜索名称、提供方或模型 ID",
+    searchCloudOptions: "搜索云厂商、模型或 API 模型 ID",
+    searchProductOptions: "搜索产品、GPU 或产品 ID",
+    noModelOptions: "没有匹配的模型型号。",
+    noCloudOptions: "没有匹配的云端模型。",
+    noProductOptions: "没有匹配的本地产品。",
     modelCard: "模型概览",
     computeCard: "本地算力概览",
     cloudCard: "官方云端价格卡",
@@ -725,6 +737,206 @@ function SelectField({ label, value, onChange, children }: { label: string; valu
   return <label className="select-field"><span>{label}</span><select value={value} onChange={(event) => onChange(event.target.value)}>{children}</select></label>;
 }
 
+type SearchableSelectOption = {
+  value: string;
+  label: string;
+  meta?: string;
+  searchText?: string;
+};
+
+function filterSearchableOptions(options: SearchableSelectOption[], query: string) {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  if (!normalizedQuery) return options;
+  return options.filter((option) => (
+    `${option.label} ${option.meta ?? ""} ${option.value} ${option.searchText ?? ""}`
+      .toLocaleLowerCase()
+      .includes(normalizedQuery)
+  ));
+}
+
+function SearchableSelectField({
+  label,
+  value,
+  options,
+  onChange,
+  searchPlaceholder,
+  emptyMessage,
+}: {
+  label: string;
+  value: string;
+  options: SearchableSelectOption[];
+  onChange: (value: string) => void;
+  searchPlaceholder: string;
+  emptyMessage: string;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const labelId = useId();
+  const selectedValueId = useId();
+  const listboxId = useId();
+  const selectedOption = options.find((option) => option.value === value) ?? options[0];
+  const filteredOptions = useMemo(() => filterSearchableOptions(options, query), [options, query]);
+
+  const openMenu = (direction: "selected" | "first" | "last" = "selected") => {
+    const selectedIndex = options.findIndex((option) => option.value === value);
+    const nextIndex = direction === "first" ? 0 : direction === "last" ? options.length - 1 : Math.max(0, selectedIndex);
+    setQuery("");
+    setActiveIndex(options.length ? nextIndex : -1);
+    setIsOpen(true);
+  };
+
+  const closeMenu = (restoreTriggerFocus = false) => {
+    setIsOpen(false);
+    setQuery("");
+    setActiveIndex(-1);
+    if (restoreTriggerFocus) requestAnimationFrame(() => triggerRef.current?.focus());
+  };
+
+  const chooseOption = (option: SearchableSelectOption) => {
+    onChange(option.value);
+    closeMenu(true);
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    const closeFromOutside = (event: Event) => {
+      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) closeMenu();
+    };
+    const closeFromEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeMenu(true);
+    };
+    document.addEventListener("pointerdown", closeFromOutside);
+    document.addEventListener("focusin", closeFromOutside);
+    document.addEventListener("keydown", closeFromEscape);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointerdown", closeFromOutside);
+      document.removeEventListener("focusin", closeFromOutside);
+      document.removeEventListener("keydown", closeFromEscape);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || activeIndex < 0) return;
+    rootRef.current
+      ?.querySelector<HTMLElement>(`[data-searchable-option-index="${activeIndex}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, isOpen]);
+
+  const handleSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((current) => filteredOptions.length ? (current + 1 + filteredOptions.length) % filteredOptions.length : -1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((current) => filteredOptions.length ? (current - 1 + filteredOptions.length) % filteredOptions.length : -1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setActiveIndex(filteredOptions.length ? 0 : -1);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setActiveIndex(filteredOptions.length ? filteredOptions.length - 1 : -1);
+    } else if (event.key === "Enter" && activeIndex >= 0 && filteredOptions[activeIndex]) {
+      event.preventDefault();
+      chooseOption(filteredOptions[activeIndex]);
+    }
+  };
+
+  return (
+    <div className="select-field searchable-select-field" ref={rootRef}>
+      <span className="searchable-select-label" id={labelId}>{label}</span>
+      <div className={`searchable-select-shell ${isOpen ? "is-open" : ""}`}>
+        <button
+          className="searchable-select-trigger"
+          ref={triggerRef}
+          type="button"
+          aria-labelledby={`${labelId} ${selectedValueId}`}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? listboxId : undefined}
+          onClick={() => isOpen ? closeMenu() : openMenu()}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              openMenu("first");
+            } else if (event.key === "ArrowUp") {
+              event.preventDefault();
+              openMenu("last");
+            }
+          }}
+        >
+          <span className="searchable-select-trigger-copy">
+            <strong className="searchable-select-value" id={selectedValueId}>{selectedOption?.label ?? value}</strong>
+            {selectedOption?.meta ? <small className="searchable-select-meta">{selectedOption.meta}</small> : null}
+          </span>
+          <span className="searchable-select-chevron" aria-hidden="true">⌄</span>
+        </button>
+        {isOpen ? (
+          <div className="searchable-select-popover">
+            <input
+              className="searchable-select-search"
+              ref={inputRef}
+              type="search"
+              role="combobox"
+              autoComplete="off"
+              spellCheck={false}
+              value={query}
+              aria-label={`${label}: ${searchPlaceholder}`}
+              aria-expanded="true"
+              aria-autocomplete="list"
+              aria-controls={listboxId}
+              aria-activedescendant={activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined}
+              placeholder={searchPlaceholder}
+              onChange={(event) => {
+                const nextQuery = event.target.value;
+                setQuery(nextQuery);
+                setActiveIndex(filterSearchableOptions(options, nextQuery).length ? 0 : -1);
+              }}
+              onKeyDown={handleSearchKeyDown}
+            />
+            <ul className="searchable-select-list" id={listboxId} role="listbox" aria-labelledby={labelId}>
+              {filteredOptions.map((option, index) => (
+                <li
+                  className={`searchable-select-option ${index === activeIndex ? "is-active" : ""} ${option.value === value ? "is-selected" : ""}`}
+                  id={`${listboxId}-option-${index}`}
+                  key={option.value}
+                  role="option"
+                  tabIndex={-1}
+                  aria-selected={option.value === value}
+                  data-searchable-option-index={index}
+                  onPointerMove={() => setActiveIndex(index)}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => chooseOption(option)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      chooseOption(option);
+                    }
+                  }}
+                >
+                  <span className="searchable-select-option-copy">
+                    <strong className="searchable-select-option-label">{option.label}</strong>
+                    {option.meta ? <small className="searchable-select-option-meta">{option.meta}</small> : null}
+                  </span>
+                  {option.value === value ? <span className="searchable-select-check" aria-hidden="true">✓</span> : null}
+                </li>
+              ))}
+            </ul>
+            {!filteredOptions.length ? <p className="searchable-select-empty" role="status">{emptyMessage}</p> : null}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 function NumberField({
   label,
   value,
@@ -787,7 +999,6 @@ export default function Home() {
   useEffect(() => { document.documentElement.lang = language === "zh" ? "zh-CN" : "en"; }, [language]);
 
   const families = useMemo(() => Array.from(new Set(models.map((model) => model.family))), []);
-  const cloudProviderGroups = useMemo(() => Array.from(new Set(cloudOfferings.map((offering) => offering.provider))).map((provider) => ({ provider, offerings: cloudOfferings.filter((offering) => offering.provider === provider) })), []);
   const familyModels = models.filter((model) => model.family === state.family);
   const selectedModel = models.find((model) => model.id === state.modelId) ?? models[0];
   const selectedQuantization = selectedModel.quantizations.find((item) => item.id === state.quantizationId) ?? selectedModel.quantizations[0];
@@ -993,10 +1204,34 @@ export default function Home() {
               <div className="input-card-body">
                 <div className="rail-select-stack">
                   <SelectField label={t.modelFamily} value={state.family} onChange={changeFamily}>{families.map((family) => <option key={family} value={family}>{family}</option>)}</SelectField>
-                  <SelectField label={t.variant} value={state.modelId} onChange={changeModel}>{familyModels.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</SelectField>
+                  <SearchableSelectField
+                    label={t.variant}
+                    value={state.modelId}
+                    onChange={changeModel}
+                    searchPlaceholder={t.searchModelOptions}
+                    emptyMessage={t.noModelOptions}
+                    options={familyModels.map((model) => ({
+                      value: model.id,
+                      label: model.name,
+                      meta: `${model.provider} · ${model.id}`,
+                      searchText: `${model.provider} ${model.family} ${model.series ?? ""} ${model.id}`,
+                    }))}
+                  />
                   <SelectField label={t.quantization} value={state.quantizationId} onChange={changeQuantization}>{selectedModel.quantizations.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</SelectField>
                   <SelectField label={t.configuredContext} value={state.configuredContextTokens} onChange={(value) => set("configuredContextTokens", Number(value))}>{contextOptions.filter((value) => value <= selectedModel.contextWindowTokens).map((value) => <option key={value} value={value}>{formatContextOption(value)} tokens</option>)}</SelectField>
-                  <SelectField label={t.cloudComparator} value={state.cloudId} onChange={(value) => set("cloudId", value)}>{cloudProviderGroups.map((group) => <optgroup key={group.provider} label={group.provider}>{group.offerings.map((offering) => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</optgroup>)}</SelectField>
+                  <SearchableSelectField
+                    label={t.cloudComparator}
+                    value={state.cloudId}
+                    onChange={(value) => set("cloudId", value)}
+                    searchPlaceholder={t.searchCloudOptions}
+                    emptyMessage={t.noCloudOptions}
+                    options={cloudOfferings.map((offering) => ({
+                      value: offering.id,
+                      label: offering.name,
+                      meta: `${offering.provider} · ${offering.modelId}`,
+                      searchText: `${offering.provider} ${offering.modelId} ${offering.id} ${offering.region} ${offering.serviceTier}`,
+                    }))}
+                  />
                 </div>
                 <details className="selection-details compact-details">
                   <summary><span><strong>{t.technicalDetails}</strong><small>{t.technicalDetailsSummary}</small></span><span className="summary-plus">+</span></summary>
@@ -1011,7 +1246,19 @@ export default function Home() {
             <details className="input-card input-accordion">
               <summary><div><span className="section-number">04</span><span><strong>{t.hardwareEconomics}</strong><small>{state.plannedSystems} {t.systemsUnit} · {state.capexPerSystemUsd && state.capexPerSystemUsd > 0 ? `${formatUsd(state.capexPerSystemUsd)} / ${t.systemsUnit}` : `${t.capex}: ${t.notProvided}`}</small></span></div><span className="summary-plus">+</span></summary>
               <div className="input-card-body">
-                <SelectField label={t.localProduct} value={state.productId} onChange={changeProduct}>{products.map((product) => <option key={product.id} value={product.id}>{product.shortName}</option>)}</SelectField>
+                <SearchableSelectField
+                  label={t.localProduct}
+                  value={state.productId}
+                  onChange={changeProduct}
+                  searchPlaceholder={t.searchProductOptions}
+                  emptyMessage={t.noProductOptions}
+                  options={products.map((product) => ({
+                    value: product.id,
+                    label: product.shortName,
+                    meta: `${product.gpuCount} × ${product.gpu}`,
+                    searchText: `${product.name} ${product.shortName} ${product.gpu} ${product.id}`,
+                  }))}
+                />
                 <div className="selected-hardware-line"><span>{selectedProduct.gpuCount} × {selectedProduct.gpu}</span><strong>{selectedProduct.gpuCount} × {selectedProduct.memoryPerDeviceGiB}GB</strong></div>
                 <Slider label={t.plannedSystems} value={state.plannedSystems} min={1} max={64} step={1} onChange={(value) => set("plannedSystems", value)} format={(value) => `${value} ${t.systemsUnit}`} />
                 <div className="number-grid">
