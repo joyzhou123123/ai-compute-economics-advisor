@@ -58,8 +58,18 @@ const copy = {
     cloudComparator: "Cloud comparator",
     modelCard: "Model profile",
     computeCard: "Local compute profile",
+    cloudCard: "Official cloud rate card",
     parameters: "parameters",
+    totalActiveParameters: "total / active parameters",
     maxContext: "max context",
+    nativeContext: "native context",
+    extendedContext: "extended context",
+    apiModel: "API model ID",
+    billingRegion: "billing scope",
+    inputRate: "Input",
+    cachedRate: "Cached input",
+    outputRate: "Output",
+    perMillion: "per 1M tokens",
     usableMemory: "usable memory / device",
     physicalMemory: "physical GPU memory",
     noSharding: "Model sharding unverified",
@@ -226,8 +236,18 @@ const copy = {
     cloudComparator: "云端对比模型",
     modelCard: "模型概览",
     computeCard: "本地算力概览",
+    cloudCard: "官方云端价格卡",
     parameters: "参数",
+    totalActiveParameters: "总参数 / 激活参数",
     maxContext: "最大 Context",
+    nativeContext: "原生 Context",
+    extendedContext: "扩展 Context",
+    apiModel: "API 模型 ID",
+    billingRegion: "计费范围",
+    inputRate: "Input",
+    cachedRate: "Cached Input",
+    outputRate: "Output",
+    perMillion: "每 100 万 Token",
     usableMemory: "每设备可用显存",
     physicalMemory: "物理 GPU 显存",
     noSharding: "模型分片尚未验证",
@@ -377,7 +397,7 @@ const defaults = {
   quantizationId: "q4",
   configuredContextTokens: 32768,
   productId: "x-tower-pro5000-72-1x",
-  cloudId: "gpt-5.6-luna",
+  cloudId: "openai-gpt-5.4-mini",
   cloudCacheHitRate: 0.35,
   averageAgentTurns: 4,
   retryRate: 0.08,
@@ -387,6 +407,19 @@ const defaults = {
   targetDecodeTpsPerUser: 20,
   utilizationTarget: 0.7,
 };
+
+const contextOptions = [8192, 16384, 32768, 65536, 131072, 262144];
+
+function clampConfiguredContext(modelContext: number, currentContext: number) {
+  const allowed = contextOptions.filter((value) => value <= modelContext);
+  if (allowed.includes(currentContext)) return currentContext;
+  return allowed.at(-1) ?? Math.min(modelContext, currentContext);
+}
+
+function formatCloudRate(value: number) {
+  const digits = value < 0.01 ? 6 : value < 1 ? 3 : 2;
+  return `$${value.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: digits })}`;
+}
 
 function Slider({
   label,
@@ -474,6 +507,7 @@ export default function Home() {
   useEffect(() => { document.documentElement.lang = language === "zh" ? "zh-CN" : "en"; }, [language]);
 
   const families = useMemo(() => Array.from(new Set(models.map((model) => model.family))), []);
+  const cloudProviderGroups = useMemo(() => Array.from(new Set(cloudOfferings.map((offering) => offering.provider))).map((provider) => ({ provider, offerings: cloudOfferings.filter((offering) => offering.provider === provider) })), []);
   const familyModels = models.filter((model) => model.family === state.family);
   const selectedModel = models.find((model) => model.id === state.modelId) ?? models[0];
   const selectedQuantization = selectedModel.quantizations.find((item) => item.id === state.quantizationId) ?? selectedModel.quantizations[0];
@@ -536,11 +570,11 @@ export default function Home() {
   const set = <K extends keyof typeof state>(key: K, value: (typeof state)[K]) => setState((current) => ({ ...current, [key]: value }));
   const changeFamily = (family: string) => {
     const first = models.find((model) => model.family === family) ?? models[0];
-    setState((current) => ({ ...current, family, modelId: first.id, quantizationId: first.quantizations[0].id }));
+    setState((current) => ({ ...current, family, modelId: first.id, quantizationId: first.quantizations[0].id, configuredContextTokens: clampConfiguredContext(first.contextWindowTokens, current.configuredContextTokens) }));
   };
   const changeModel = (modelId: string) => {
     const next = models.find((model) => model.id === modelId) ?? models[0];
-    setState((current) => ({ ...current, modelId, family: next.family, quantizationId: next.quantizations[0].id }));
+    setState((current) => ({ ...current, modelId, family: next.family, quantizationId: next.quantizations[0].id, configuredContextTokens: clampConfiguredContext(next.contextWindowTokens, current.configuredContextTokens) }));
   };
   const resetScenario = () => { setState(defaults); setSensitivityScale(1); };
 
@@ -634,13 +668,14 @@ export default function Home() {
                 <SelectField label={t.modelFamily} value={state.family} onChange={changeFamily}>{families.map((family) => <option key={family} value={family}>{family}</option>)}</SelectField>
                 <SelectField label={t.variant} value={state.modelId} onChange={changeModel}>{familyModels.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</SelectField>
                 <SelectField label={t.quantization} value={state.quantizationId} onChange={(value) => set("quantizationId", value)}>{selectedModel.quantizations.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</SelectField>
-                <SelectField label={t.configuredContext} value={state.configuredContextTokens} onChange={(value) => set("configuredContextTokens", Number(value))}>{[8192, 32768, 65536, 131072, 262144].filter((value) => value <= selectedModel.contextWindowTokens).map((value) => <option key={value} value={value}>{value / 1024}K tokens</option>)}</SelectField>
+                <SelectField label={t.configuredContext} value={state.configuredContextTokens} onChange={(value) => set("configuredContextTokens", Number(value))}>{contextOptions.filter((value) => value <= selectedModel.contextWindowTokens).map((value) => <option key={value} value={value}>{value / 1024}K tokens</option>)}</SelectField>
                 <SelectField label={t.localProduct} value={state.productId} onChange={(value) => set("productId", value)}>{products.map((product) => <option key={product.id} value={product.id}>{product.shortName}</option>)}</SelectField>
-                <SelectField label={t.cloudComparator} value={state.cloudId} onChange={(value) => set("cloudId", value)}>{cloudOfferings.map((offering) => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</SelectField>
+                <SelectField label={t.cloudComparator} value={state.cloudId} onChange={(value) => set("cloudId", value)}>{cloudProviderGroups.map((group) => <optgroup key={group.provider} label={group.provider}>{group.offerings.map((offering) => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</optgroup>)}</SelectField>
               </div>
               <div className="profile-grid">
-                <article className="profile-card"><div className="profile-card-top"><span>{t.modelCard}</span><ConfidenceTag value={selectedModel.bridgeConfidence} /></div><h3>{selectedModel.name}</h3><dl><div><dt>{t.parameters}</dt><dd>{selectedModel.parametersB}B</dd></div><div><dt>{t.maxContext}</dt><dd>{selectedModel.contextWindowTokens / 1024}K</dd></div><div><dt>{t.quantization}</dt><dd>{selectedQuantization.label}</dd></div></dl></article>
+                <article className="profile-card"><div className="profile-card-top"><span>{t.modelCard}</span><ConfidenceTag value={selectedModel.bridgeConfidence} /></div><h3>{selectedModel.name}</h3><dl><div><dt>{selectedModel.modelType === "moe" ? t.totalActiveParameters : t.parameters}</dt><dd>{selectedModel.parametersB}B{selectedModel.modelType === "moe" ? ` / ${selectedModel.activeParametersB}B` : ""}</dd></div><div><dt>{t.nativeContext}</dt><dd>{formatCompact(selectedModel.contextWindowTokens)}</dd></div><div><dt>{selectedModel.extendedContextWindowTokens ? t.extendedContext : t.quantization}</dt><dd>{selectedModel.extendedContextWindowTokens ? formatCompact(selectedModel.extendedContextWindowTokens) : selectedQuantization.label}</dd></div></dl>{selectedModel.extendedContextWindowTokens ? <p>{selectedQuantization.label} · {language === "zh" ? "容量筛选默认使用原生 Context；扩展模式需单独验证。" : "Capacity screening uses native context; extension mode requires separate validation."}</p> : null}</article>
                 <article className="profile-card"><div className="profile-card-top"><span>{t.computeCard}</span><ConfidenceTag value={selectedProduct.bridgeConfidence} /></div><h3>{selectedProduct.shortName}</h3><dl><div><dt>{t.physicalMemory}</dt><dd>{selectedProduct.gpuCount} × {selectedProduct.memoryPerDeviceGiB}GB</dd></div><div><dt>{t.usableMemory}</dt><dd>{result.capacity.usableGiBPerDevice.toFixed(1)} GiB</dd></div><div><dt>{t.capex}</dt><dd className="pending-text">{t.notProvided}</dd></div></dl><p>{selectedProduct.status[language]} · {t.noSharding}</p></article>
+                <article className="profile-card cloud-profile-card"><div className="profile-card-top"><span>{t.cloudCard}</span><ConfidenceTag value="Official" /></div><h3>{selectedCloud.provider} · {selectedCloud.name}</h3><dl className="cloud-rate-grid"><div><dt>{t.apiModel}</dt><dd>{selectedCloud.modelId}</dd></div><div><dt>{t.billingRegion}</dt><dd>{selectedCloud.region}</dd></div><div><dt>{t.nativeContext}</dt><dd>{formatCompact(selectedCloud.contextWindowTokens)}</dd></div><div><dt>{t.inputRate}</dt><dd>{formatCloudRate(selectedCloud.inputUsdPerMillion)}</dd></div><div><dt>{selectedCloud.cacheLabel[language]}</dt><dd>{formatCloudRate(selectedCloud.cachedInputUsdPerMillion)}</dd></div><div><dt>{t.outputRate}</dt><dd>{formatCloudRate(selectedCloud.outputUsdPerMillion)}</dd></div></dl><p>{t.perMillion} · {selectedCloud.pricingNote[language]}{selectedCloud.availability ? ` · ${selectedCloud.availability[language]}` : ""}</p></article>
               </div>
             </section>
 

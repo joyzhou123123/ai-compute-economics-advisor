@@ -109,6 +109,11 @@ input[type="range"]:focus-visible { outline: 2px solid #6f8c76; outline-offset: 
 .profile-card dt { color: var(--muted-2); font-size: 8px; line-height: 1.25; }
 .profile-card dd { margin: 0; font-family: var(--font-geist-mono), monospace; font-size: 9px; line-height: 1.35; overflow-wrap: anywhere; }
 .profile-card p { margin: 13px 0 0; padding-top: 11px; border-top: 1px solid var(--line); color: #7a867e; font-size: 8px; line-height: 1.45; }
+.cloud-profile-card { grid-column: 1 / -1; background: linear-gradient(135deg,#fbfcfa 0%,#f3f7f2 100%); }
+.cloud-profile-card .cloud-rate-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.cloud-profile-card .cloud-rate-grid div:nth-child(n+4) { padding-left: 10px; border-left: 1px solid var(--line); }
+.cloud-profile-card .cloud-rate-grid div:last-child { grid-column: auto; }
+.cloud-profile-card .cloud-rate-grid dd { color: #314b39; }
 .pending-text, .pending-inline { color: var(--warning) !important; }
 .confidence-tag { width: fit-content; padding: 4px 6px; display: inline-flex; align-items: center; border: 1px solid #ced9d0; border-radius: 100px; background: white; color: #53645a; font-size: 7px; font-weight: 800; line-height: 1; white-space: nowrap; }
 .tag-official { border-color: #b9d3c1; background: #edf8f0; color: #31704a; }
@@ -346,6 +351,8 @@ footer > a:last-child { justify-self: end; color: #aeb9b0; font-size: 9px; text-
   .segment-grid, .select-grid { gap: 17px; }
   .profile-card dl { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .profile-card dl div:last-child { grid-column: auto; }
+  .cloud-profile-card .cloud-rate-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cloud-profile-card .cloud-rate-grid div:nth-child(n+4) { padding-left: 0; border-left: 0; }
   .advanced-card summary, .bottom-details summary { padding-inline: 18px; }
   .advanced-card summary span > small, .bottom-details summary span > small { max-width: 235px; line-height: 1.35; }
   .advanced-body { padding: 0 18px 23px; }

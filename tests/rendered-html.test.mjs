@@ -39,10 +39,18 @@ test("keeps CAPEX and provenance guardrails in source", async () => {
 
   assert.match(catalog, /state: "not_provided"/);
   assert.match(catalog, /reason: "CAPEX_NOT_PROVIDED"/);
+  assert.match(catalog, /id: "qwen3\.8-27b"/);
+  assert.match(catalog, /id: "qwen3\.6-35b-a3b"/);
+  assert.match(catalog, /id: "xai-grok-4\.6"/);
+  assert.match(catalog, /id: "anthropic-claude-sonnet-5"/);
+  assert.match(catalog, /id: "x-tower-5060ti-16-2x"/);
+  assert.match(catalog, /id: "x-tower-pro5000-48-1x"/);
   assert.match(engine, /state: "pending", reason: "PENDING_CAPEX"/);
   assert.match(engine, /monthlyModelCalls/);
   assert.match(engine, /kvGiBPerSequence/);
   assert.match(page, /benchmarkWarning/);
+  assert.match(page, /cloud-rate-grid/);
+  assert.match(page, /clampConfiguredContext/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 
   await assert.rejects(access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)));
