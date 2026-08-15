@@ -28,8 +28,33 @@ test("server-renders the economics advisor", async () => {
   assert.match(html, /GPT-5\.6 Luna/);
   assert.match(html, /16K/);
   assert.match(html, /tasks \/ month/);
+  assert.match(html, /Decision summary/);
+  assert.match(html, /Cloud \/ Local \/ Hybrid comparison/);
+  assert.match(html, /Local fleet &amp; economics/);
+  assert.match(html, /Planned systems/);
+  assert.match(html, /Memory capacity minimum/);
+  assert.match(html, /Human factor/);
   assert.match(html, /Sources/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Your site is taking shape/);
+});
+
+test("renders an accessible Cloud, Local, and Hybrid comparison table", async () => {
+  const response = await render();
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /<section class="comparison-workspace" id="economics" aria-labelledby="decision-summary-title">/);
+  assert.match(html, /<h2 id="decision-summary-title">Decision summary<\/h2>/);
+  assert.match(html, /role="region" aria-label="Cloud \/ Local \/ Hybrid comparison"/);
+  assert.match(html, /<table class="tco-table">/);
+  assert.match(html, /<th scope="col">Metric<\/th>/);
+  assert.match(html, /<th scope="col" class="cloud-column">/);
+  assert.match(html, /<th scope="col" class="local-column">/);
+  assert.match(html, /<th scope="col" class="hybrid-column">/);
+  assert.match(html, /<th scope="row">Monthly cost<\/th>/);
+  assert.match(html, /<th scope="row">Annual run-rate<\/th>/);
+  assert.match(html, /<th scope="row">3-year TCO<\/th>/);
+  assert.match(html, /Pending CAPEX/);
 });
 
 test("keeps CAPEX and provenance guardrails in source", async () => {
@@ -63,8 +88,21 @@ test("keeps CAPEX and provenance guardrails in source", async () => {
   assert.match(page, /clampConfiguredContext/);
   assert.match(page, /scenarioPresets/);
   assert.match(page, /const contextOptions = \[16384, 32768, 65536, 131072, 262144, 524288, 1048576\]/);
-  assert.match(page, /reason-details/);
-  assert.match(page, /sensitivity-details/);
+  assert.match(page, /comparisonSummary: "Decision summary"/);
+  assert.match(page, /comparisonSummary: "决策汇总"/);
+  assert.match(page, /tcoComparison: "Cloud \/ Local \/ Hybrid comparison"/);
+  assert.match(page, /tcoComparison: "Cloud \/ Local \/ Hybrid 对比"/);
+  assert.match(page, /plannedSystems: "Planned systems"/);
+  assert.match(page, /plannedSystems: "计划部署系统数"/);
+  assert.match(page, /requiredSystems: "Required systems"/);
+  assert.match(page, /requiredSystems: "最低所需系统"/);
+  assert.match(page, /hardwareEconomics: "Local fleet & economics"/);
+  assert.match(page, /hardwareEconomics: "本地集群与经济假设"/);
+  assert.match(page, /humanFactor: "Human factor"/);
+  assert.match(page, /humanFactor: "人力因素"/);
+  assert.match(page, /<table className="tco-table">/);
+  assert.match(page, /<th scope="col">/);
+  assert.match(page, /<th scope="row">/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 
   await assert.rejects(access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)));
