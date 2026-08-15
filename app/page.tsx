@@ -26,28 +26,37 @@ const copy = {
     workload: "Workload & assumptions",
     workloadHint: "Shape a representative month. Every control updates the analysis instantly.",
     scenario: "Workload scenario",
+    scenarioApplied: "Directional preset applied",
+    scenarioAdjusted: "Adjusted from preset",
+    restorePreset: "Restore preset",
+    scenarioPresetHint: "Selecting a scenario pre-fills the workload bars and constraints. Manual changes are marked as adjusted and can be restored in one click.",
+    scenarioCustomHint: "Custom scenario · values are controlled directly by you.",
     team: "Team size",
+    apiClients: "API client groups",
     tasks: "AI tasks / user / day",
+    requestsPerClient: "Requests / group / day",
     days: "Working days / month",
     input: "Input tokens / task",
     output: "Output tokens / task",
     peak: "Peak concurrent users",
+    peakRequests: "Peak concurrent requests",
     tokenBasis: "Token basis: total per business task; agent turns change call count, not token volume.",
     characteristics: "Workload characteristics",
     characteristicsHint: "Translate business intent into capacity and deployment constraints.",
     contextRequirement: "Context requirement",
     quality: "Quality requirement",
     response: "Response priority",
-    privacy: "Privacy requirement",
+    privacy: "Data deployment boundary",
     basic: "Basic",
     advanced: "Advanced",
     frontier: "Frontier",
     throughput: "Throughput",
     balanced: "Balanced",
     latency: "Latency",
-    cloudOk: "Cloud OK",
-    sensitive: "Sensitive",
-    localOnly: "Local only",
+    cloudOk: "Cloud allowed",
+    sensitive: "Sensitive · local preferred",
+    localOnly: "Local required",
+    privacyHelp: "Cloud allowed sends workload data to an approved provider. Local preferred keeps sensitive work local and may use Cloud for non-sensitive bursts. Local required keeps all workload data on local infrastructure.",
     modelCompute: "Model & compute",
     modelComputeHint: "Discrete choices use catalog selectors, never sliders.",
     modelFamily: "Model family",
@@ -59,6 +68,8 @@ const copy = {
     modelCard: "Model profile",
     computeCard: "Local compute profile",
     cloudCard: "Official cloud rate card",
+    technicalDetails: "Technical profiles & rate details",
+    technicalDetailsSummary: "Optional audit details for model, memory and API pricing",
     parameters: "parameters",
     totalActiveParameters: "total / active parameters",
     maxContext: "max context",
@@ -78,6 +89,7 @@ const copy = {
     advancedAssumptions: "Advanced assumptions",
     advancedSummary: "Cache, agent behavior, load shape and SLA targets",
     cache: "Cloud cache hit rate",
+    localWorkloadShare: "Hybrid workload kept local",
     turns: "Average agent turns",
     retry: "Retry rate",
     peakAverage: "Peak / average load",
@@ -99,6 +111,11 @@ const copy = {
     modelCalls: "Monthly model calls",
     peakConcurrency: "Peak concurrency",
     technicalScreen: "Technical screen",
+    tasksUnit: "tasks / month",
+    tokensUnit: "tokens / month",
+    callsUnit: "calls / month",
+    usersUnit: "concurrent users",
+    systemsUnit: "systems",
     systemsScreening: "systems minimum · memory screen",
     systemScreeningOne: "system minimum · memory screen",
     liveNote: "Results recalculate from the full scenario.",
@@ -188,6 +205,7 @@ const copy = {
     methodology: "Methodology",
     openSource: "Open source",
     noSources: "No sources match this search.",
+    maintenance: "Data maintenance",
     footer: "Independent prototype · AI Compute Advisor data bridge · No invented hardware CAPEX",
   },
   zh: {
@@ -204,28 +222,37 @@ const copy = {
     workload: "工作负载与假设",
     workloadHint: "构建一个典型月份；所有控件都会即时刷新分析结果。",
     scenario: "工作负载场景",
+    scenarioApplied: "已应用方向性场景预设",
+    scenarioAdjusted: "已基于预设调整",
+    restorePreset: "恢复场景预设",
+    scenarioPresetHint: "选择场景会自动填充工作负载 Bar 与约束；手动调整后会标记为“已调整”，并可一键恢复预设。",
+    scenarioCustomHint: "自定义场景 · 当前数值由你直接控制。",
     team: "团队规模",
+    apiClients: "API 客户端组数",
     tasks: "每人每天 AI 任务数",
+    requestsPerClient: "每组每天请求数",
     days: "每月工作日",
     input: "每任务输入 Token",
     output: "每任务输出 Token",
     peak: "峰值并发用户",
+    peakRequests: "峰值并发请求",
     tokenBasis: "Token 口径：按完整业务任务计；agent turns 改变调用次数，不重复放大 Token。",
     characteristics: "工作负载特征",
     characteristicsHint: "将业务意图映射为容量与部署约束。",
     contextRequirement: "Context 需求",
     quality: "质量要求",
     response: "响应优先级",
-    privacy: "隐私要求",
+    privacy: "数据部署边界",
     basic: "基础",
     advanced: "进阶",
     frontier: "前沿",
     throughput: "吞吐优先",
     balanced: "平衡",
     latency: "延迟优先",
-    cloudOk: "可用云端",
-    sensitive: "敏感数据",
-    localOnly: "仅限本地",
+    cloudOk: "允许云端",
+    sensitive: "敏感数据 · 本地优先",
+    localOnly: "必须本地",
+    privacyHelp: "“允许云端”表示数据可发送至获批云厂商；“本地优先”表示敏感任务留在本地，非敏感或突发流量可用云端；“必须本地”表示所有工作负载数据均不离开本地环境。",
     modelCompute: "模型与算力",
     modelComputeHint: "离散选项使用下拉选择，不使用滑杆。",
     modelFamily: "模型家族",
@@ -237,6 +264,8 @@ const copy = {
     modelCard: "模型概览",
     computeCard: "本地算力概览",
     cloudCard: "官方云端价格卡",
+    technicalDetails: "技术规格与价格明细",
+    technicalDetailsSummary: "用于复核模型、显存与 API 价格的可选信息",
     parameters: "参数",
     totalActiveParameters: "总参数 / 激活参数",
     maxContext: "最大 Context",
@@ -256,6 +285,7 @@ const copy = {
     advancedAssumptions: "高级假设",
     advancedSummary: "缓存、Agent 行为、负载形态与 SLA 目标",
     cache: "云端 Cache 命中率",
+    localWorkloadShare: "混合部署中本地处理占比",
     turns: "平均 Agent 轮次",
     retry: "重试率",
     peakAverage: "峰值 / 平均负载",
@@ -277,6 +307,11 @@ const copy = {
     modelCalls: "每月模型调用",
     peakConcurrency: "峰值并发",
     technicalScreen: "技术筛选",
+    tasksUnit: "个任务 / 月",
+    tokensUnit: "Token / 月",
+    callsUnit: "次调用 / 月",
+    usersUnit: "并发用户",
+    systemsUnit: "套系统",
     systemsScreening: "套系统起步 · 仅显存筛选",
     systemScreeningOne: "套系统起步 · 仅显存筛选",
     liveNote: "结果会基于完整场景重新计算。",
@@ -366,6 +401,7 @@ const copy = {
     methodology: "方法论",
     openSource: "打开来源",
     noSources: "没有符合搜索条件的来源。",
+    maintenance: "数据维护",
     footer: "独立原型 · AI Compute Advisor 数据桥接 · 不虚构硬件 CAPEX",
   },
 };
@@ -380,35 +416,62 @@ const scenarioLabels = {
   custom: { en: "Custom", zh: "自定义" },
 };
 
-const defaults = {
-  teamSize: 30,
-  tasksPerUserPerDay: 10,
-  workingDaysPerMonth: 22,
-  inputTokensPerTask: 20000,
-  outputTokensPerTask: 2000,
-  peakConcurrentUsers: 8,
+type AppState = {
+  teamSize: number;
+  tasksPerUserPerDay: number;
+  workingDaysPerMonth: number;
+  inputTokensPerTask: number;
+  outputTokensPerTask: number;
+  peakConcurrentUsers: number;
+  scenario: keyof typeof scenarioLabels;
+  requiredContextTokens: number;
+  quality: "basic" | "advanced" | "frontier";
+  responsePriority: "throughput" | "balanced" | "latency";
+  privacy: "cloud_ok" | "sensitive" | "local_only";
+  family: string;
+  modelId: string;
+  quantizationId: string;
+  configuredContextTokens: number;
+  productId: string;
+  cloudId: string;
+  cloudCacheHitRate: number;
+  hybridLocalShare: number;
+  averageAgentTurns: number;
+  retryRate: number;
+  peakToAverageLoad: number;
+  activeHoursPerDay: number;
+  targetTTFTSeconds: number;
+  targetDecodeTpsPerUser: number;
+  utilizationTarget: number;
+};
+
+type ScenarioPreset = Omit<AppState, "scenario" | "family" | "modelId" | "quantizationId" | "configuredContextTokens" | "productId" | "cloudId">;
+
+const scenarioPresets: Record<Exclude<keyof typeof scenarioLabels, "custom">, ScenarioPreset> = {
+  coding_agent: { teamSize: 30, tasksPerUserPerDay: 10, workingDaysPerMonth: 22, inputTokensPerTask: 20000, outputTokensPerTask: 2000, peakConcurrentUsers: 8, requiredContextTokens: 32768, quality: "advanced", responsePriority: "balanced", privacy: "sensitive", cloudCacheHitRate: 0.35, hybridLocalShare: 0.75, averageAgentTurns: 4, retryRate: 0.08, peakToAverageLoad: 4, activeHoursPerDay: 8, targetTTFTSeconds: 2.5, targetDecodeTpsPerUser: 20, utilizationTarget: 0.7 },
+  rag_knowledge: { teamSize: 120, tasksPerUserPerDay: 12, workingDaysPerMonth: 22, inputTokensPerTask: 12000, outputTokensPerTask: 1500, peakConcurrentUsers: 24, requiredContextTokens: 65536, quality: "advanced", responsePriority: "latency", privacy: "sensitive", cloudCacheHitRate: 0.65, hybridLocalShare: 0.8, averageAgentTurns: 2, retryRate: 0.05, peakToAverageLoad: 5, activeHoursPerDay: 10, targetTTFTSeconds: 1.5, targetDecodeTpsPerUser: 20, utilizationTarget: 0.65 },
+  office_ai: { teamSize: 200, tasksPerUserPerDay: 8, workingDaysPerMonth: 22, inputTokensPerTask: 6000, outputTokensPerTask: 1200, peakConcurrentUsers: 35, requiredContextTokens: 32768, quality: "advanced", responsePriority: "balanced", privacy: "sensitive", cloudCacheHitRate: 0.5, hybridLocalShare: 0.7, averageAgentTurns: 2, retryRate: 0.04, peakToAverageLoad: 5, activeHoursPerDay: 10, targetTTFTSeconds: 2, targetDecodeTpsPerUser: 18, utilizationTarget: 0.7 },
+  content_generation: { teamSize: 20, tasksPerUserPerDay: 6, workingDaysPerMonth: 22, inputTokensPerTask: 4000, outputTokensPerTask: 4500, peakConcurrentUsers: 6, requiredContextTokens: 32768, quality: "advanced", responsePriority: "throughput", privacy: "cloud_ok", cloudCacheHitRate: 0.15, hybridLocalShare: 0.2, averageAgentTurns: 2, retryRate: 0.06, peakToAverageLoad: 3, activeHoursPerDay: 8, targetTTFTSeconds: 3, targetDecodeTpsPerUser: 25, utilizationTarget: 0.75 },
+  enterprise_agent: { teamSize: 100, tasksPerUserPerDay: 15, workingDaysPerMonth: 22, inputTokensPerTask: 30000, outputTokensPerTask: 3000, peakConcurrentUsers: 30, requiredContextTokens: 131072, quality: "frontier", responsePriority: "latency", privacy: "sensitive", cloudCacheHitRate: 0.45, hybridLocalShare: 0.85, averageAgentTurns: 6, retryRate: 0.1, peakToAverageLoad: 6, activeHoursPerDay: 12, targetTTFTSeconds: 1.5, targetDecodeTpsPerUser: 25, utilizationTarget: 0.65 },
+  model_serving: { teamSize: 500, tasksPerUserPerDay: 20, workingDaysPerMonth: 30, inputTokensPerTask: 4000, outputTokensPerTask: 1000, peakConcurrentUsers: 80, requiredContextTokens: 32768, quality: "advanced", responsePriority: "throughput", privacy: "cloud_ok", cloudCacheHitRate: 0.25, hybridLocalShare: 0.2, averageAgentTurns: 1, retryRate: 0.03, peakToAverageLoad: 7, activeHoursPerDay: 24, targetTTFTSeconds: 1, targetDecodeTpsPerUser: 30, utilizationTarget: 0.8 },
+};
+
+const defaults: AppState = {
+  ...scenarioPresets.coding_agent,
   scenario: "coding_agent",
-  requiredContextTokens: 32768,
-  quality: "advanced" as const,
-  responsePriority: "balanced" as const,
-  privacy: "sensitive" as const,
   family: "DeepSeek",
   modelId: "deepseek-r1-distill-qwen-32b",
   quantizationId: "q4",
   configuredContextTokens: 32768,
   productId: "x-tower-pro5000-72-1x",
-  cloudId: "openai-gpt-5.4-mini",
-  cloudCacheHitRate: 0.35,
-  averageAgentTurns: 4,
-  retryRate: 0.08,
-  peakToAverageLoad: 4,
-  activeHoursPerDay: 8,
-  targetTTFTSeconds: 2.5,
-  targetDecodeTpsPerUser: 20,
-  utilizationTarget: 0.7,
+  cloudId: "openai-gpt-5.6-luna",
 };
 
-const contextOptions = [8192, 16384, 32768, 65536, 131072, 262144];
+const contextOptions = [16384, 32768, 65536, 131072, 262144, 524288, 1048576];
+
+function formatContextOption(value: number) {
+  return value >= 1048576 ? `${value / 1048576}M` : `${value / 1024}K`;
+}
 
 function clampConfiguredContext(modelContext: number, currentContext: number) {
   const allowed = contextOptions.filter((value) => value <= modelContext);
@@ -499,6 +562,7 @@ function StatusPill({ status, label }: { status: "pass" | "warn" | "fail" | "pen
 export default function Home() {
   const [language, setLanguage] = useState<Language>("en");
   const [state, setState] = useState(defaults);
+  const [scenarioAdjusted, setScenarioAdjusted] = useState(false);
   const [sensitivityScale, setSensitivityScale] = useState(1);
   const [sourceQuery, setSourceQuery] = useState("");
   const [sourceCategory, setSourceCategory] = useState<"All" | "Models" | "Hardware" | "Cloud Pricing" | "Methodology">("All");
@@ -533,6 +597,7 @@ export default function Home() {
     },
     advanced: {
       cloudCacheHitRate: state.cloudCacheHitRate,
+      hybridLocalShare: state.hybridLocalShare,
       averageAgentTurns: state.averageAgentTurns,
       retryRate: state.retryRate,
       peakToAverageLoad: state.peakToAverageLoad,
@@ -567,7 +632,19 @@ export default function Home() {
     return inCategory && haystack.includes(sourceQuery.trim().toLowerCase());
   });
 
-  const set = <K extends keyof typeof state>(key: K, value: (typeof state)[K]) => setState((current) => ({ ...current, [key]: value }));
+  const set = <K extends keyof AppState>(key: K, value: AppState[K]) => setState((current) => ({ ...current, [key]: value }));
+  const setScenarioValue = <K extends keyof AppState>(key: K, value: AppState[K]) => {
+    setState((current) => ({ ...current, [key]: value }));
+    setScenarioAdjusted(true);
+  };
+  const applyScenario = (scenario: keyof typeof scenarioLabels) => {
+    if (scenario === "custom") {
+      setState((current) => ({ ...current, scenario }));
+    } else {
+      setState((current) => ({ ...current, ...scenarioPresets[scenario], scenario }));
+    }
+    setScenarioAdjusted(false);
+  };
   const changeFamily = (family: string) => {
     const first = models.find((model) => model.family === family) ?? models[0];
     setState((current) => ({ ...current, family, modelId: first.id, quantizationId: first.quantizations[0].id, configuredContextTokens: clampConfiguredContext(first.contextWindowTokens, current.configuredContextTokens) }));
@@ -576,7 +653,7 @@ export default function Home() {
     const next = models.find((model) => model.id === modelId) ?? models[0];
     setState((current) => ({ ...current, modelId, family: next.family, quantizationId: next.quantizations[0].id, configuredContextTokens: clampConfiguredContext(next.contextWindowTokens, current.configuredContextTokens) }));
   };
-  const resetScenario = () => { setState(defaults); setSensitivityScale(1); };
+  const resetScenario = () => { setState(defaults); setScenarioAdjusted(false); setSensitivityScale(1); };
 
   const recTitle = result.recommendation === "cloud" ? t.recCloudTitle : result.recommendation === "local_candidate" ? t.recLocalTitle : result.recommendation === "hybrid_candidate" ? t.recHybridTitle : t.recNeedsTitle;
   const recBody = result.recommendation === "cloud" ? t.recCloudBody : result.recommendation === "local_candidate" ? t.recLocalBody : result.recommendation === "hybrid_candidate" ? t.recHybridBody : t.recNeedsBody;
@@ -638,16 +715,17 @@ export default function Home() {
           <div className="configuration-column">
             <section className="config-card">
               <div className="section-heading"><div><span className="section-number">01</span><h2>{t.workload}</h2></div><p>{t.workloadHint}</p></div>
-              <SelectField label={t.scenario} value={state.scenario} onChange={(value) => set("scenario", value)}>
+              <SelectField label={t.scenario} value={state.scenario} onChange={(value) => applyScenario(value as keyof typeof scenarioLabels)}>
                 {Object.entries(scenarioLabels).map(([value, label]) => <option key={value} value={value}>{label[language]}</option>)}
               </SelectField>
+              <div className={`scenario-preset-note ${scenarioAdjusted ? "is-adjusted" : ""}`}><div><strong>{state.scenario === "custom" ? t.scenarioCustomHint : scenarioAdjusted ? t.scenarioAdjusted : t.scenarioApplied}</strong><span>{state.scenario === "custom" ? "" : t.scenarioPresetHint}</span></div>{scenarioAdjusted && state.scenario !== "custom" ? <button type="button" onClick={() => applyScenario(state.scenario)}>{t.restorePreset}</button> : null}</div>
               <div className="slider-grid">
-                <Slider label={t.team} value={state.teamSize} min={1} max={500} step={1} onChange={(value) => set("teamSize", value)} format={(value) => language === "zh" ? `${value} 人` : `${value} people`} minLabel="1" maxLabel="500" />
-                <Slider label={t.tasks} value={state.tasksPerUserPerDay} min={1} max={40} step={1} onChange={(value) => set("tasksPerUserPerDay", value)} />
-                <Slider label={t.days} value={state.workingDaysPerMonth} min={5} max={31} step={1} onChange={(value) => set("workingDaysPerMonth", value)} format={(value) => language === "zh" ? `${value} 天` : `${value} days`} minLabel="5" maxLabel="31" />
-                <Slider label={t.input} value={state.inputTokensPerTask} min={1000} max={128000} step={1000} onChange={(value) => set("inputTokensPerTask", value)} format={(value) => `${formatCompact(value)} tokens`} minLabel="1K" maxLabel="128K" />
-                <Slider label={t.output} value={state.outputTokensPerTask} min={250} max={16000} step={250} onChange={(value) => set("outputTokensPerTask", value)} format={(value) => `${formatCompact(value)} tokens`} minLabel="250" maxLabel="16K" />
-                <Slider label={t.peak} value={state.peakConcurrentUsers} min={1} max={100} step={1} onChange={(value) => set("peakConcurrentUsers", value)} />
+                <Slider label={state.scenario === "model_serving" ? t.apiClients : t.team} value={state.teamSize} min={1} max={500} step={1} onChange={(value) => setScenarioValue("teamSize", value)} format={(value) => state.scenario === "model_serving" ? `${value} ${language === "zh" ? "组" : "groups"}` : language === "zh" ? `${value} 人` : `${value} people`} minLabel="1" maxLabel="500" />
+                <Slider label={state.scenario === "model_serving" ? t.requestsPerClient : t.tasks} value={state.tasksPerUserPerDay} min={1} max={40} step={1} onChange={(value) => setScenarioValue("tasksPerUserPerDay", value)} />
+                <Slider label={t.days} value={state.workingDaysPerMonth} min={5} max={31} step={1} onChange={(value) => setScenarioValue("workingDaysPerMonth", value)} format={(value) => language === "zh" ? `${value} 天` : `${value} days`} minLabel="5" maxLabel="31" />
+                <Slider label={t.input} value={state.inputTokensPerTask} min={1000} max={128000} step={1000} onChange={(value) => setScenarioValue("inputTokensPerTask", value)} format={(value) => `${formatCompact(value)} tokens`} minLabel="1K" maxLabel="128K" />
+                <Slider label={t.output} value={state.outputTokensPerTask} min={250} max={16000} step={250} onChange={(value) => setScenarioValue("outputTokensPerTask", value)} format={(value) => `${formatCompact(value)} tokens`} minLabel="250" maxLabel="16K" />
+                <Slider label={state.scenario === "model_serving" ? t.peakRequests : t.peak} value={state.peakConcurrentUsers} min={1} max={100} step={1} onChange={(value) => setScenarioValue("peakConcurrentUsers", value)} />
               </div>
               <p className="inline-method-note"><span>i</span>{t.tokenBasis}</p>
             </section>
@@ -655,11 +733,12 @@ export default function Home() {
             <section className="config-card">
               <div className="section-heading"><div><span className="section-number">02</span><h2>{t.characteristics}</h2></div><p>{t.characteristicsHint}</p></div>
               <div className="segment-grid">
-                <Segments label={t.contextRequirement} value={String(state.requiredContextTokens)} options={[8192, 32768, 65536, 131072].map((value) => ({ value: String(value), label: value >= 1024 ? `${value / 1024}K` : String(value) }))} onChange={(value) => set("requiredContextTokens", Number(value))} />
-                <Segments label={t.quality} value={state.quality} options={[{ value: "basic", label: t.basic }, { value: "advanced", label: t.advanced }, { value: "frontier", label: t.frontier }]} onChange={(value) => set("quality", value)} />
-                <Segments label={t.response} value={state.responsePriority} options={[{ value: "throughput", label: t.throughput }, { value: "balanced", label: t.balanced }, { value: "latency", label: t.latency }]} onChange={(value) => set("responsePriority", value)} />
-                <Segments label={t.privacy} value={state.privacy} options={[{ value: "cloud_ok", label: t.cloudOk }, { value: "sensitive", label: t.sensitive }, { value: "local_only", label: t.localOnly }]} onChange={(value) => set("privacy", value)} />
+                <Segments label={t.contextRequirement} value={String(state.requiredContextTokens)} options={contextOptions.map((value) => ({ value: String(value), label: formatContextOption(value) }))} onChange={(value) => setScenarioValue("requiredContextTokens", Number(value))} />
+                <Segments label={t.quality} value={state.quality} options={[{ value: "basic", label: t.basic }, { value: "advanced", label: t.advanced }, { value: "frontier", label: t.frontier }]} onChange={(value) => setScenarioValue("quality", value)} />
+                <Segments label={t.response} value={state.responsePriority} options={[{ value: "throughput", label: t.throughput }, { value: "balanced", label: t.balanced }, { value: "latency", label: t.latency }]} onChange={(value) => setScenarioValue("responsePriority", value)} />
+                <Segments label={t.privacy} value={state.privacy} options={[{ value: "cloud_ok", label: t.cloudOk }, { value: "sensitive", label: t.sensitive }, { value: "local_only", label: t.localOnly }]} onChange={(value) => setScenarioValue("privacy", value)} />
               </div>
+              <p className="privacy-explainer"><span>i</span>{t.privacyHelp}</p>
             </section>
 
             <section className="config-card">
@@ -668,29 +747,33 @@ export default function Home() {
                 <SelectField label={t.modelFamily} value={state.family} onChange={changeFamily}>{families.map((family) => <option key={family} value={family}>{family}</option>)}</SelectField>
                 <SelectField label={t.variant} value={state.modelId} onChange={changeModel}>{familyModels.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</SelectField>
                 <SelectField label={t.quantization} value={state.quantizationId} onChange={(value) => set("quantizationId", value)}>{selectedModel.quantizations.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</SelectField>
-                <SelectField label={t.configuredContext} value={state.configuredContextTokens} onChange={(value) => set("configuredContextTokens", Number(value))}>{contextOptions.filter((value) => value <= selectedModel.contextWindowTokens).map((value) => <option key={value} value={value}>{value / 1024}K tokens</option>)}</SelectField>
+                <SelectField label={t.configuredContext} value={state.configuredContextTokens} onChange={(value) => set("configuredContextTokens", Number(value))}>{contextOptions.filter((value) => value <= selectedModel.contextWindowTokens).map((value) => <option key={value} value={value}>{formatContextOption(value)} tokens</option>)}</SelectField>
                 <SelectField label={t.localProduct} value={state.productId} onChange={(value) => set("productId", value)}>{products.map((product) => <option key={product.id} value={product.id}>{product.shortName}</option>)}</SelectField>
                 <SelectField label={t.cloudComparator} value={state.cloudId} onChange={(value) => set("cloudId", value)}>{cloudProviderGroups.map((group) => <optgroup key={group.provider} label={group.provider}>{group.offerings.map((offering) => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</optgroup>)}</SelectField>
               </div>
-              <div className="profile-grid">
+              <details className="selection-details">
+                <summary><span><strong>{t.technicalDetails}</strong><small>{t.technicalDetailsSummary}</small></span><span className="summary-plus">+</span></summary>
+                <div className="profile-grid">
                 <article className="profile-card"><div className="profile-card-top"><span>{t.modelCard}</span><ConfidenceTag value={selectedModel.bridgeConfidence} /></div><h3>{selectedModel.name}</h3><dl><div><dt>{selectedModel.modelType === "moe" ? t.totalActiveParameters : t.parameters}</dt><dd>{selectedModel.parametersB}B{selectedModel.modelType === "moe" ? ` / ${selectedModel.activeParametersB}B` : ""}</dd></div><div><dt>{t.nativeContext}</dt><dd>{formatCompact(selectedModel.contextWindowTokens)}</dd></div><div><dt>{selectedModel.extendedContextWindowTokens ? t.extendedContext : t.quantization}</dt><dd>{selectedModel.extendedContextWindowTokens ? formatCompact(selectedModel.extendedContextWindowTokens) : selectedQuantization.label}</dd></div></dl>{selectedModel.extendedContextWindowTokens ? <p>{selectedQuantization.label} · {language === "zh" ? "容量筛选默认使用原生 Context；扩展模式需单独验证。" : "Capacity screening uses native context; extension mode requires separate validation."}</p> : null}</article>
                 <article className="profile-card"><div className="profile-card-top"><span>{t.computeCard}</span><ConfidenceTag value={selectedProduct.bridgeConfidence} /></div><h3>{selectedProduct.shortName}</h3><dl><div><dt>{t.physicalMemory}</dt><dd>{selectedProduct.gpuCount} × {selectedProduct.memoryPerDeviceGiB}GB</dd></div><div><dt>{t.usableMemory}</dt><dd>{result.capacity.usableGiBPerDevice.toFixed(1)} GiB</dd></div><div><dt>{t.capex}</dt><dd className="pending-text">{t.notProvided}</dd></div></dl><p>{selectedProduct.status[language]} · {t.noSharding}</p></article>
                 <article className="profile-card cloud-profile-card"><div className="profile-card-top"><span>{t.cloudCard}</span><ConfidenceTag value="Official" /></div><h3>{selectedCloud.provider} · {selectedCloud.name}</h3><dl className="cloud-rate-grid"><div><dt>{t.apiModel}</dt><dd>{selectedCloud.modelId}</dd></div><div><dt>{t.billingRegion}</dt><dd>{selectedCloud.region}</dd></div><div><dt>{t.nativeContext}</dt><dd>{formatCompact(selectedCloud.contextWindowTokens)}</dd></div><div><dt>{t.inputRate}</dt><dd>{formatCloudRate(selectedCloud.inputUsdPerMillion)}</dd></div><div><dt>{selectedCloud.cacheLabel[language]}</dt><dd>{formatCloudRate(selectedCloud.cachedInputUsdPerMillion)}</dd></div><div><dt>{t.outputRate}</dt><dd>{formatCloudRate(selectedCloud.outputUsdPerMillion)}</dd></div></dl><p>{t.perMillion} · {selectedCloud.pricingNote[language]}{selectedCloud.availability ? ` · ${selectedCloud.availability[language]}` : ""}</p></article>
-              </div>
+                </div>
+              </details>
             </section>
 
             <details className="advanced-card">
               <summary><div><span className="section-number">04</span><span><strong>{t.advancedAssumptions}</strong><small>{t.advancedSummary}</small></span></div><span className="summary-plus">+</span></summary>
               <div className="advanced-body">
                 <div className="slider-grid compact-sliders">
-                  <Slider label={t.cache} value={state.cloudCacheHitRate * 100} min={0} max={90} step={5} onChange={(value) => set("cloudCacheHitRate", value / 100)} format={(value) => `${value}%`} />
-                  <Slider label={t.turns} value={state.averageAgentTurns} min={1} max={12} step={1} onChange={(value) => set("averageAgentTurns", value)} format={(value) => `${value}×`} />
-                  <Slider label={t.retry} value={state.retryRate * 100} min={0} max={40} step={1} onChange={(value) => set("retryRate", value / 100)} format={(value) => `${value}%`} />
-                  <Slider label={t.peakAverage} value={state.peakToAverageLoad} min={1} max={8} step={0.5} onChange={(value) => set("peakToAverageLoad", value)} format={(value) => `${value.toFixed(1)}×`} />
-                  <Slider label={t.ttft} value={state.targetTTFTSeconds} min={0.5} max={10} step={0.5} onChange={(value) => set("targetTTFTSeconds", value)} format={(value) => `${value.toFixed(1)} s`} />
-                  <Slider label={t.utilization} value={state.utilizationTarget * 100} min={40} max={90} step={5} onChange={(value) => set("utilizationTarget", value / 100)} format={(value) => `${value}%`} />
-                  <Slider label={t.activeHours} value={state.activeHoursPerDay} min={4} max={24} step={1} onChange={(value) => set("activeHoursPerDay", value)} format={(value) => `${value} h`} />
-                  <Slider label={t.decodeTarget} value={state.targetDecodeTpsPerUser} min={5} max={60} step={5} onChange={(value) => set("targetDecodeTpsPerUser", value)} format={(value) => `${value} tok/s`} />
+                  <Slider label={t.cache} value={state.cloudCacheHitRate * 100} min={0} max={90} step={5} onChange={(value) => setScenarioValue("cloudCacheHitRate", value / 100)} format={(value) => `${value}%`} />
+                  <Slider label={t.localWorkloadShare} value={state.hybridLocalShare * 100} min={0} max={100} step={5} onChange={(value) => setScenarioValue("hybridLocalShare", value / 100)} format={(value) => `${value}%`} />
+                  <Slider label={t.turns} value={state.averageAgentTurns} min={1} max={12} step={1} onChange={(value) => setScenarioValue("averageAgentTurns", value)} format={(value) => `${value}×`} />
+                  <Slider label={t.retry} value={state.retryRate * 100} min={0} max={40} step={1} onChange={(value) => setScenarioValue("retryRate", value / 100)} format={(value) => `${value}%`} />
+                  <Slider label={t.peakAverage} value={state.peakToAverageLoad} min={1} max={8} step={0.5} onChange={(value) => setScenarioValue("peakToAverageLoad", value)} format={(value) => `${value.toFixed(1)}×`} />
+                  <Slider label={t.ttft} value={state.targetTTFTSeconds} min={0.5} max={10} step={0.5} onChange={(value) => setScenarioValue("targetTTFTSeconds", value)} format={(value) => `${value.toFixed(1)} s`} />
+                  <Slider label={t.utilization} value={state.utilizationTarget * 100} min={40} max={90} step={5} onChange={(value) => setScenarioValue("utilizationTarget", value / 100)} format={(value) => `${value}%`} />
+                  <Slider label={t.activeHours} value={state.activeHoursPerDay} min={4} max={24} step={1} onChange={(value) => setScenarioValue("activeHoursPerDay", value)} format={(value) => `${value} h`} />
+                  <Slider label={t.decodeTarget} value={state.targetDecodeTpsPerUser} min={5} max={60} step={5} onChange={(value) => setScenarioValue("targetDecodeTpsPerUser", value)} format={(value) => `${value} tok/s`} />
                 </div>
                 <div className="benchmark-panel"><div className="benchmark-head"><div><span>{t.benchmarkCoverage}</span><strong>{t.benchmarkMatch}: {t.none}</strong></div><ConfidenceTag value="Estimated" /></div><dl><div><dt>{t.prefill}</dt><dd>{t.notMeasured}</dd></div><div><dt>{t.decode}</dt><dd>{t.notMeasured}</dd></div><div><dt>{t.measuredTtft}</dt><dd>{t.notMeasured}</dd></div></dl><p>{t.benchmarkWarning}</p></div>
               </div>
@@ -700,8 +783,8 @@ export default function Home() {
           <aside className="live-column">
             <div className="live-panel">
               <div className="snapshot-topline"><span className="live-dot" />{t.snapshot}</div>
-              <div className="primary-metric"><strong>{formatCompact(result.usage.monthlyTasks)}</strong><span>{t.monthlyTasks}</span></div>
-              <div className="metric-grid"><div><strong>{formatCompact(result.usage.monthlyTokens)}</strong><span>{t.monthlyTokens}</span></div><div><strong>{formatCompact(result.usage.monthlyModelCalls)}</strong><span>{t.modelCalls}</span></div><div><strong>{result.usage.peakConcurrency}</strong><span>{t.peakConcurrency}</span></div><div><strong>{result.capacity.screeningSystems === null ? "—" : `≥${result.capacity.screeningSystems}`}</strong><span>{t.technicalScreen}</span></div></div>
+              <div className="primary-metric"><strong><b>{formatCompact(result.usage.monthlyTasks)}</b><small>{t.tasksUnit}</small></strong><span>{t.monthlyTasks}</span></div>
+              <div className="metric-grid"><div><strong><b>{formatCompact(result.usage.monthlyTokens)}</b><small>{t.tokensUnit}</small></strong><span>{t.monthlyTokens}</span></div><div><strong><b>{formatCompact(result.usage.monthlyModelCalls)}</b><small>{t.callsUnit}</small></strong><span>{t.modelCalls}</span></div><div><strong><b>{result.usage.peakConcurrency}</b><small>{state.scenario === "model_serving" ? t.peakRequests : t.usersUnit}</small></strong><span>{t.peakConcurrency}</span></div><div><strong><b>{result.capacity.screeningSystems === null ? "—" : `≥${result.capacity.screeningSystems}`}</b><small>{t.systemsUnit}</small></strong><span>{t.technicalScreen}</span></div></div>
               <div className={`screening-card ${result.capacity.memoryFit && result.capacity.contextFit ? "screen-pass" : "screen-fail"}`}><span>{result.capacity.memoryFit && result.capacity.contextFit ? "✓" : "!"}</span><div><strong>{selectedModel.name}</strong><small>{result.capacity.screeningSystems === null ? t.recNeedsTitle : `${result.capacity.screeningSystems} ${result.capacity.screeningSystems === 1 ? t.systemScreeningOne : t.systemsScreening}`}</small></div></div>
               <div className="live-selection"><div><span>{t.localProduct}</span><strong>{selectedProduct.shortName}</strong></div><div><span>{t.cloudComparator}</span><strong>{selectedCloud.name}</strong></div></div>
               <p className="live-note"><span>↻</span>{t.liveNote}</p>
@@ -718,18 +801,19 @@ export default function Home() {
 
       <section className="recommendation-section">
         <div className="recommendation-copy"><p className="section-kicker">{t.recommendation}</p><h2>{recTitle}</h2><p>{recBody}</p><div className="recommendation-tags"><StatusPill status={result.recommendation === "needs_configuration" ? "warn" : "pass"} label={t.provisional} /><ConfidenceTag value="Directional" /></div></div>
-        <div className="reason-area"><h3>{t.why}</h3><div className="reason-grid">
+        <details className="reason-area reason-details"><summary><span><strong>{t.why}</strong><small>{t.technicalDetailsSummary}</small></span><span className="summary-plus">+</span></summary><div className="reason-grid">
           <article><div><span className="reason-icon">M</span><strong>{t.modelFit}</strong></div><StatusPill status={result.capacity.modelFit ? "pass" : "warn"} label={result.capacity.modelFit ? t.pass : t.warning} /><p>{result.capacity.modelFit ? t.modelFitPass : t.modelFitWarn}</p><ConfidenceTag value="Estimated" /></article>
           <article><div><span className="reason-icon">V</span><strong>{t.memoryFit}</strong></div><StatusPill status={result.capacity.memoryFit ? "pass" : "fail"} label={result.capacity.memoryFit ? t.pass : t.fail} /><p>{result.capacity.memoryFit ? t.memoryFitPass : t.memoryFitFail}</p><small>{result.capacity.staticGiB.toFixed(1)} GiB static + {result.capacity.kvGiBPerSequence.toFixed(1)} GiB KV / seq</small></article>
           <article><div><span className="reason-icon">C</span><strong>{t.contextFit}</strong></div><StatusPill status={result.capacity.contextFit ? "pass" : "fail"} label={result.capacity.contextFit ? t.pass : t.fail} /><p>{result.capacity.contextFit ? t.contextFitPass : t.contextFitFail}</p><small>{formatCompact(result.capacity.plannedSequenceTokens)} / {formatCompact(state.configuredContextTokens)} tokens</small></article>
           <article><div><span className="reason-icon">P</span><strong>{t.peakCapacity}</strong></div><StatusPill status="pending" label={t.unknown} /><p>{t.peakPending}</p><ConfidenceTag value="Estimated" /></article>
           <article><div><span className="reason-icon">S</span><strong>{t.privacyFit}</strong></div><StatusPill status="pass" label={t.pass} /><p>{t.privacyPass}</p><small>{state.privacy === "cloud_ok" ? t.cloudOk : state.privacy === "sensitive" ? t.sensitive : t.localOnly}</small></article>
           <article><div><span className="reason-icon">$</span><strong>{t.costConfidence}</strong></div><StatusPill status="warn" label={t.warning} /><p>{t.costPending}</p><span className="pending-inline">{t.capex}: {t.notProvided}</span></article>
-        </div></div>
+        </div></details>
       </section>
 
       <section className="content-section sensitivity-section">
-        <div className="content-heading"><div><span>06</span><h2>{t.explore}</h2></div><p>{t.exploreHint}</p></div>
+        <details className="sensitivity-details">
+        <summary className="content-heading"><div><span>06</span><h2>{t.explore}</h2></div><div className="details-summary-right"><p>{t.exploreHint}</p><span className="summary-plus">+</span></div></summary>
         <div className="sensitivity-grid">
           <div className="sensitivity-control"><Slider label={t.workloadScale} value={sensitivityScale * 100} min={25} max={300} step={25} onChange={(value) => setSensitivityScale(value / 100)} format={(value) => `${value}%`} /><div className="sensitivity-kpis"><div><span>{t.scenarioVolume}</span><strong>{formatCompact(scaledResult.usage.monthlyTasks)} {t.monthlyTasks.toLowerCase()}</strong></div><div><span>{t.memorySystems}</span><strong>{scaledResult.capacity.screeningSystems === null ? "—" : `≥ ${scaledResult.capacity.screeningSystems}`}</strong></div></div></div>
           <div className="comparison-panel">
@@ -739,6 +823,7 @@ export default function Home() {
             <div className="break-even-row"><div><span>{t.breakEven}</span><strong>{t.pending} · CAPEX</strong></div><p>{t.breakEvenNote}</p></div>
           </div>
         </div>
+        </details>
       </section>
 
       <section className="bottom-accordions" id="method">
@@ -753,7 +838,7 @@ export default function Home() {
         </details>
       </section>
 
-      <footer><a className="brand footer-brand" href="#top"><span className="brand-mark">A·E</span><span>AI Compute<br />Economics Advisor</span></a><p>{t.footer}</p><a href="#top">↑ Top</a></footer>
+      <footer><a className="brand footer-brand" href="#top"><span className="brand-mark">A·E</span><span>AI Compute<br />Economics Advisor</span></a><p>{t.footer}</p><div className="footer-links"><a href="/maintenance">{t.maintenance}</a><a href="#top">↑ Top</a></div></footer>
     </main>
   );
 }

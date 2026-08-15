@@ -50,8 +50,10 @@ export type CloudOffering = {
   region: string;
   serviceTier: string;
   contextWindowTokens: number;
+  maxOutputTokens?: number;
   inputUsdPerMillion: number;
   cachedInputUsdPerMillion: number;
+  cacheWriteUsdPerMillion?: number;
   outputUsdPerMillion: number;
   cacheLabel: { en: string; zh: string };
   pricingNote: { en: string; zh: string };
@@ -63,8 +65,10 @@ export type CloudOffering = {
     comparison: ">" | ">=";
     inputUsdPerMillion: number;
     cachedInputUsdPerMillion: number;
+    cacheWriteUsdPerMillion?: number;
     outputUsdPerMillion: number;
   };
+  regionalUpliftPct?: number;
   sourceId: string;
   lastVerified: string;
 };
@@ -716,7 +720,31 @@ export const products: ComputeProduct[] = [
 
 export const cloudOfferings: CloudOffering[] = [
   {
-    id: "openai-gpt-5.5", name: "GPT-5.5 · Standard", provider: "OpenAI", modelId: "gpt-5.5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1050000,
+    id: "openai-gpt-5.6-sol", name: "GPT-5.6 Sol · Latest", provider: "OpenAI", modelId: "gpt-5.6-sol", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1050000, maxOutputTokens: 128000,
+    inputUsdPerMillion: 5, cachedInputUsdPerMillion: 0.5, cacheWriteUsdPerMillion: 6.25, outputUsdPerMillion: 30,
+    cacheLabel: { en: "Cached input", zh: "Cached Input" }, availability: { en: "Latest flagship", zh: "最新旗舰" },
+    pricingNote: { en: "Prompts over 272K use 2× input and 1.5× output rates. Cache writes are 1.25× uncached input; eligible regional processing adds 10%.", zh: "Prompt 超过 272K 时，Input 按 2×、Output 按 1.5×计费。Cache Write 为未缓存 Input 的 1.25×；适用的区域处理加价 10%。" },
+    longContext: { thresholdTokens: 272000, comparison: ">", inputUsdPerMillion: 10, cachedInputUsdPerMillion: 1, cacheWriteUsdPerMillion: 12.5, outputUsdPerMillion: 45 }, regionalUpliftPct: 10,
+    sourceId: "cloud-openai", lastVerified: "2026-08-15",
+  },
+  {
+    id: "openai-gpt-5.6-terra", name: "GPT-5.6 Terra · Latest", provider: "OpenAI", modelId: "gpt-5.6-terra", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1050000, maxOutputTokens: 128000,
+    inputUsdPerMillion: 2, cachedInputUsdPerMillion: 0.2, cacheWriteUsdPerMillion: 2.5, outputUsdPerMillion: 12,
+    cacheLabel: { en: "Cached input", zh: "Cached Input" }, availability: { en: "Latest balanced tier", zh: "最新平衡档" },
+    pricingNote: { en: "Prompts over 272K use 2× input and 1.5× output rates. Cache writes and eligible regional processing are separate.", zh: "Prompt 超过 272K 时，Input 按 2×、Output 按 1.5×计费；Cache Write 与适用的区域处理另计。" },
+    longContext: { thresholdTokens: 272000, comparison: ">", inputUsdPerMillion: 4, cachedInputUsdPerMillion: 0.4, cacheWriteUsdPerMillion: 5, outputUsdPerMillion: 18 }, regionalUpliftPct: 10,
+    sourceId: "cloud-openai", lastVerified: "2026-08-15",
+  },
+  {
+    id: "openai-gpt-5.6-luna", name: "GPT-5.6 Luna · Latest", provider: "OpenAI", modelId: "gpt-5.6-luna", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1050000, maxOutputTokens: 128000,
+    inputUsdPerMillion: 0.2, cachedInputUsdPerMillion: 0.02, cacheWriteUsdPerMillion: 0.25, outputUsdPerMillion: 1.2,
+    cacheLabel: { en: "Cached input", zh: "Cached Input" }, availability: { en: "Latest efficient tier", zh: "最新高效档" },
+    pricingNote: { en: "Prompts over 272K use 2× input and 1.5× output rates. Cache writes and eligible regional processing are separate.", zh: "Prompt 超过 272K 时，Input 按 2×、Output 按 1.5×计费；Cache Write 与适用的区域处理另计。" },
+    longContext: { thresholdTokens: 272000, comparison: ">", inputUsdPerMillion: 0.4, cachedInputUsdPerMillion: 0.04, cacheWriteUsdPerMillion: 0.5, outputUsdPerMillion: 1.8 }, regionalUpliftPct: 10,
+    sourceId: "cloud-openai", lastVerified: "2026-08-15",
+  },
+  {
+    id: "openai-gpt-5.5", name: "GPT-5.5 · Previous", provider: "OpenAI", modelId: "gpt-5.5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1050000,
     inputUsdPerMillion: 5, cachedInputUsdPerMillion: 0.5, outputUsdPerMillion: 30,
     cacheLabel: { en: "Cached input", zh: "Cached Input" },
     pricingNote: { en: "Prompts over 272K use 2× input and 1.5× output rates; regional processing can add 10%.", zh: "Prompt 超过 272K 时，Input 按 2×、Output 按 1.5×计费；区域处理可能加价 10%。" },
@@ -724,7 +752,7 @@ export const cloudOfferings: CloudOffering[] = [
     sourceId: "cloud-openai", lastVerified: "2026-08-15",
   },
   {
-    id: "openai-gpt-5.4", name: "GPT-5.4 · Standard", provider: "OpenAI", modelId: "gpt-5.4", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1050000,
+    id: "openai-gpt-5.4", name: "GPT-5.4 · Previous", provider: "OpenAI", modelId: "gpt-5.4", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1050000,
     inputUsdPerMillion: 2.5, cachedInputUsdPerMillion: 0.25, outputUsdPerMillion: 15,
     cacheLabel: { en: "Cached input", zh: "Cached Input" },
     pricingNote: { en: "Prompts over 272K use 2× input and 1.5× output rates; regional processing can add 10%.", zh: "Prompt 超过 272K 时，Input 按 2×、Output 按 1.5×计费；区域处理可能加价 10%。" },
@@ -746,22 +774,29 @@ export const cloudOfferings: CloudOffering[] = [
     sourceId: "cloud-openai", lastVerified: "2026-08-15",
   },
   {
-    id: "anthropic-claude-opus-5", name: "Claude Opus 5", provider: "Anthropic", modelId: "claude-opus-5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1000000,
-    inputUsdPerMillion: 5, cachedInputUsdPerMillion: 0.5, outputUsdPerMillion: 25,
-    cacheLabel: { en: "Cache read", zh: "Cache Read" },
+    id: "anthropic-claude-fable-5", name: "Claude Fable 5 · Latest", provider: "Anthropic", modelId: "claude-fable-5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1000000, maxOutputTokens: 128000,
+    inputUsdPerMillion: 10, cachedInputUsdPerMillion: 1, cacheWriteUsdPerMillion: 12.5, outputUsdPerMillion: 50,
+    cacheLabel: { en: "Cache read", zh: "Cache Read" }, availability: { en: "Latest · generally available", zh: "最新 · 已广泛开放" },
+    pricingNote: { en: "Cache reads shown. Five-minute cache writes are $12.50/MTok and one-hour writes are $20/MTok; Fable uses a 30-day data-retention policy and is not ZDR.", zh: "此处展示 Cache Read。5 分钟 Cache Write 为 $12.50/MTok，1 小时为 $20/MTok；Fable 采用 30 天数据保留策略，并非 ZDR。" },
+    sourceId: "cloud-anthropic-fable", lastVerified: "2026-08-15",
+  },
+  {
+    id: "anthropic-claude-opus-5", name: "Claude Opus 5 · Latest", provider: "Anthropic", modelId: "claude-opus-5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1000000, maxOutputTokens: 128000,
+    inputUsdPerMillion: 5, cachedInputUsdPerMillion: 0.5, cacheWriteUsdPerMillion: 6.25, outputUsdPerMillion: 25,
+    cacheLabel: { en: "Cache read", zh: "Cache Read" }, availability: { en: "Latest Opus · generally available", zh: "最新 Opus · 已广泛开放" },
     pricingNote: { en: "Cache reads shown; 5-minute and 1-hour cache writes are billed separately. US-only inference is +10% where applicable.", zh: "此处展示 Cache Read；5 分钟与 1 小时 Cache Write 另行计费。适用型号的仅美国推理加价 10%。" },
     sourceId: "cloud-anthropic", lastVerified: "2026-08-15",
   },
   {
-    id: "anthropic-claude-sonnet-5", name: "Claude Sonnet 5", provider: "Anthropic", modelId: "claude-sonnet-5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1000000,
-    inputUsdPerMillion: 2, cachedInputUsdPerMillion: 0.2, outputUsdPerMillion: 10,
+    id: "anthropic-claude-sonnet-5", name: "Claude Sonnet 5 · Current", provider: "Anthropic", modelId: "claude-sonnet-5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 1000000, maxOutputTokens: 128000,
+    inputUsdPerMillion: 2, cachedInputUsdPerMillion: 0.2, cacheWriteUsdPerMillion: 2.5, outputUsdPerMillion: 10,
     cacheLabel: { en: "Cache read", zh: "Cache Read" },
     pricingNote: { en: "Current standard rate, not an introductory price. Cache writes are billed separately.", zh: "这是当前长期标准价，并非限时首发价；Cache Write 另行计费。" },
     sourceId: "cloud-anthropic", lastVerified: "2026-08-15",
   },
   {
-    id: "anthropic-claude-haiku-4.5", name: "Claude Haiku 4.5", provider: "Anthropic", modelId: "claude-haiku-4-5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 200000,
-    inputUsdPerMillion: 1, cachedInputUsdPerMillion: 0.1, outputUsdPerMillion: 5,
+    id: "anthropic-claude-haiku-4.5", name: "Claude Haiku 4.5 · Current", provider: "Anthropic", modelId: "claude-haiku-4-5", region: "Global API", serviceTier: "Standard", contextWindowTokens: 200000, maxOutputTokens: 64000,
+    inputUsdPerMillion: 1, cachedInputUsdPerMillion: 0.1, cacheWriteUsdPerMillion: 1.25, outputUsdPerMillion: 5,
     cacheLabel: { en: "Cache read", zh: "Cache Read" },
     pricingNote: { en: "Cache reads shown; cache writes and tool use are separate charges.", zh: "此处展示 Cache Read；Cache Write 与工具调用另行计费。" },
     sourceId: "cloud-anthropic", lastVerified: "2026-08-15",
@@ -1198,6 +1233,17 @@ export const sources: SourceRecord[] = [
     note: { en: "Standard token pricing; excludes tools, regional uplift and negotiated contracts.", zh: "标准 Token 价格；不含工具调用、区域加价与协议折扣。" },
   },
   {
+    id: "cloud-openai-latest-models",
+    provider: "OpenAI",
+    title: "Latest model guide — GPT-5.6 family",
+    category: "Cloud Pricing",
+    type: "Model guide",
+    url: "https://developers.openai.com/api/docs/guides/latest-model",
+    lastVerified: "2026-08-15",
+    confidence: "Official",
+    note: { en: "Official current-model guidance and GPT-5.6 Sol, Terra and Luna positioning; pricing is cross-checked against the API pricing table.", zh: "官方当前模型指南，以及 GPT-5.6 Sol、Terra、Luna 的定位；价格同时与 API 定价表交叉核验。" },
+  },
+  {
     id: "cloud-anthropic",
     provider: "Anthropic",
     title: "Claude API pricing",
@@ -1207,6 +1253,28 @@ export const sources: SourceRecord[] = [
     lastVerified: "2026-08-15",
     confidence: "Official",
     note: { en: "Input, cache-read and output token rates. Cache writes, tools and applicable US-only uplift are separate.", zh: "Input、Cache Read 与 Output 官方价格；Cache Write、工具费与适用的仅美国推理加价另计。" },
+  },
+  {
+    id: "cloud-anthropic-models",
+    provider: "Anthropic",
+    title: "Claude models overview",
+    category: "Cloud Pricing",
+    type: "Model catalog",
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview",
+    lastVerified: "2026-08-15",
+    confidence: "Official",
+    note: { en: "Official model IDs, availability, context windows and maximum output lengths for the current Claude family.", zh: "当前 Claude 家族的官方模型 ID、开放状态、Context Window 与最大输出长度。" },
+  },
+  {
+    id: "cloud-anthropic-fable",
+    provider: "Anthropic",
+    title: "Introducing Claude Fable 5 and Claude Mythos 5",
+    category: "Cloud Pricing",
+    type: "Model release + pricing",
+    url: "https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5-and-claude-mythos-5",
+    lastVerified: "2026-08-15",
+    confidence: "Official",
+    note: { en: "Fable 5 availability, retention behavior and official API positioning; token rates are cross-checked against the pricing table.", zh: "Fable 5 的开放状态、数据保留行为与官方 API 定位；Token 价格同时与官方定价表交叉核验。" },
   },
   {
     id: "cloud-xai",

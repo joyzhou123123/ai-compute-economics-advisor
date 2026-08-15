@@ -19,6 +19,7 @@ export type ScenarioInput = {
   };
   advanced: {
     cloudCacheHitRate: number;
+    hybridLocalShare: number;
     averageAgentTurns: number;
     retryRate: number;
     peakToAverageLoad: number;
@@ -104,10 +105,17 @@ export function calculateScenario(
 
   const cachedInputTokens = monthlyInputTokens * input.advanced.cloudCacheHitRate;
   const uncachedInputTokens = monthlyInputTokens - cachedInputTokens;
+  const averageInputTokensPerCall = input.workload.inputTokensPerTask / Math.max(1, input.advanced.averageAgentTurns);
+  const useLongContextRate = cloud.longContext
+    ? cloud.longContext.comparison === ">"
+      ? averageInputTokensPerCall > cloud.longContext.thresholdTokens
+      : averageInputTokensPerCall >= cloud.longContext.thresholdTokens
+    : false;
+  const cloudRates = useLongContextRate && cloud.longContext ? cloud.longContext : cloud;
   const cloudMonthly =
-    uncachedInputTokens / 1e6 * cloud.inputUsdPerMillion +
-    cachedInputTokens / 1e6 * cloud.cachedInputUsdPerMillion +
-    monthlyOutputTokens / 1e6 * cloud.outputUsdPerMillion;
+    uncachedInputTokens / 1e6 * cloudRates.inputUsdPerMillion +
+    cachedInputTokens / 1e6 * cloudRates.cachedInputUsdPerMillion +
+    monthlyOutputTokens / 1e6 * cloudRates.outputUsdPerMillion;
 
   const cloudEconomics = {
     monthlyCost: { state: "known", amount: cloudMonthly, currency: "USD", confidence: "Official" } as KnownMoney,
@@ -127,7 +135,9 @@ export function calculateScenario(
     localShare: 1,
   };
 
-  const localShare = input.characteristics.privacy === "local_only" ? 1 : input.characteristics.privacy === "sensitive" ? 0.75 : 0.4;
+  const localShare = input.characteristics.privacy === "local_only"
+    ? 1
+    : Math.min(1, Math.max(0, input.advanced.hybridLocalShare));
   const hybridCloudSubtotal = cloudMonthly * (1 - localShare);
   const hybridEconomics = {
     monthlyCost: { state: "pending", reason: "PENDING_CAPEX", knownSubtotal: hybridCloudSubtotal } as PendingMoney,

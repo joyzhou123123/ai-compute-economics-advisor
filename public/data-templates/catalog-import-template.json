@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.0",
+  "catalogVersion": "replace-with-release-name",
+  "preparedAt": "YYYY-MM-DD",
+  "instructions": {
+    "en": "Replace or remove every template_example record. Keep unknown values null; never use 0 for missing CAPEX. Every Official record must reference at least one ID from sources.",
+    "zh": "请替换或删除所有 template_example 示例记录。未知数据请保持为 null，绝不能用 0 表示缺失 CAPEX。每条 Official 记录必须至少关联一个 sources 中的 ID。"
+  },
+  "models": [
+    {
+      "id": "template-model-32b",
+      "recordStatus": "template_example",
+      "provider": "Replace with provider",
+      "family": "Replace with family",
+      "series": "Replace with series",
+      "name": "Template Model 32B",
+      "modelType": "dense",
+      "parametersB": 32,
+      "activeParametersB": 32,
+      "nativeContextTokens": 32768,
+      "extendedContextTokens": null,
+      "modalities": ["text"],
+      "capability": "advanced",
+      "quantizations": [
+        {
+          "id": "q4",
+          "label": "Q4 · 4-bit",
+          "bitsPerParameter": 4,
+          "packingOverheadRatio": 0.05,
+          "evidence": "Estimated"
+        }
+      ],
+      "kvCacheBytesPerToken": null,
+      "releaseDate": null,
+      "lifecycle": "active",
+      "confidence": "Mock",
+      "sourceIds": ["template-source-model"]
+    }
+  ],
+  "gpus": [
+    {
+      "id": "template-gpu-48",
+      "recordStatus": "template_example",
+      "vendor": "Replace with GPU vendor",
+      "name": "Template GPU 48GB",
+      "architecture": null,
+      "memoryGiB": 48,
+      "memoryType": null,
+      "memoryBandwidthGBps": null,
+      "totalBoardPowerW": null,
+      "confidence": "Mock",
+      "sourceIds": ["template-source-gpu"]
+    }
+  ],
+  "products": [
+    {
+      "id": "template-product-1x-gpu",
+      "recordStatus": "template_example",
+      "vendor": "Replace with product vendor",
+      "name": "Template Product · 1× GPU 48GB",
+      "shortName": "Template · 1× 48GB",
+      "sku": null,
+      "status": "validation_pending",
+      "gpuId": "template-gpu-48",
+      "gpuCount": 1,
+      "systemMemoryGiB": null,
+      "unifiedMemoryGiB": null,
+      "idlePowerW": null,
+      "loadPowerW": null,
+      "supportsModelSharding": false,
+      "shardingEvidence": "Not verified",
+      "supportedRuntimes": [],
+      "capex": {
+        "state": "not_provided",
+        "currency": null,
+        "amount": null,
+        "reason": "CAPEX_NOT_PROVIDED"
+      },
+      "confidence": "Mock",
+      "sourceIds": ["template-source-product"]
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "template-benchmark-001",
+      "recordStatus": "template_example",
+      "modelId": "template-model-32b",
+      "productId": "template-product-1x-gpu",
+      "quantizationId": "q4",
+      "runtime": "Replace with runtime",
+      "runtimeVersion": null,
+      "driverVersion": null,
+      "gpuCount": 1,
+      "modelSharding": false,
+      "contextTokens": 32768,
+      "inputTokens": 8192,
+      "outputTokens": 1024,
+      "batchSize": 1,
+      "concurrency": 1,
+      "prefillTokensPerSecond": null,
+      "decodeTokensPerSecond": null,
+      "ttftP50Ms": null,
+      "ttftP95Ms": null,
+      "peakMemoryGiB": null,
+      "averagePowerW": null,
+      "testedAt": null,
+      "testEnvironment": null,
+      "confidence": "Mock",
+      "sourceIds": ["template-source-benchmark"]
+    }
+  ],
+  "cloudPricing": [
+    {
+      "id": "template-cloud-model-global-standard",
+      "recordStatus": "template_example",
+      "provider": "Replace with provider",
+      "name": "Template Cloud Model",
+      "modelId": "replace-with-api-model-id",
+      "region": "Global API",
+      "serviceTier": "Standard",
+      "contextWindowTokens": 131072,
+      "currency": "USD",
+      "unitTokens": 1000000,
+      "inputUsdPerMillion": null,
+      "cachedInputUsdPerMillion": null,
+      "cacheWriteUsdPerMillion": null,
+      "outputUsdPerMillion": null,
+      "longContext": null,
+      "validFrom": null,
+      "validThrough": null,
+      "availability": "active",
+      "confidence": "Mock",
+      "sourceIds": ["template-source-cloud"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "template-source-model",
+      "recordStatus": "template_example",
+      "provider": "Replace with provider",
+      "title": "Official model documentation",
+      "category": "Models",
+      "type": "Official documentation",
+      "url": "https://replace-with-official-model-url.example",
+      "lastVerified": "YYYY-MM-DD",
+      "confidence": "Mock",
+      "note": {
+        "en": "Replace with a concise evidence note.",
+        "zh": "请替换为简洁的证据说明。"
+      }
+    },
+    {
+      "id": "template-source-gpu",
+      "recordStatus": "template_example",
+      "provider": "Replace with GPU vendor",
+      "title": "Official GPU specification",
+      "category": "Hardware",
+      "type": "Vendor specification",
+      "url": "https://replace-with-official-gpu-url.example",
+      "lastVerified": "YYYY-MM-DD",
+      "confidence": "Mock",
+      "note": { "en": "Replace this note.", "zh": "请替换此说明。" }
+    },
+    {
+      "id": "template-source-product",
+      "recordStatus": "template_example",
+      "provider": "Replace with product vendor",
+      "title": "Official product specification",
+      "category": "Hardware",
+      "type": "Vendor specification",
+      "url": "https://replace-with-official-product-url.example",
+      "lastVerified": "YYYY-MM-DD",
+      "confidence": "Mock",
+      "note": { "en": "Include the exact SKU and supported GPU count.", "zh": "请注明准确 SKU 与支持的 GPU 数量。" }
+    },
+    {
+      "id": "template-source-benchmark",
+      "recordStatus": "template_example",
+      "provider": "Internal lab or vendor",
+      "title": "Benchmark test record",
+      "category": "Methodology",
+      "type": "Measured or vendor benchmark",
+      "url": "https://replace-with-benchmark-record.example",
+      "lastVerified": "YYYY-MM-DD",
+      "confidence": "Mock",
+      "note": { "en": "Describe the exact test method.", "zh": "请说明完整测试方法。" }
+    },
+    {
+      "id": "template-source-cloud",
+      "recordStatus": "template_example",
+      "provider": "Replace with cloud provider",
+      "title": "Official API pricing",
+      "category": "Cloud Pricing",
+      "type": "Official pricing",
+      "url": "https://replace-with-official-pricing-url.example",
+      "lastVerified": "YYYY-MM-DD",
+      "confidence": "Mock",
+      "note": { "en": "Include region, tier and validity details.", "zh": "请注明区域、服务等级和有效期。" }
+    }
+  ],
+  "scenarioPresets": [
+    {
+      "id": "template-scenario",
+      "recordStatus": "template_example",
+      "label": { "en": "Template scenario", "zh": "示例场景" },
+      "description": { "en": "Replace with a business description.", "zh": "请替换为业务说明。" },
+      "workloadBasis": "user_tasks",
+      "workload": {
+        "teamSize": 30,
+        "tasksPerUserPerDay": 10,
+        "workingDaysPerMonth": 22,
+        "inputTokensPerTask": 20000,
+        "outputTokensPerTask": 2000,
+        "peakConcurrentUsers": 8
+      },
+      "characteristics": {
+        "requiredContextTokens": 32768,
+        "quality": "advanced",
+        "responsePriority": "balanced",
+        "dataBoundary": "sensitive_local"
+      },
+      "advanced": {
+        "cloudCacheHitRate": 0.35,
+        "averageAgentTurns": 4,
+        "retryRate": 0.08,
+        "peakToAverageLoad": 4,
+        "activeHoursPerDay": 8,
+        "targetTTFTSeconds": 2.5,
+        "targetDecodeTpsPerUser": 20,
+        "utilizationTarget": 0.7,
+        "localWorkloadShare": 0.75
+      },
+      "confidence": "Mock",
+      "sourceIds": []
+    }
+  ]
+}
