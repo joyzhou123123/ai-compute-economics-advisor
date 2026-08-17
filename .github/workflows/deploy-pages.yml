@@ -34,7 +34,10 @@ jobs:
         run: npm run build:pages
 
       - name: Prepare Pages artifact
-        run: touch dist/client/.nojekyll
+        run: |
+          mv dist/client/ai-compute-economics-advisor/_next dist/client/_next
+          rmdir dist/client/ai-compute-economics-advisor
+          touch dist/client/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
