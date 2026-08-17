@@ -4,6 +4,11 @@ import { useEffect, useMemo, useState, type DragEvent } from "react";
 import Link from "next/link";
 import styles from "./maintenance.module.css";
 
+export const dynamic = "force-static";
+
+const isGitHubPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "true";
+const homeHref = isGitHubPages ? "./" : "/";
+
 type Language = "en" | "zh";
 type Severity = "error" | "warning";
 
@@ -477,11 +482,11 @@ export default function MaintenancePage() {
   return (
     <main className={styles.page} id="top">
       <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label={t.back}>
+        <Link className={styles.brand} href={homeHref} aria-label={t.back}>
           <span className={styles.brandMark}>A·E</span>
           <span>AI Compute<br />Economics Advisor</span>
         </Link>
-        <Link className={styles.backLink} href="/">← {t.back}</Link>
+        <Link className={styles.backLink} href={homeHref}>← {t.back}</Link>
         <div className={styles.languageSwitch} aria-label={t.language}>
           <button type="button" className={language === "zh" ? styles.active : ""} aria-pressed={language === "zh"} onClick={() => setLanguage("zh")}>中文</button>
           <button type="button" className={language === "en" ? styles.active : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>

@@ -1,6 +1,6 @@
 # AI Compute Economics Advisor
 
-[Standalone demo / 独立访问](https://ai-compute-economics-advisor.joyzhou123.chatgpt.site)
+[Standalone demo / 独立访问](https://joyzhou123123.github.io/ai-compute-economics-advisor/)
 
 ## English
 

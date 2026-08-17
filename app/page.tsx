@@ -11,6 +11,10 @@ import {
 } from "./catalog";
 import { calculateScenario, formatCompact, formatUsd, type MoneyValue, type ScenarioInput } from "./engine";
 
+export const dynamic = "force-static";
+
+const isGitHubPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "true";
+
 const copy = {
   en: {
     navCalculator: "Calculator",
@@ -1419,7 +1423,7 @@ export default function Home() {
         </details>
       </section>
 
-      <footer><a className="brand footer-brand" href="#top"><span className="brand-mark">A·E</span><span>AI Compute<br />Economics Advisor</span></a><p>{t.footer}</p><div className="footer-links"><a href="/maintenance">{t.maintenance}</a><a href="#top">↑ Top</a></div></footer>
+      <footer><a className="brand footer-brand" href="#top"><span className="brand-mark">A·E</span><span>AI Compute<br />Economics Advisor</span></a><p>{t.footer}</p><div className="footer-links"><a href={isGitHubPages ? "./maintenance.html" : "/maintenance"}>{t.maintenance}</a><a href="#top">↑ Top</a></div></footer>
     </main>
   );
 }
