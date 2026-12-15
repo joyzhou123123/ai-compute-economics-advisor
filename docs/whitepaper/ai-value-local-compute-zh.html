@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>本地算力为什么值钱 · AI Value 白皮书 V1.1</title>
+<title>本地算力为什么值钱 · AI Value 白皮书 V1.2</title>
 <style>
 :root{--ink:#172d37;--muted:#526974;--line:#d5e1e2;--accent:#ae332b;--paper:#fff;--yellow:#fff2c8;--ok:#e7f2ea;--no:#f8e8e6}
 *{box-sizing:border-box}
@@ -42,7 +42,8 @@ td{border:1px solid #d3dfe0;padding:8px 9px;vertical-align:top;background:#fff}
 td.fit{background:var(--ok)}
 td.miss{background:var(--no)}
 td.wait{background:var(--yellow)}
-.caption{font-size:12px;color:var(--muted);margin:0 0 16px}
+.caption,.role{font-size:12px;color:var(--muted);margin:0 0 12px}
+.missing{background:var(--yellow);border-left:4px solid #d5a33b;padding:12px 15px;margin:8px 0 16px;color:#584a25;font-size:13.5px}
 code, .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-size:11px;color:#667c82}
 @media(max-width:760px){
@@ -56,7 +57,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   body{background:#fff}
   .toolbar{display:none}
   .paper{box-shadow:none;margin:0;max-width:none;padding:0}
-  td.fit,td.miss,td.wait,.note,.callout,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td.fit,td.miss,td.wait,.note,.callout,.banner,.missing{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   h2{break-after:avoid}
   tr{break-inside:avoid}
 }
@@ -64,13 +65,13 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 </head>
 <body>
 <div class="toolbar">
-  <strong>AI VALUE · V1.1 结构重构</strong>
+  <strong>AI VALUE · V1.2 完整叙事</strong>
   <a class="primary" href="ai-value-local-compute-en.html">English</a>
   <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
 </div>
 <main class="paper">
 <header class="cover">
-  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.1 · 2026-12-15</span></div>
+  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.2 · 2026-12-15</span></div>
   <p class="eyebrow">审阅稿 · 本地算力价值论证</p>
   <h1>本地算力为什么值钱</h1>
   <p class="subtitle">在第三方评测之前，用机型、模型和售价把这件事写清楚。Signal65 的经济研究是终稿的写法；这一版先把证明链收短。</p>
@@ -80,32 +81,59 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <div class="callout">
   <strong>这一版改了什么。</strong>
-  上一版沿用十三节并列结构：客户、方案、对照、测试、价值、经济账、混合、边界、交付、来源、Owner 表。证据还没到齐时，每一节都在等填写，本地算力的价值被摊薄。V1.1 只留一条链：命题成立的条件，是模型装得进一台已知售价的机器；装得进之后，售价对应一份可以事先算清的 token 买断量；装不进的工作，不进入这台机器的价值主张。YOGA Mini 与 EDGE 留在测试表里，不进入这台账。
+  V1.1 把证明收成一条链，叙事却缺了同事评审里要求先出现的章节。V1.2 按阅读顺序把这些章节立起来：客户要完成什么，方案的边界在哪里，拿什么对照，价值还有哪些维度，任务做得对不对，混合时怎么走，什么时候不该买，机器以外还要交付什么，谁可以公开背书。已有的适配表和售价买断仍写在原处。没有客户、实测和市场证据的章节只留待填字段，不补故事。
 </div>
 
 <div class="toc" id="contents">
   <h2>目录</h2>
   <nav aria-label="目录">
-    <a href="#claim">01 · 要证明的命题</a>
-    <a href="#fit">02 · 装得下，论证才开始</a>
-    <a href="#price">03 · 售价买断多少 token</a>
-    <a href="#beyond">04 · 账单之外本地还留下什么</a>
-    <a href="#later">05 · 交给第三方之前不写的三件事</a>
+    <a href="#summary">摘要</a>
+    <a href="#customer">01 · 客户、任务与现状</a>
+    <a href="#solution">02 · 方案与边界</a>
+    <a href="#claim">03 · 要证明的命题</a>
+    <a href="#fit">04 · 装得下，论证才开始</a>
+    <a href="#comparison">05 · 对照</a>
+    <a href="#price">06 · 售价买断多少 token</a>
+    <a href="#beyond">07 · 客户价值</a>
+    <a href="#results">08 · 结果与质量</a>
+    <a href="#hybrid">09 · 混合运行</a>
+    <a href="#limits">10 · 何时不选择</a>
+    <a href="#whole">11 · 完整产品与部署</a>
+    <a href="#market">12 · 市场证据</a>
+    <a href="#later">13 · 交给第三方之前不写的三件事</a>
     <a href="#sources">附录 · 公式与来源</a>
   </nav>
 </div>
 
+<section class="chapter" id="summary">
+  <h2><span>摘要</span>这篇现在能说完的部分</h2>
+  <p>本地算力的价值，现在能写死的只有一句：开源权重装得进一台已知售价的本地台式机，持续推理就从按 token 付费变成这台机器的售价。¥35,999 的 X Tower 提供两个 16GB 槽，¥131,999 的 X Tower 提供两个 48GB 槽。装不进槽的模型不进入这台机器的账。对着低价 API，硬件买断要到百亿 token 量级；对着 Sonnet、Terra 这一档，同一台入门机大约是 13 亿 token 上下。数据留在机器上、容量在采购当天配准，这两件事不折成节省金额。</p>
+  <div class="missing">[待补充] 这篇摘要仍缺主语：目标客户是谁，要完成的任务是什么，今天的做法比这条证明链差在哪里。有了第 01 节才能把上面三句改写成给该客户的结论。</div>
+</section>
+
+<section class="chapter" id="customer">
+  <h2><span>01</span>客户、任务与现状</h2>
+  <p class="role">叙事从购买理由开始。没有这一章，后面的适配表和买断量没有主语。</p>
+  <div class="missing">[待补充] 目标客户、行业、地区、使用部门。终端用户、技术买家、预算决策者，以及为什么现在要解决。今天如何完成这项任务，时间、成本或错误率的基线。任务样本从哪里来。</div>
+</section>
+
+<section class="chapter" id="solution">
+  <h2><span>02</span>方案与边界</h2>
+  <p class="role">这一章说明卖出去的是一台本地台式机和它的运行边界。两台在售配置的显存槽写在第 04 节，这里补软件和数据路径。</p>
+  <div class="missing">[待补充] 产品全称与版本，推理运行时，量化，驱动与固件。数据从哪里进入、停在哪里、是否离开这台机器。已经交付的组件，任务必需但还没有的组件，以及只存在于规划中的组件。规划不写成现有能力。</div>
+</section>
+
 <section class="chapter" id="claim">
-  <h2><span>01</span>要证明的命题</h2>
+  <h2><span>03</span>要证明的命题</h2>
   <p class="kicker">PROPOSITION</p>
   <p class="claim">当一个开源权重模型装得进一台已知售价的本地台式机，持续发生的推理就不再按 token 付费，而变成这台机器的售价。</p>
   <p>这是现在能够证明的全部，也是值得先写硬的全部。Agent 把一次对话拉长成许多轮工具调用之后，token 体积上去，交互延迟的约束放松。Signal65 在 2026 年 5 月的公开研究里把这件事写成对戴尔本地基础设施的两年总拥有成本；那份研究由戴尔委托，数字属于戴尔的机型和他们的测试。我们借用的是论证顺序：先确认工作装得下，再拿整机售价去对持续的 API 账单。在自己的第三方测量完成之前，不引用他们的节省百分比，也不把文章写成“云和本地各有场景”的综述。</p>
-  <p>这一版明确放下三件事，留到第 05 节：任务做对的比例、这台机器每秒能吐出多少 token、含电力和人工的完整总拥有成本。没有这三项，就不能写回收月数已经实现，也不能写本地质量等同于某一档云模型。</p>
+  <p>这一版明确放下三件事，留到第 13 节：任务做对的比例、这台机器每秒能吐出多少 token、含电力和人工的完整总拥有成本。没有这三项，就不能写回收月数已经实现，也不能写本地质量等同于某一档云模型。</p>
 </section>
 
 <section class="chapter" id="fit">
-  <h2><span>02</span>装得下，论证才开始</h2>
-  <p>证明工具是 sizing model：<a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a> 里的机型与模型目录，加上本仓库里的云价格目录。目录回答一个二元问题：这份权重的下限，落不落在单卡显存里。落得进，才有第 03 节的账。落不进，这台机器对这个模型没有经济主张。</p>
+  <h2><span>04</span>装得下，论证才开始</h2>
+  <p>证明工具是 sizing model：<a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a> 里的机型与模型目录，加上本仓库里的云价格目录。目录回答一个二元问题：这份权重的下限，落不落在单卡显存里。落得进，才有第 06 节的账。落不进，这台机器对这个模型没有经济主张。</p>
   <p>双卡不把两张卡的显存自动加给同一个模型。分片尚未在本机验证。因此 2×16GB 是两个 16GB 并发槽，2×48GB 是两个 48GB 并发槽。并发槽提高的是同时能接待的会话数；单个模型的体积门槛仍按一张卡计算。</p>
 
   <h3>两台进入价值证明的在售配置</h3>
@@ -180,9 +208,15 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   <p>AI Fusion 方案评估表里的 YOGA Mini 和 EDGE 是测试平台。它们的行不作为售价、适配或容量证据。表里其余未给出销售价的机型，继续维持“待补充整机 CAPEX”，不用 GPU 标价填空。</p>
 </section>
 
+<section class="chapter" id="comparison">
+  <h2><span>05</span>对照</h2>
+  <p class="role">同事评审要求同时写下现状做法和客户真会考虑的替代，并且允许对照方在某些条件下更好。第 06 节只比较价格档，这一章负责说明对照是否公平。</p>
+  <div class="missing">[待补充] 客户今天用的工具和流程。会考虑的云 API、另一台设备，或不部署。对方的推荐配置，和本方案差在模型、上下文、并发还是数据位置。质量是否用同一批任务比较。尚未对齐的差异。哪一项结果对本地不利，也写在这里，不留到失败被问到的时候。</div>
+</section>
+
 <section class="chapter" id="price">
-  <h2><span>03</span>售价买断多少 token</h2>
-  <p>账只对第 02 节装得下的工作开。比较的是价格档，不是质量等价：本地跑的是 26B–35B 开源权重，云上的是目录里的托管 API。DeepSeek 限时价已于 2026-08-16 到期，不使用。</p>
+  <h2><span>06</span>售价买断多少 token</h2>
+  <p>账只对第 04 节装得下的工作开。比较的是价格档，不是质量等价：本地跑的是 26B–35B 开源权重，云上的是目录里的托管 API。DeepSeek 限时价已于 2026-08-16 到期，不使用。</p>
   <p>混合单价按 80% 输入、20% 输出，用来代表偏长提示的 agent 调用。这是规划比例，不是客户采样。汇率按 1 美元 = 7.20 人民币，只为把美元目录价和人民币售价放进同一个除法；报价日汇率一变，买断量反比变化。电力、维保、软件、人工和缓存命中都不在这张表里。因此表中的数字是硬件买断量，是完整总拥有成本的下限：真实成本只会更高，回收只会更晚。</p>
   <p class="mono">买断 token 数 = 整机售价（元） / 7.20 / 每百万 token 混合单价 × 1,000,000</p>
 
@@ -259,7 +293,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
   <h3>这张表实际证明了什么</h3>
   <ul>
-    <li>对着 Qwen3.7 Plus 或 GPT-5.6 Luna 这种低价档，¥35,999 的机器要持续吃掉一百亿 token 以上，硬件账单才与 API 账单持平。低价云在这个体积上仍然便宜。本地的理由要到第 04 节去找，不能靠这行数字。</li>
+    <li>对着 Qwen3.7 Plus 或 GPT-5.6 Luna 这种低价档，¥35,999 的机器要持续吃掉一百亿 token 以上，硬件账单才与 API 账单持平。低价云在这个体积上仍然便宜。本地的理由要到第 07 节去找，不能靠这行数字。</li>
     <li>对着 Claude Sonnet 5、GPT-5.6 Terra 这一档，同一台机器的硬件买断量落到 12–14 亿 token，24 个月里大约每月 0.5–0.6 亿 token。持续的团队级 agent 负载开始站在机器这边。质量是否同一档，尚未测量。</li>
     <li>¥131,999 的买断量始终是 ¥35,999 的 3.67 倍。工作若停在 Gemma 4 26B 的短上下文，专业机只是把回收线抬高。专业机的价值，是把 Ornith 1.5、Inkling 官方检查点和 LTX-2.5 的最低显存接住。</li>
     <li>第二张 GPU 不减少买断 token，因为它已经包含在整机售价里。它增加的是并发槽。没有本机吞吐数据之前，不能把“买断量”写成“这台机器做得到的产量”。</li>
@@ -268,16 +302,60 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 </section>
 
 <section class="chapter" id="beyond">
-  <h2><span>04</span>账单之外本地还留下什么</h2>
-  <p>第 03 节已经说明：对着低价 API，硬件买断经常来得太晚。本地台式机在两件 API 价目表不计价的事情上仍然成立。这两件不折算成节省金额。</p>
-  <h3>数据停在这台机器上</h3>
-  <p>提示、检索到的文档、工具返回和生成结果可以留在本地台式机里。需要数据不出域的任务，比较对象不是“哪边 token 更便宜”，而是“云调用是否被允许”。允许云的部分继续走 API；不允许的部分，只有装得进第 02 节槽位的模型才有本地路径。装不进的模型，数据约束也不能把 16GB 槽变成 48GB 槽。</p>
+  <h2><span>07</span>客户价值</h2>
+  <p class="role">价值按维度写，每一维都要有基线。新增能力不自动记成节省。下面两维已经能从适配和售价写出，其余维度留空。</p>
+  <p>第 06 节已经说明：对着低价 API，硬件买断经常来得太晚。本地台式机在两件 API 价目表不计价的事情上仍然成立。这两件不折算成节省金额。</p>
+  <h3>数据控制</h3>
+  <p>提示、检索到的文档、工具返回和生成结果可以留在本地台式机里。需要数据不出域的任务，比较对象是云调用是否被允许。允许的部分继续走 API；不允许的部分，只有装得进第 04 节槽位的模型才有本地路径。装不进的模型，数据约束也不能把 16GB 槽变成 48GB 槽。</p>
   <h3>容量在采购时已经配准</h3>
   <p>云的容量随账单弹性出现，也随提价、排队和区域策略消失。本地的容量是采购当天配准的：哪台机器、哪个槽、哪些模型。Sizing model 把这件事写成可复查的适配表，而不是一句“支持大模型”。报价时可以指着表说：这份 Ornith 1.5 的 4-bit 权重进 48GB 槽，不进 16GB 槽；LTX-2.5 按发行方最低要求进 48GB 槽，而且不参加 token 账。</p>
+  <h3>生产力</h3>
+  <div class="missing">[待补充] 相对第 01 节基线，同一任务省下的时间。必须同时写人工复核和重试，否则时间差不能算生产力。</div>
+  <h3>质量与风险</h3>
+  <div class="missing">[待补充] 错误率、漏检、违规输出相对今天做法的变化。没有第 08 节的通过率之前，这里保持空白。</div>
+  <h3>体验与连续性</h3>
+  <div class="missing">[待补充] 用户等待、断网或排队时这台机器是否仍可完成任务。需要本机延迟和离线范围，不能用显存规格代替。</div>
+  <h3>新增能力</h3>
+  <div class="missing">[待补充] 今天做不到、装上这台机器之后可以做的任务。单独列出，不折进节省金额。</div>
+</section>
+
+<section class="chapter" id="results">
+  <h2><span>08</span>结果与质量</h2>
+  <p class="role">吞吐和显存不属于这一章。这一章只回答工作是否做对。没有本机实测之前，整章留空。</p>
+  <div class="missing">[待补充] 任务从哪里来，样本数，什么算通过，谁评分。成功与失败并列，包括失败类型、重试和人工复核。延迟、并发和持续时长的原始记录。模型卡上的公开基准不填进这一章。</div>
+</section>
+
+<section class="chapter" id="hybrid">
+  <h2><span>09</span>混合运行</h2>
+  <p class="role">只有本地做不完、需要把一部分调用送到外部模型时，这一章才有正文。若方案不混合，写明不适用。</p>
+  <div class="missing">[待补充] 本地完成的任务比例，升级到外部的比例和原因，每任务外部费用，升级后质量是否仍用同一标准。数据在升级时是否离开这台机器。若不做混合：不适用，以及原因。</div>
+</section>
+
+<section class="chapter" id="limits">
+  <h2><span>10</span>何时不选择</h2>
+  <p class="role">从第 04 节和第 06 节已经能读出三种不该买的情况。客户现场的失败另计，不拿这三条代替。</p>
+  <ul>
+    <li>任务所需的模型装不进单卡槽。16GB 槽装不下 Ornith 1.5 的 4-bit 权重、Inkling 官方检查点，也达不到 LTX-2.5 的公开最低显存。</li>
+    <li>用量停在低价 API 的买断量以下，而且数据允许出域。这时账单在云上更低，本地没有第 07 节以外的理由。</li>
+    <li>要的是目录之外的闭源前沿模型。开源权重的价格档比较不能代替那个模型。</li>
+  </ul>
+  <div class="missing">[待补充] 在客户自己的任务上失败、效果不足，或替代方案更快、更便宜、更易交付的条件。由测试和销售按真实记录填写。</div>
+</section>
+
+<section class="chapter" id="whole">
+  <h2><span>11</span>完整产品与部署</h2>
+  <p class="role">读者买下的是能把任务跑起来的整套东西。台式机以外缺什么，就写在这里，不写成已经交付。</p>
+  <div class="missing">[待补充] 集成、账号与数据权限、运维、培训、保修与支持、合作伙伴。请分成三列：已经交付、任务必需但未交付、仅有规划。规划留在第三列。</div>
+</section>
+
+<section class="chapter" id="market">
+  <h2><span>12</span>市场证据</h2>
+  <p class="role">没有获准公开的客户、伙伴或独立测试，这一章保持空白。空白本身就是结论：目前没有第三方背书。</p>
+  <div class="missing">[待补充] 可公开的客户参考、合作伙伴承诺、独立测试机构与范围、谁批准对外引用。Signal65 不是这一章的证据。</div>
 </section>
 
 <section class="chapter" id="later">
-  <h2><span>05</span>交给第三方之前不写的三件事</h2>
+  <h2><span>13</span>交给第三方之前不写的三件事</h2>
   <p>终稿要长成 Signal65 那种第三方经济研究：真实任务、做对的比例、容量、同一口径的多年成本。现在缺的是测量，不是更多章节。下面三项齐了，才把这篇从论证稿改成中庸、可被复核的研究报告。</p>
   <table>
     <thead>
@@ -288,7 +366,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
         <td>任务是否做对</td>
         <td>模型卡上的公开基准，注明不是本机、不是客户任务。</td>
         <td>同一批任务在本地开源权重和对照 API 上的通过率、失败类型、人工复核。</td>
-        <td>价格档比较可以升格为同等质量下的成本比较。在此之前保持第 03 节的措辞。</td>
+        <td>价格档比较可以升格为同等质量下的成本比较。在此之前保持第 06 节的措辞。</td>
       </tr>
       <tr>
         <td>机器吐得出多少 token</td>
@@ -304,7 +382,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
       </tr>
     </tbody>
   </table>
-  <p>在这三项落地之前，对外只保留第 01 节那一句命题，并带上第 02 节的适配表和第 03 节的公式。不写“最多节省百分之多少”。</p>
+  <p>在这三项落地之前，对外只保留第 03 节那一句命题，并带上第 04 节的适配表和第 06 节的公式。不写“最多节省百分之多少”。</p>
 </section>
 
 <section class="chapter" id="sources">
@@ -325,7 +403,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   </ul>
   <p><a href="#contents">返回目录</a></p>
 </section>
-<footer>AI VALUE · 本地算力论证稿 V1.1 · 2026-12-15 · 审阅稿，请勿对外分发</footer>
+<footer>AI VALUE · 本地算力论证稿 V1.2 · 2026-12-15 · 审阅稿，请勿对外分发</footer>
 </main>
 </body>
 </html>

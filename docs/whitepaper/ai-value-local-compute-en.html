@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Why local compute is worth buying · AI Value White Paper V1.1</title>
+<title>Why local compute is worth buying · AI Value White Paper V1.2</title>
 <style>
 :root{--ink:#172d37;--muted:#526974;--line:#d5e1e2;--accent:#ae332b;--paper:#fff;--yellow:#fff2c8;--ok:#e7f2ea;--no:#f8e8e6}
 *{box-sizing:border-box}
@@ -42,7 +42,8 @@ td{border:1px solid #d3dfe0;padding:8px 9px;vertical-align:top;background:#fff}
 td.fit{background:var(--ok)}
 td.miss{background:var(--no)}
 td.wait{background:var(--yellow)}
-.caption{font-size:12px;color:var(--muted);margin:0 0 16px}
+.caption,.role{font-size:12px;color:var(--muted);margin:0 0 12px}
+.missing{background:var(--yellow);border-left:4px solid #d5a33b;padding:12px 15px;margin:8px 0 16px;color:#584a25;font-size:13.5px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-size:11px;color:#667c82}
 @media(max-width:760px){
@@ -56,7 +57,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   body{background:#fff}
   .toolbar{display:none}
   .paper{box-shadow:none;margin:0;max-width:none;padding:0}
-  td.fit,td.miss,td.wait,.note,.callout,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td.fit,td.miss,td.wait,.note,.callout,.banner,.missing{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   h2{break-after:avoid}
   tr{break-inside:avoid}
 }
@@ -64,13 +65,13 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 </head>
 <body>
 <div class="toolbar">
-  <strong>AI VALUE · V1.1 RESTRUCTURE</strong>
+  <strong>AI VALUE · V1.2 FULL NARRATIVE</strong>
   <a class="primary" href="ai-value-local-compute-zh.html">中文</a>
   <button type="button" onclick="window.print()">Print / Save PDF</button>
 </div>
 <main class="paper">
 <header class="cover">
-  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.1 · 2026-12-15</span></div>
+  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.2 · 2026-12-15</span></div>
   <p class="eyebrow">REVIEW DRAFT · LOCAL COMPUTE</p>
   <h1>Why local compute is worth buying</h1>
   <p class="subtitle">Before a third party measures it, say what the machines, the models, and the two sales prices already prove. A Signal65-style study is the later form. This version keeps the proof short.</p>
@@ -80,32 +81,59 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <div class="callout">
   <strong>What changed.</strong>
-  The previous outline was thirteen parallel sections: customer, solution, comparators, tests, value, economics, hybrid, limits, delivery, sources, and owner tables. While the evidence was still missing, every section waited to be filled in, and the value of local compute never accumulated. V1.1 keeps one chain. The proposition holds when a model fits a machine with a known sales price. The price then buys a calculable token volume. Work that does not fit never enters that machine’s claim. YOGA Mini and EDGE stay on the test sheet.
+  V1.1 kept the proof and dropped the chapters a reviewer expects to meet first. V1.2 puts those chapters back in reading order: who the work is for, where the offer stops, what it is compared with, which value levers remain open, whether the work is correct, how hybrid routing would run, when not to buy, what must be delivered besides the desktop PC, and who may be cited. The fit table and the token buyout stay written. Chapters without a customer, a measurement, or a market reference keep only the fields to fill.
 </div>
 
 <div class="toc" id="contents">
   <h2>CONTENTS</h2>
   <nav aria-label="Contents">
-    <a href="#claim">01 · The proposition</a>
-    <a href="#fit">02 · Fit comes first</a>
-    <a href="#price">03 · What the sales price buys</a>
-    <a href="#beyond">04 · What the invoice does not price</a>
-    <a href="#later">05 · Three measurements still withheld</a>
+    <a href="#summary">Summary</a>
+    <a href="#customer">01 · Customer, task, and baseline</a>
+    <a href="#solution">02 · Offer and boundary</a>
+    <a href="#claim">03 · The proposition</a>
+    <a href="#fit">04 · Fit comes first</a>
+    <a href="#comparison">05 · Comparators</a>
+    <a href="#price">06 · What the sales price buys</a>
+    <a href="#beyond">07 · Customer value</a>
+    <a href="#results">08 · Results and quality</a>
+    <a href="#hybrid">09 · Hybrid operation</a>
+    <a href="#limits">10 · When not to choose</a>
+    <a href="#whole">11 · Whole product and deployment</a>
+    <a href="#market">12 · Market evidence</a>
+    <a href="#later">13 · Three measurements still withheld</a>
     <a href="#sources">Appendix · Formula and sources</a>
   </nav>
 </div>
 
+<section class="chapter" id="summary">
+  <h2><span>Summary</span>What this draft can already say</h2>
+  <p>The only sentence that can be written firmly is this: once an open-weight model fits a local desktop PC with a known sales price, sustained inference stops being a per-token bill and becomes that machine’s price. The ¥35,999 X Tower offers two 16GB slots. The ¥131,999 X Tower offers two 48GB slots. A model that misses the slot never enters that machine’s ledger. Against a low API price the hardware buyout sits in the tens of billions of tokens; against a Sonnet or Terra tier the same entry system is about 1.3 billion tokens. Data that stays on the machine, and capacity fixed on the day of purchase, are not converted into a savings claim.</p>
+  <div class="missing">[TO FILL] The summary still has no subject: who the customer is, what task they need done, and how today’s method falls short of this proof. Section 01 has to exist before these sentences can be rewritten as a conclusion for that customer.</div>
+</section>
+
+<section class="chapter" id="customer">
+  <h2><span>01</span>Customer, task, and baseline</h2>
+  <p class="role">The story starts with the reason to buy. Without this chapter, the fit table and the buyout have no subject.</p>
+  <div class="missing">[TO FILL] Target customer, industry, region, and department. End user, technical buyer, economic buyer, and why the problem is being solved now. How the task is done today, with a baseline for time, cost, or error rate. Where the task sample comes from.</div>
+</section>
+
+<section class="chapter" id="solution">
+  <h2><span>02</span>Offer and boundary</h2>
+  <p class="role">This chapter says what is sold: a local desktop PC and the boundary it runs inside. The two priced memory slots are in section 04. Software and the data path belong here.</p>
+  <div class="missing">[TO FILL] Full product name and version, inference runtime, quantization, driver, and firmware. Where data enters, where it stays, and whether it leaves the machine. Components already delivered, components the task needs that are not delivered, and components that exist only as a plan. A plan is not a current capability.</div>
+</section>
+
 <section class="chapter" id="claim">
-  <h2><span>01</span>The proposition</h2>
+  <h2><span>03</span>The proposition</h2>
   <p class="kicker">PROPOSITION</p>
   <p class="claim">Once an open-weight model fits a local desktop PC with a known sales price, sustained inference stops being a per-token bill and becomes that machine’s price.</p>
   <p>That is the whole claim this draft can carry, and it is the claim worth writing firmly. Agents turn one chat into many tool-using turns, so token volume rises and interactive latency matters less. Signal65’s May 2026 study wrote that shift as a two-year cost comparison for Dell on-premises systems. Dell commissioned the work, and the percentages belong to Dell’s platforms and Dell’s tests. What we take is the order of argument: confirm that the work fits, then set a whole-system price against a sustained API bill. Until our own third-party measurement exists, this paper does not borrow their savings rates, and it does not open as a survey in which cloud and local are both reasonable.</p>
-  <p>Three results stay out until section 05: the share of tasks done correctly, how many tokens these machines actually emit, and a full cost that includes power and labor. Without them, the draft cannot state a realized payback month, and it cannot treat a local model as equivalent to a cloud tier.</p>
+  <p>Three results stay out until section 13: the share of tasks done correctly, how many tokens these machines actually emit, and a full cost that includes power and labor. Without them, the draft cannot state a realized payback month, and it cannot treat a local model as equivalent to a cloud tier.</p>
 </section>
 
 <section class="chapter" id="fit">
-  <h2><span>02</span>Fit comes first</h2>
-  <p>The proof instrument is the sizing model: the machine and model catalogs in <a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a>, plus the cloud price catalog in this repository. The catalog answers a binary question. Does the weight floor land inside one GPU’s memory? If it does, section 03 applies. If it does not, that machine has no economic claim on that model.</p>
+  <h2><span>04</span>Fit comes first</h2>
+  <p>The proof instrument is the sizing model: the machine and model catalogs in <a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a>, plus the cloud price catalog in this repository. The catalog answers a binary question. Does the weight floor land inside one GPU’s memory? If it does, section 06 applies. If it does not, that machine has no economic claim on that model.</p>
   <p>Two GPUs do not automatically pool their memory for one model. Sharding is not validated on these systems. A 2×16GB configuration is two 16GB concurrent slots. A 2×48GB configuration is two 48GB slots. The second slot raises how many sessions can run together. The size gate for a single model stays at one GPU.</p>
 
   <h3>The two priced configurations in the proof</h3>
@@ -180,9 +208,15 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   <p>YOGA Mini and EDGE, on the AI Fusion evaluation sheet, are test platforms. Their rows are not sales prices, fit results, or capacity evidence. Every other system on that sheet without a sales price stays at pending whole-system CAPEX. A GPU list price does not fill the gap.</p>
 </section>
 
+<section class="chapter" id="comparison">
+  <h2><span>05</span>Comparators</h2>
+  <p class="role">The review asked for the status quo and a realistic alternative in the same chapter, including conditions where the alternative is the better choice. Section 06 compares price tiers only. This chapter is where fairness of that comparison is stated.</p>
+  <div class="missing">[TO FILL] The tool and process the customer uses today. The cloud API, other system, or “do not deploy” they would actually consider. The other side’s recommended configuration, and whether the gap is model, context, concurrency, or where the data sits. Whether quality is judged on the same tasks. Differences not yet aligned. Any result that favors the alternative belongs here.</div>
+</section>
+
 <section class="chapter" id="price">
-  <h2><span>03</span>What the sales price buys</h2>
-  <p>The ledger opens only for work that fits in section 02. The comparison is a price tier, not a quality match: the local side is a 26B–35B open-weight model, and the cloud side is a hosted API from the catalog. The DeepSeek promotional rates expired on 16 August 2026 and are unused.</p>
+  <h2><span>06</span>What the sales price buys</h2>
+  <p>The ledger opens only for work that fits in section 04. The comparison is a price tier, not a quality match: the local side is a 26B–35B open-weight model, and the cloud side is a hosted API from the catalog. The DeepSeek promotional rates expired on 16 August 2026 and are unused.</p>
   <p>The blended rate assumes 80% input and 20% output, as a stand-in for long agent prompts. It is a planning mix, not a customer sample. The exchange rate is 7.20 RMB per US dollar, used only so a dollar list price and an RMB sales price share one division. Token volume moves inversely with the rate on the quote date. Power, maintenance, software, labor, and cache hits are outside the table. These figures are a hardware buyout, a floor under full cost: real cost is higher, and payback is later.</p>
   <p class="mono">tokens bought = sales price (RMB) / 7.20 / blended USD per million tokens × 1,000,000</p>
 
@@ -259,7 +293,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
   <h3>What the table actually shows</h3>
   <ul>
-    <li>Against a low list price such as Qwen3.7 Plus or GPT-5.6 Luna, the ¥35,999 machine has to absorb more than ten billion tokens before the hardware bill meets the API bill. At that volume the cheap cloud tier is still the lower invoice. The local reason, if any, is in section 04.</li>
+    <li>Against a low list price such as Qwen3.7 Plus or GPT-5.6 Luna, the ¥35,999 machine has to absorb more than ten billion tokens before the hardware bill meets the API bill. At that volume the cheap cloud tier is still the lower invoice. The local reason, if any, is in section 07.</li>
     <li>Against Claude Sonnet 5 or GPT-5.6 Terra, the same machine buys about 1.25–1.39 billion tokens, roughly 50–60 million a month over 24 months. A sustained team of agents starts to sit on the machine’s side of the invoice. Whether quality matches that tier is unmeasured.</li>
     <li>The ¥131,999 buyout is always 3.67 times the ¥35,999 buyout. If the work stays inside a short-context Gemma 4 26B, the larger system only raises the line it has to cross. Its value is catching Ornith 1.5, the official Inkling checkpoint, and the LTX-2.5 minimum.</li>
     <li>The second GPU does not shrink the token buyout, because it is already inside the sales price. It adds a concurrent slot. Until throughput is measured here, “tokens the price buys” is not “tokens the machine can produce.”</li>
@@ -268,16 +302,60 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 </section>
 
 <section class="chapter" id="beyond">
-  <h2><span>04</span>What the invoice does not price</h2>
-  <p>Section 03 already says the hardware buyout often arrives late against a cheap API. A local desktop PC still holds two things the API price list does not price. Neither is converted into a savings claim.</p>
-  <h3>The data stays on the machine</h3>
-  <p>Prompts, retrieved documents, tool results, and generations can remain on the local desktop PC. For work that is not allowed to leave the premises, the comparison is whether a cloud call is permitted. Permitted calls stay on the API. Calls that are not permitted have a local path only when the model fits a slot in section 02. A data constraint does not turn a 16GB slot into a 48GB slot.</p>
+  <h2><span>07</span>Customer value</h2>
+  <p class="role">Each value lever needs a baseline. A new capability is not recorded as savings. Two levers can already be written from fit and price. The others stay empty.</p>
+  <p>Section 06 already says the hardware buyout often arrives late against a cheap API. A local desktop PC still holds two things the API price list does not price. Neither is converted into a savings claim.</p>
+  <h3>Data control</h3>
+  <p>Prompts, retrieved documents, tool results, and generations can remain on the local desktop PC. For work that is not allowed to leave the premises, the comparison is whether a cloud call is permitted. Permitted calls stay on the API. Calls that are not permitted have a local path only when the model fits a slot in section 04. A data constraint does not turn a 16GB slot into a 48GB slot.</p>
   <h3>Capacity is fixed on the day of purchase</h3>
   <p>Cloud capacity appears with the bill and disappears with a price change, a queue, or a region policy. Local capacity is fixed at purchase: which machine, which slot, which models. The sizing model writes that as a fit table a buyer can recheck, rather than a line that says “supports large models.” A quote can point at the table: the 4-bit Ornith 1.5 weights enter the 48GB slot and do not enter the 16GB slot; LTX-2.5 enters the 48GB slot on the publisher’s minimum and stays out of the token ledger.</p>
+  <h3>Productivity</h3>
+  <div class="missing">[TO FILL] Time saved against the section 01 baseline on the same task. Human review and retries have to be in the same account, or the time difference is not productivity.</div>
+  <h3>Quality and risk</h3>
+  <div class="missing">[TO FILL] Change in error rate, missed findings, or disallowed output versus today’s method. This stays blank until section 08 has a pass rate.</div>
+  <h3>Experience and continuity</h3>
+  <div class="missing">[TO FILL] Whether the machine still completes the task while the user waits, the network drops, or a cloud queue forms. This needs measured latency and an offline scope, not a memory spec.</div>
+  <h3>New capability</h3>
+  <div class="missing">[TO FILL] Work the customer cannot do today and can do once this machine is in place. List it on its own. Do not fold it into savings.</div>
+</section>
+
+<section class="chapter" id="results">
+  <h2><span>08</span>Results and quality</h2>
+  <p class="role">Throughput and memory do not belong in this chapter. It answers only whether the work was done correctly. With no measurement on these machines, the chapter stays empty.</p>
+  <div class="missing">[TO FILL] Where the tasks come from, how many, what counts as a pass, and who scores them. Successes and failures together, including failure type, retries, and human review. Raw records for latency, concurrency, and duration. Public model-card benchmarks do not go in this chapter.</div>
+</section>
+
+<section class="chapter" id="hybrid">
+  <h2><span>09</span>Hybrid operation</h2>
+  <p class="role">This chapter has prose only when local execution is incomplete and some calls go to an external model. If the offer does not hybridize, say so.</p>
+  <div class="missing">[TO FILL] Share of tasks finished locally, share and reason for escalation, external fee per task, and whether quality after escalation uses the same bar. Whether data leaves the machine on escalation. If there is no hybrid path: not applicable, and why.</div>
+</section>
+
+<section class="chapter" id="limits">
+  <h2><span>10</span>When not to choose</h2>
+  <p class="role">Sections 04 and 06 already show three cases where the machine should not be bought. Failures on the customer’s own tasks are separate and stay empty.</p>
+  <ul>
+    <li>The model the task needs does not fit one slot. A 16GB slot does not hold Ornith 1.5 at 4-bit, the official Inkling checkpoint, or the published LTX-2.5 minimum.</li>
+    <li>Volume stays under the buyout of a low-price API, and the data is allowed to leave. The invoice is then lower in the cloud, and local compute has no reason beyond section 07.</li>
+    <li>The requirement is a closed frontier model outside the catalog. A price-tier comparison of open weights does not stand in for that model.</li>
+  </ul>
+  <div class="missing">[TO FILL] Conditions, from real records, where the customer’s own tasks fail, quality is short, or an alternative is faster, cheaper, or easier to deliver.</div>
+</section>
+
+<section class="chapter" id="whole">
+  <h2><span>11</span>Whole product and deployment</h2>
+  <p class="role">The buyer is purchasing whatever it takes to run the task. Anything beyond the desktop PC is named here, and is not described as already delivered.</p>
+  <div class="missing">[TO FILL] Integration, accounts and data rights, operations, training, warranty and support, partners. Split into three columns: delivered, required by the task but not delivered, and plan only. Plans stay in the third column.</div>
+</section>
+
+<section class="chapter" id="market">
+  <h2><span>12</span>Market evidence</h2>
+  <p class="role">Without a customer, partner, or independent test that may be cited, this chapter stays blank. The blank is the finding: there is no third-party endorsement yet.</p>
+  <div class="missing">[TO FILL] A customer reference cleared for publication, a partner commitment, an independent lab and its scope, and the person who approves the citation. Signal65 is not evidence in this chapter.</div>
 </section>
 
 <section class="chapter" id="later">
-  <h2><span>05</span>Three measurements still withheld</h2>
+  <h2><span>13</span>Three measurements still withheld</h2>
   <p>The later paper should read like a Signal65 study: real tasks, the share done correctly, capacity, and a multi-year cost on one set of books. What is missing is measurement, not more sections. When the three rows below exist, this argument can become a reviewable research note.</p>
   <table>
     <thead>
@@ -288,7 +366,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
         <td>Whether the work is right</td>
         <td>Public model-card benchmarks, labeled as not run here and not the customer’s tasks.</td>
         <td>Pass rate, failure type, and human review for the same tasks on the local weights and on the API used as the price tier.</td>
-        <td>A price-tier comparison can become a cost comparison at matched quality. Until then, section 03 keeps its wording.</td>
+        <td>A price-tier comparison can become a cost comparison at matched quality. Until then, section 06 keeps its wording.</td>
       </tr>
       <tr>
         <td>Whether the machine can emit the tokens</td>
@@ -304,7 +382,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
       </tr>
     </tbody>
   </table>
-  <p>Until those three land, the external claim is the sentence in section 01, with the fit table in section 02 and the formula in section 03. No “up to N percent savings.”</p>
+  <p>Until those three land, the external claim is the sentence in section 03, with the fit table in section 04 and the formula in section 06. No “up to N percent savings.”</p>
 </section>
 
 <section class="chapter" id="sources">
@@ -325,7 +403,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   </ul>
   <p><a href="#contents">Back to contents</a></p>
 </section>
-<footer>AI VALUE · Local compute argument V1.1 · 2026-12-15 · Review draft, not for distribution</footer>
+<footer>AI VALUE · Local compute argument V1.2 · 2026-12-15 · Review draft, not for distribution</footer>
 </main>
 </body>
 </html>
