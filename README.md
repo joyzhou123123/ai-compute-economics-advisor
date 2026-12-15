@@ -6,15 +6,15 @@
 
 [English · USD](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=en) · [中文 · 人民币](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh) · [多模型对比 / Compare models](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&view=models&models=5,6,7)
 
-Compare 22 model entries against 37 hardware configurations. Only models with complete local profiles get memory estimates. Rows represent separate deployments. Confirm availability and measured performance separately. Prices in USD use the same sources as CNY, with a default budget rate of 6.67 CNY/USD or the CFETS central parity rate.
+Compare 22 model entries against 37 hardware configurations. Only models with complete local profiles get memory estimates. Rows represent separate deployments. The recommended minimum CPU is Intel U5/CU5 or AMD Ryzen AI Max 300 Series. Confirm availability and measured performance separately. Prices in USD use the same sources as CNY, with a default budget rate of 6.67 CNY/USD or the CFETS central parity rate.
 
-在「硬件找模型」里填一次整机售价与月维护费，或在「模型找硬件」中勾选多个模型对比。显存按每个模型分别运行估算。实际供货和性能需另行确认。CPU 建议最低 U5 或 CU5，AI Fusion 1.0 和 2.0 系统内存分别至少 64 GB 和 32 GB，并发可选 1–4 路。
+在「硬件找模型」里填一次整机售价与月维护费，或在「模型找硬件」中勾选多个模型对比。显存按每个模型分别运行估算。实际供货和性能需另行确认。CPU 建议最低为 Intel U5/CU5 或 AMD Ryzen AI Max 300 Series，AI Fusion 1.0 和 2.0 系统内存分别至少 64 GB 和 32 GB，并发可选 1–4 路。
 
 ### GPU catalog export / 配置导出
 
-Open **GPU catalog**, filter if needed, choose CSV or JSON and select **Export**. Without filters, the download contains all 37 configurations in source order. JSON field names are stable across languages. CSV uses UTF-8 with a BOM for Excel. Each row includes the original `model` and `configuration`, normalized memory values, per-card bandwidth, peak compute and power where known. Missing numeric fields are null in JSON and empty in CSV.
+Open **GPU catalog**, filter if needed, choose CSV or JSON and select **Export**. Without filters, the download contains all 37 configurations grouped by system family. Configuration IDs stay the same when rows move. JSON field names are stable across languages. CSV uses UTF-8 with a BOM for Excel. Each row includes the current `model` and `configuration`, normalized memory values, per-card bandwidth, peak compute and power where known. Missing numeric fields are null in JSON and empty in CSV.
 
-打开「GPU 配置表」，选择 CSV 或 JSON，点击「导出」。默认导出全部 37 条，筛选后只导出当前结果。型号与配置保留原表写法。JSON 中的 `available_gpu_memory_gb` 表示整台设备的可分配显存，双卡能否合并使用取决于分片支持。报价及联系人不会写入导出文件。
+打开「GPU 配置表」，选择 CSV 或 JSON，点击「导出」。默认导出全部 37 条，筛选后只导出当前结果。机型按系列排列，同一机型下的 GPU 顺序和各配置的导出 ID 保持不变。JSON 中的 `available_gpu_memory_gb` 表示整台设备的可分配显存，双卡能否合并使用取决于分片支持。报价及联系人不会写入导出文件。
 
 ### Run and update / 运行与更新
 

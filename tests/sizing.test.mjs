@@ -21,14 +21,30 @@ test("sizing preserves GPU variants without status suffixes", () => {
 
 test("sizing includes the system requirements and public prices only", () => {
   assert.match(html, /concurrencyOptions=\[1,2,3,4\]/);
-  for (const v of ["U5", "CU5", "64 GB", "32 GB"]) assert.ok(html.includes(v));
+  const baseline = html.split("function baseline(){")[1].split("</div>")[0];
+  for (const v of ["Intel U5/CU5", "AMD Ryzen AI Max 300 Series", "64 GB", "32 GB"]) assert.ok(baseline.includes(v));
   assert.ok(snapshot.fx.value > 0);
   assert.deepEqual(snapshot.events, []);
   assert.deepEqual(Object.keys(snapshot.sources).sort(),
     ["ali", "d14", "d70", "fal", "ltx", "or", "orn", "q14", "q32"]);
 });
 
-test("catalog keeps original system names and GPU pairings", () => {
+test("family grouping keeps configuration IDs stable and UI indices aligned", () => {
+  assert.deepEqual(devices.map(d => d.catalogId), [
+    1, 2, 3, 4, 5, 6, 7, 8,
+    13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
+    9, 10, 36, 11, 12, 34, 35, 29, 33, 31, 30, 32, 37
+  ]);
+  devices.forEach((d, index) => assert.equal(d.j, index));
+  assert.match(html, /id:d\.catalogId/);
+  assert.deepEqual([...new Set(devices.map(d => d.model))], [
+    "ThinkCentre X Tower", "ThinkCentre X Tower Gen 2", "ThinkCentre X Ultra",
+    "ThinkCentre neo50t Gen7", "TSK-G4", "TSK-G5", "M90a Pro Gen7 (AIO)",
+    "M90q Gen7", "M90s Gen7", "M90t Gen7", "Yoga Mini Ultra", "YangTian T490INS"
+  ]);
+});
+
+test("catalog keeps approved system names and GPU pairings", () => {
   const cards = model => devices.filter(d => d.model === model).map(d => d.card);
   assert.equal(new Set(devices.map(d => d.model)).size, 12);
   for (const model of ["TSK-G4", "TSK-G5"]) {
@@ -43,7 +59,7 @@ test("catalog keeps original system names and GPU pairings", () => {
     "总计 192GB，可分配 160GB 给 GPU",
     "总计 128GB，可分配 96GB 给 GPU",
   ]);
-  assert.deepEqual(cards("Yoga X Ultra"), ["总计 128GB，可分配 96GB 给 GPU"]);
+  assert.deepEqual(cards("Yoga Mini Ultra"), ["总计 128GB，可分配 96GB 给 GPU"]);
   assert.doesNotMatch(html, /Desktop [AB]|Reference workstation|容量示例|statusSuffix/);
 });
 
