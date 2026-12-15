@@ -1,0 +1,776 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Sizing Tool</title>
+<style>*{box-sizing:border-box}body{--ink:#172e2a;--green:#087555;--rule:#dfe8e3;--soft:#edf6f1;margin:0;color:var(--ink);font:14px/1.55 "Inter","PingFang SC","Microsoft Yahei",Arial,sans-serif;background:#f4f7f5;font-variant-numeric:tabular-nums}
+.wrap{width:min(1280px,93%);margin:auto}header{background:#173d33;color:white}header .wrap{min-height:78px}h1,h2,h3{margin:0}h1{font:650 23px Arial;letter-spacing:-.7px;display:flex;align-items:center;gap:12px}h2{font-size:19px}h3{font-size:15px}#mark{display:grid;place-items:center;height:37px;width:37px;color:#144335;background:#9ee7c1;border-radius:10px}svg{width:17px;height:17px;stroke-width:1.8;vertical-align:middle}#mark svg{width:25px;height:25px}
+.line,.tools,#modes,#usage,.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:space-between}small,footer,.sub,label{font-size:12px;color:#5c716a}small{display:block}header small{color:#c3dfd3;margin-right:8px}button,input,select{border:1px solid #cfdcd5;border-radius:8px;font:inherit;background:white;color:inherit;min-width:0;padding:8px 12px}button,a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none;font-weight:550;color:var(--green);font-size:13px}button:hover{background:#e9f6ef;border-color:#7fbe9f}header button{color:white;border-color:#54776d;background:#294d43}header button:hover{background:#386655}button:disabled{opacity:.65;cursor:default}button.primary,#modes .on{background:var(--green);color:white;border-color:var(--green)}nav{margin:24px 0 16px}#modes{gap:4px;border-radius:11px;padding:4px;background:#e3ebe6}#modes button{font-size:14px;padding:8px 20px;border:0;background:none}#how,.link{background:none;border:0;padding:2px}
+section,dialog{background:white;border:1px solid var(--rule);border-radius:16px;box-shadow:0 4px 16px #183f3305;overflow:hidden}.grid{display:grid;gap:14px;padding:20px 24px;grid-template-columns:minmax(260px,2.3fr) 1.2fr 1fr 1fr .8fr .85fr}
+label{display:block}select,input{margin-top:6px;width:100%;font-size:14px;color:var(--ink);height:40px}select{padding:0 7px}input:focus,select:focus{outline:2px solid #5dba97;outline-offset:1px}input:invalid{border-color:#c14632}#summary{border-top:1px solid var(--rule);background:linear-gradient(105deg,#f1faf5,#f8fbf9);padding:20px 24px;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:18px;align-items:center}#summary>div+div{border-left:1px solid #dbe9e1;padding-left:24px}.metric{font:600 25px/1.55 Arial;letter-spacing:-.65px;color:#123e30}.metric.accent{color:var(--green)}.metric span{font-size:14px;letter-spacing:0}.sub{line-height:1.6}.title{margin:26px 0 14px}#usage{background:#fcfdfc;padding:14px 22px;gap:9px 20px;font-size:13px;border-bottom:1px solid var(--rule)}#usage b{font-size:14px}.badge,.state{display:inline-block;padding:3px 8px;border-radius:6px;color:var(--green);background:#e7f6ed;font-size:12px;font-weight:550}.warn{color:#965409;background:#fff3dc}.mute{background:#f0f3f2;color:#536963}.bad{color:#b6382a}.good{color:#087353}
+#filters{padding:13px 20px}#filters:empty{display:none}#filters button{border:0;color:#65786f;background:none;padding:7px 10px}#filters button.on{background:#e9f4ef;color:#05684b}#filters input{vertical-align:middle;margin:0 5px 1px;width:15px;height:15px;accent-color:var(--green)}
+#results{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;min-width:910px}th,td{border-top:1px solid #e6ede9;padding:14px 12px;font-size:14px;vertical-align:middle}th{font-size:12px;color:#50675f;background:#f5f8f6;white-space:nowrap;font-weight:550;padding-block:11px}th:first-child,td:first-child{padding-left:23px}td:last-child,th:last-child{padding-right:23px}td:first-child{width:24%}td small{margin-top:3px}.money{width:13%}td input{margin:0;border:1px solid #9acfb9;background:#f9fffc;padding:8px 9px;font-size:14px}td strong{font-size:17px}tr:hover{background:#fbfdfc}.logo,.letter{width:23px;height:23px;vertical-align:middle;margin-right:8px}.empty{padding:32px;text-align:center}footer{padding:15px 4px 28px;line-height:1.9}dialog{width:min(560px,94vw);padding:24px;overflow:auto;color:inherit}dialog::backdrop{background:#0c241f5c}dialog .grid{grid-template-columns:1fr 1fr;padding:20px 0}dialog p{color:#4c655a}dialog .rate{border-top:1px solid var(--rule);margin-top:14px;padding:15px 1px 0}#close{padding:0 10px;font-size:21px}#body small{margin:6px 0}
+@media(max-width:1050px){.grid{grid-template-columns:2fr 1fr 1fr}#summary{grid-template-columns:1fr 1fr}#summary>div:nth-child(3){border:0;padding:0}}
+@media(max-width:700px){header .wrap{padding:14px 0}h1{font-size:20px}.grid{grid-template-columns:1fr 1fr;gap:10px;padding:14px}#params label:first-child{grid-column:span 2}#summary{padding:15px;gap:13px 6px}#summary>div+div{padding-left:11px}.metric{font-size:20px}.tools small{width:100%}.tools button{padding:5px 10px}nav{margin-top:16px}#modes button{font-size:13px;padding:7px 8px}.title{margin-top:20px}h2{font-size:16px}#usage,#filters{padding:12px;gap:6px 10px}#filters button{padding:6px}.inline{gap:4px}#results{max-height:65vh}th{position:sticky;top:0}dialog{padding:16px}}
+[hidden]{display:none!important}#summary label input{margin-top:6px} .metric{overflow-wrap:anywhere}td{overflow-wrap:anywhere}
+header .wrap{min-height:68px}.wrap{max-width:1210px}nav{margin:19px 0 15px}#results{overflow:visible;max-height:none}
+.pick,.tune,.suggest,.memory{display:grid;gap:18px;align-items:center}
+.pick{grid-template-columns:1.45fr 1.55fr 1fr 1fr;padding:19px 22px}.pick.sizing{grid-template-columns:1fr 1.9fr}
+.pick .muted{grid-column:span 2;color:#637970}.settings{padding:14px 22px;background:#f5fbf8;border-top:1px solid var(--rule)}.summary{font-size:14px;color:#12694f;display:flex;gap:9px;align-items:center}.settings select,.tune select{height:35px;min-width:82px}.tune{grid-template-columns:1fr 1fr 1fr 1.6fr;gap:12px}.settings .tune{width:56%}.pick input{border-color:#95c4ae;background:#fbfffd}.title{margin:22px 0 12px}
+.scroll{overflow-x:auto}.scroll table{min-width:930px}.scroll td{padding-block:12px}.scroll td:first-child{width:23%}.scroll td:last-child{width:92px}.scroll td strong{font-size:16px}#usage .primary{margin-left:auto}.more{padding:15px 20px;border-top:1px solid var(--rule)}.warning{background:#fff6e5;padding:12px 22px;color:#77501d}.warning button{margin-left:8px}.active{background:#f0faf5}
+.memory{background:#eff8f3;grid-template-columns:22% 1fr;padding:25px 28px;gap:22px}.need strong{display:block;color:#116446;font-size:32px;line-height:1.4;letter-spacing:-.6px}.split{max-width:780px}.split .line{font-size:13px}.bar{border-radius:4px;overflow:hidden;background:#d4e4dd;display:flex;height:11px;margin:10px 0}.bar i{display:block;height:100%;background:#128361}.bar i+i{background:#77c6a5}.suggest{grid-template-columns:1.1fr 2fr 1fr;gap:30px;padding:22px 26px}.suggest+.suggest{border-top:1px solid var(--rule)}.suggest button{justify-self:end}.suggest small{margin-top:4px}.suggest select{margin:0}section.empty{margin-top:18px}
+dialog{width:min(660px,94vw)}dialog h3{margin-top:16px}dialog .memory{padding:14px 16px;border-radius:8px;grid-template-columns:105px 1fr}dialog .need strong{font-size:24px}dialog .split .line{font-size:12px;gap:5px}.fact{padding:5px 0;gap:6px}.contrast{border-block:1px solid var(--rule);padding-bottom:12px}.contrast h3{margin:14px 0;color:#07593c}.contrast .bar{margin:0 0 7px;background:#f1f4f3}.cloud i{background:#96a4a1}.private .fact{background:#f0f6f3;padding:10px 12px;margin-top:10px}.rate button{white-space:normal}summary{cursor:pointer;padding:8px 0}
+@media(max-width:1050px){.pick{grid-template-columns:1fr 1fr}.pick.sizing{grid-template-columns:1fr}.settings .tune{width:62%}.summary{font-size:13px}#usage{gap:10px}.suggest{gap:12px;grid-template-columns:1fr 1.8fr 1fr}}
+@media(max-width:810px){.settings .tune{width:100%}.suggest,.memory{grid-template-columns:1fr;gap:10px;padding:16px}.suggest button{justify-self:start}.pick,.settings{padding:14px}.pick{gap:10px}.tools small{width:auto}.tools{gap:7px}.tools button{font-size:12px}#usage .primary{margin-left:0}.tune{gap:7px;grid-template-columns:1fr 1fr}.memory .line{font-size:12px}dialog .memory{grid-template-columns:1fr}.summary{gap:4px}.pick label:nth-child(1),.pick label:nth-child(2){grid-column:1/-1}.tune label:nth-child(1),.tune label:nth-child(2){grid-column:auto}.scroll table,.scroll tbody,.scroll tr{display:block;min-width:0}.scroll thead{display:none}.scroll tr{border-top:1px solid var(--rule);padding:14px}.scroll td,.scroll td:first-child,.scroll td:last-child{border:0;padding:4px 0;display:flex;align-items:center;width:100%;justify-content:space-between}.scroll td:first-child{justify-content:start}.scroll td:nth-child(2):before{content:"显存需求"}.scroll td:nth-child(3):before{content:"输入 / 输出"}.scroll td:nth-child(4):before{content:"全云月费"}.scroll td:nth-child(5):before{content:"周期净节省"}.scroll tr:has(td:nth-child(7)) td:nth-child(6):before{content:"回本期"}.scroll td:before{color:#62786e;font-size:12px}.scroll td:last-child{justify-content:end}}
+@media print{header,main,.private,#close{display:none!important}dialog[open]{position:static;width:100%;max-width:none;overflow:visible;max-height:none;padding:0;border:none;box-shadow:none;margin:0}dialog::backdrop{background:none}body{background:#fff;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}body:before{content:"AI Sizing Tool";font-size:20px;font-weight:bold}dialog .memory{grid-template-columns:120px 1fr}dialog p{margin:7px 0}}
+.load{padding:10px 14px;border-radius:9px;background:#f3f6f5}.load .fact{padding:0}#body details{margin:10px 0 16px}#body details summary{color:var(--green)}.settings .summary{flex-wrap:wrap}
+@media print{dialog[open]{padding:12px 14px}.load{margin-bottom:8px}body{padding:16px}}
+#sync,#ref{background:none;border:0;padding:4px;font-size:12px;font-weight:400}#sync{color:#cfebdc}#ref{color:#556e65}#fx{padding:6px 10px}#how{margin-left:10px}.pickrate{display:flex;align-items:center;gap:14px;padding:13px;border:1px solid var(--rule);border-radius:10px;margin:10px 0;font-size:14px;color:var(--ink);cursor:pointer}.pickrate:has(input:checked){background:#eef9f4;border-color:#73b999}.pickrate input{width:16px;height:16px;accent-color:var(--green);margin:0}.pickrate small{margin:3px 0!important}#fxForm>.line{margin-top:18px}
+html[lang=en] .scroll table{min-width:1000px}html[lang=en] .scroll td{overflow-wrap:normal}html[lang=en] .scroll td:first-child{width:21%}html[lang=en] .pick{gap:12px}html[lang=en] .pick label{font-size:13px}html[lang=en] #usage{gap:10px}
+@media(max-width:970px){header .wrap{padding:12px 0}.fxbar{gap:6px}#how{margin-left:0}}
+@media(max-width:810px){html[lang=en] .scroll table{min-width:0}html[lang=en] .scroll td:nth-child(2):before{content:"VRAM"}html[lang=en] .scroll td:nth-child(3):before{content:"In / out"}html[lang=en] .scroll td:nth-child(4):before{content:"Cloud / mo"}html[lang=en] .scroll td:nth-child(5):before{content:"Net savings"}html[lang=en] .scroll tr:has(td:nth-child(7)) td:nth-child(6):before{content:"Payback"}html[lang=en] .scroll td:nth-child(3){flex-wrap:wrap}html[lang=en] .scroll td:nth-child(3) small{width:100%;text-align:right}html[lang=en] #modes button{font-size:12px;padding:8px}#sync{width:100%;justify-content:flex-start}#ref{font-size:11px}#lang,#refresh,#reset{padding:7px;font-size:11px}.tools{justify-content:start}}
+#modes button{padding:8px 13px}#modes button:nth-child(3){color:var(--green)}.device-data{margin:0 22px;padding:0 0 15px;color:#526f63;font-size:13px}.device-data .inline{gap:16px}.device-data .inline>span:not(.badge){color:#667e74}.device-data button{font-size:12px}
+dialog.wide{width:min(1550px,97vw);max-width:97vw;max-height:96vh;padding:20px}.tableBox{overflow:auto;isolation:isolate;max-width:100%}.tableBox table{min-width:0}.tableBox th,.tableBox td{width:auto;font-size:13px;padding:11px 14px;white-space:normal;overflow-wrap:normal}.tableBox td small{font-size:12px}.tableBox th{font-weight:550}.tableBox thead th{position:sticky;top:0;z-index:2;background:#f3f7f5}.tableBox tbody th{position:sticky;left:0;z-index:1;background:#f9fbfa}.tableBox td:first-child,.tableBox th:first-child{padding-left:20px}.tableBox tr:hover td{background:#f6fbf8}.tableBox th:last-child,.tableBox td:last-child{padding-right:18px}
+.tableBox.catalog{max-height:64vh;border:1px solid var(--rule);border-radius:10px}.catalog table{min-width:1180px}.catalog th,.catalog td{padding:10px 8px;font-size:12px}.catalog th:nth-child(3){width:16%}.catalog th:nth-child(2){width:14%}.catalog th:nth-child(5){width:13%}.catalog th:nth-child(6){width:9%}.catalog th:nth-child(7){width:12%}.gpuFilters{padding:14px 18px}.wide .gpuFilters{padding-inline:0}.gpuFilters input,.gpuFilters select{width:auto;padding:6px 9px;height:36px;margin:0;font-size:13px}.gpuFilters input{min-width:235px}
+.chooseHeader{padding:15px 20px 0}.chooseHeader .tune{width:55%}.chooseHeader h2 span{font-size:13px;color:var(--green);margin-left:7px;font-weight:500}.choices{padding:15px 20px;gap:7px}.choices button{padding:7px 10px;font-size:12px}.choice{color:#415b51}.choice.chosen{color:#036347;background:#e3f7ec;border-color:#7dbf9e;opacity:1}.choice span{font-size:16px;line-height:16px}.choice svg{width:14px;height:14px}.choosePanel .more{padding-block:10px}.models table{table-layout:fixed}.models th:first-child{width:176px}.models td strong{color:#136747;font-size:21px}.models td,.models th{padding-block:8px}.models thead th{font-weight:600;color:#18362e}.models thead th:first-child,.matrix thead th:first-child{left:0;z-index:3}.models td small{display:inline-block;margin:0 0 0 8px;font-size:11px}.models .logo{width:19px;height:19px}.matrix{max-height:64vh}.matrix table{table-layout:fixed}.matrix thead th:first-child{width:265px}.matrix th:nth-child(2){width:108px}.matrix th:nth-child(3){width:135px}.matrix th:last-child{width:118px}.matrix td:first-child{position:sticky;left:0;background:white;z-index:1}.matrix td button{white-space:normal;text-align:left}.matrix td:first-child button{color:var(--ink);font-size:13px}.matrix td:first-child button:hover{color:var(--green);text-decoration:underline}.matrix td small{margin:0}.matrix .badge{white-space:nowrap}.matrix tbody tr:hover td:first-child{background:#f6fbf8}
+.modelTools,.selectionFoot{padding:14px 0}.selectionFoot{padding-bottom:0}#choices{max-height:57vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:7px}#choices label{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;color:#1c3b31;font-size:13px}#choices label:has(:checked){border-color:#77b996;background:#edf9f3}#choices input{width:16px;height:16px;flex-shrink:0;accent-color:var(--green);margin:0}#choices small{margin:0}
+@media(max-width:950px){.chooseHeader .tune{width:100%}#modes{max-width:100%}.gpuFilters input{min-width:180px}}
+@media(max-width:700px){#modes button,html[lang=en] #modes button{font-size:11px;padding:7px 5px}#modes button svg{display:none}#modes{gap:2px}.device-data .inline{gap:7px}.models th:first-child{width:125px}.tableBox th:first-child,.tableBox td:first-child{padding-left:10px}.matrix thead th:first-child{width:133px}.matrix td:first-child{padding-right:7px}.matrix td,.matrix th{font-size:12px;padding:8px}.matrix th:nth-child(2){width:74px}.matrix th:nth-child(3){width:92px}.choices,.chooseHeader,.gpuFilters{padding-inline:12px}.gpuFilters input{width:100%}.choices button{padding:5px 7px;font-size:11px}#choices{grid-template-columns:1fr}dialog.wide{padding:12px}html[lang=en] .gpuFilters select{max-width:100%}.matrix td:first-child small{font-size:11px}}
+.swipeHint{display:none}@media(max-width:800px){.swipeHint{display:block;padding:5px 12px 10px;color:#597365}}
+.baseline{display:flex;align-items:center;gap:8px 0;flex-wrap:wrap;padding:13px 22px;border-top:1px solid var(--rule);font-size:13px;color:#526b62}
+.baseline strong,.baseline span{display:inline-flex;align-items:center;gap:7px;line-height:1.35;white-space:nowrap}
+.baseline strong{color:var(--green);margin-right:22px}
+.baseline b{color:var(--ink)}
+.baseline span+span{margin-left:18px;padding-left:18px;border-left:1px solid var(--rule)}
+.choosePanel .baseline{margin-top:14px;background:#f5fbf8;border-bottom:1px solid var(--rule)}
+@media(max-width:1000px){.baseline{gap:9px 18px}.baseline span+span{margin:0;border:0;padding:0}.baseline strong{margin:0}}
+@media(max-width:720px){.baseline{padding:14px;display:grid;grid-template-columns:1fr;gap:8px}.baseline span{justify-content:space-between}}
+dialog .baseline{padding:10px 0;display:grid;grid-template-columns:1fr 1fr;font-size:12px;border-bottom:1px solid var(--rule)}
+dialog .baseline span+span{margin:0;padding:0;border:none}dialog .baseline strong{margin:0;grid-column:1/-1}
+@media(max-width:650px){dialog .baseline{grid-template-columns:1fr}}
+</style>
+<header><div class="wrap line"><h1><span id="mark"></span>AI Sizing Tool</h1><div class="line tools"><button id="sync"></button><button id="lang"></button><button id="refresh">更新云价</button><button id="reset">新建测算</button></div></div></header>
+<main class="wrap">
+<nav class="line"><div id="modes"></div><div class="inline fxbar"><button id="fx"></button><button id="ref"></button><button id="how">测算说明</button></div></nav>
+<div id="panel"></div>
+<div id="results"></div>
+<footer id="foot"></footer></main>
+<dialog id="dialog"><div class="line"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<script>
+const names=["Qwen2.5-14B-Instruct","Qwen2.5-32B","Qwen3 30B MoE (FP16)","Qwen3.5 122B-A10B","Qwen3.6 35B A3B","Qwen3.8 27B","Qwen3.8-Flash-Next 125B","DeepSeek 32B","DeepSeek 70B","DeepSeek-R1-Distill 14B","DeepSeek-R1-Distill 70B","DeepSeek DS 284B MoE","GLM-4.7-Flash 30B-A3B","GLM-5.3 Flash","Gemma 4 26B","LTX-2.5","Wan2 14B","Hy4-Flash-224B","Inkling 26B","Inkling-276B","MiniMax H3 33B","Ornith 1.5 35B"], devices=[{"j":0,"model":"ThinkCentre X Tower","card":"RTX 5060 Ti 16GB","mem":16,"dual":false,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":1,"model":"ThinkCentre X Tower","card":"双 RTX 5060 Ti 16GB","mem":32,"dual":true,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":2,"model":"ThinkCentre X Tower","card":"RTX 5080 16GB","mem":16,"dual":false,"group":0,"spec":{"band":960,"peak":1801,"metric":"FP4 Tensor Core vendor peak","power":360,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/"}},{"j":3,"model":"ThinkCentre X Tower","card":"RTX 5090 32GB","mem":32,"dual":false,"group":2,"spec":{"band":1792,"peak":3352,"metric":"FP4 Tensor Core vendor peak","power":575,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"}},{"j":4,"model":"ThinkCentre X Tower","card":"RTX PRO 5000 48GB","mem":48,"dual":false,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":5,"model":"ThinkCentre X Tower","card":"双 RTX PRO 5000 48GB","mem":96,"dual":true,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":6,"model":"ThinkCentre X Tower","card":"RTX PRO 5000 72GB","mem":72,"dual":false,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":7,"model":"ThinkCentre X Tower","card":"双 RTX PRO 5000 72GB","mem":144,"dual":true,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":8,"model":"Reference workstation","card":"总计 192GB，可分配 160GB 给 GPU","mem":160,"dual":false,"group":1,"spec":null},{"j":9,"model":"ThinkCentre X Ultra","card":"总计 128GB，可分配 96GB 给 GPU","mem":96,"dual":false,"group":0,"spec":{"band":273,"peak":55,"metric":"NPU TOPS","power":null,"url":null}},{"j":10,"model":"Desktop A","card":"RTX 5060 Ti 16GB","mem":16,"dual":false,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":11,"model":"Desktop A","card":"Radeon RX 9060 XT 16GB","mem":16,"dual":false,"group":0,"spec":{"band":320,"peak":205,"metric":"INT8 matrix vendor peak","power":160,"url":"https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"}},{"j":12,"model":"ThinkCentre X Tower Gen 2","card":"RTX 5060 Ti 16GB","mem":16,"dual":false,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":13,"model":"ThinkCentre X Tower Gen 2","card":"双 RTX 5060 Ti 16GB","mem":32,"dual":true,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":14,"model":"ThinkCentre X Tower Gen 2","card":"RTX 5080 16GB","mem":16,"dual":false,"group":0,"spec":{"band":960,"peak":1801,"metric":"FP4 Tensor Core vendor peak","power":360,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/"}},{"j":15,"model":"ThinkCentre X Tower Gen 2","card":"RTX 5090 32GB","mem":32,"dual":false,"group":2,"spec":{"band":1792,"peak":3352,"metric":"FP4 Tensor Core vendor peak","power":575,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"}},{"j":16,"model":"ThinkCentre X Tower Gen 2","card":"RTX PRO 5000 48GB","mem":48,"dual":false,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":17,"model":"ThinkCentre X Tower Gen 2","card":"双 RTX PRO 5000 48GB","mem":96,"dual":true,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":18,"model":"ThinkCentre X Tower Gen 2","card":"RTX PRO 5000 72GB","mem":72,"dual":false,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":19,"model":"ThinkCentre X Tower Gen 2","card":"双 RTX PRO 5000 72GB","mem":144,"dual":true,"group":2,"spec":{"band":1344,"peak":2064,"metric":"FP4 Tensor Core vendor peak","power":300,"url":"https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/"}},{"j":20,"model":"Reference workstation","card":"GPU 32GB","mem":32,"dual":false,"group":1,"spec":null},{"j":21,"model":"Reference workstation","card":"双 GPU 32GB","mem":64,"dual":true,"group":1,"spec":null},{"j":22,"model":"Reference workstation","card":"GPU 96GB","mem":96,"dual":false,"group":1,"spec":null},{"j":23,"model":"Reference workstation","card":"双 GPU 96GB","mem":192,"dual":true,"group":1,"spec":null},{"j":24,"model":"Reference workstation","card":"GPU 128GB","mem":128,"dual":false,"group":1,"spec":null},{"j":25,"model":"Reference workstation","card":"双 GPU 128GB","mem":256,"dual":true,"group":1,"spec":null},{"j":26,"model":"Reference workstation","card":"GPU 224GB","mem":224,"dual":false,"group":1,"spec":null},{"j":27,"model":"Reference workstation","card":"双 GPU 224GB","mem":448,"dual":true,"group":1,"spec":null},{"j":28,"model":"M90a Pro Gen7 (AIO)","card":"Radeon RX 9060 XT 16GB","mem":16,"dual":false,"group":0,"spec":{"band":320,"peak":205,"metric":"INT8 matrix vendor peak","power":160,"url":"https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"}},{"j":29,"model":"M90t Gen7","card":"RTX 5060 Ti 16GB","mem":16,"dual":false,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":30,"model":"M90s Gen7","card":"Radeon RX 9060 XT 16GB","mem":16,"dual":false,"group":0,"spec":{"band":320,"peak":205,"metric":"INT8 matrix vendor peak","power":160,"url":"https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"}},{"j":31,"model":"Reference workstation","card":"总计 128GB，可分配 96GB 给 GPU","mem":96,"dual":false,"group":1,"spec":null},{"j":32,"model":"M90q Gen7","card":"Radeon RX 9060 XT 16GB","mem":16,"dual":false,"group":0,"spec":{"band":320,"peak":205,"metric":"INT8 matrix vendor peak","power":160,"url":"https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"}},{"j":33,"model":"Desktop B","card":"RTX 5060 Ti 16GB","mem":16,"dual":false,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":34,"model":"Desktop B","card":"Radeon RX 9060 XT 16GB","mem":16,"dual":false,"group":0,"spec":{"band":320,"peak":205,"metric":"INT8 matrix vendor peak","power":160,"url":"https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"}},{"j":35,"model":"ThinkCentre neo50t Gen7","card":"RTX 5060 Ti 16GB","mem":16,"dual":false,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}},{"j":36,"model":"YangTian T490INS","card":"RTX 5060 Ti 16GB","mem":16,"dual":false,"group":0,"spec":{"band":448,"peak":759,"metric":"FP4 Tensor Core vendor peak","power":180,"url":"https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"}}], profiles={"5":[["Qwen3.6 35B A3B",35,131072,262144,["Q4",4],["Q8",8],["FP16",16]],["Qwen3.6 35B A3B · AI Fusion 2.0",35,90112,262144,["Q4",4],["Q8",8],["FP16",16]]],"6":[["Qwen3.8 27B",27,32768,262144,["Q4",4],["Q8",8],["FP16",16]]],"7":[["Qwen3.8 Flash Next",125,98304,262144,["Q4",4],["Q8",8],["FP16",16]]],"15":[["Gemma 4 26B A4B IT",25.2,98304,262144,["Q4",4],["Q8",8],["BF16",16]],["Gemma 4 26B A4B IT · AI Fusion 2.0",25.2,67584,262144,["Q4",4],["Q8",8],["BF16",16]]],"21":[["MiniMax H3 33B",33,null,8192,["Q4",4],["FP8",8],["BF16",16]]],"22":[["Ornith 1.5 35B A3B",35,131072,262144,["Q4",4],["Q8",8],["FP16",16]],["Ornith 1.5 35B A3B · AI Fusion 2.0",35,90112,262144,["Q4",4],["Q8",8],["FP16",16]]]}, icons={"calculator":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-calculator\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14\" />\n  \u003cpath d=\"M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1\" />\n  \u003cpath d=\"M8 14l0 .01\" />\n  \u003cpath d=\"M12 14l0 .01\" />\n  \u003cpath d=\"M16 14l0 .01\" />\n  \u003cpath d=\"M8 17l0 .01\" />\n  \u003cpath d=\"M12 17l0 .01\" />\n  \u003cpath d=\"M16 17l0 .01\" />\n\u003c/svg>","clock":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-clock\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" />\n  \u003cpath d=\"M12 7v5l3 3\" />\n\u003c/svg>","cpu":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-cpu\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12\" />\n  \u003cpath d=\"M9 9h6v6h-6l0 -6\" />\n  \u003cpath d=\"M3 10h2\" />\n  \u003cpath d=\"M3 14h2\" />\n  \u003cpath d=\"M10 3v2\" />\n  \u003cpath d=\"M14 3v2\" />\n  \u003cpath d=\"M21 10h-2\" />\n  \u003cpath d=\"M21 14h-2\" />\n  \u003cpath d=\"M14 21v-2\" />\n  \u003cpath d=\"M10 21v-2\" />\n\u003c/svg>","database":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-database\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0\" />\n  \u003cpath d=\"M4 6v6a8 3 0 0 0 16 0v-6\" />\n  \u003cpath d=\"M4 12v6a8 3 0 0 0 16 0v-6\" />\n\u003c/svg>","history":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-history\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M12 8l0 4l2 2\" />\n  \u003cpath d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />\n\u003c/svg>","book-2":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-book-2\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" />\n  \u003cpath d=\"M19 16h-12a2 2 0 0 0 -2 2\" />\n  \u003cpath d=\"M9 8h6\" />\n\u003c/svg>","stack-2":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-stack-2\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M12 4l-8 4l8 4l8 -4l-8 -4\" />\n  \u003cpath d=\"M4 12l8 4l8 -4\" />\n  \u003cpath d=\"M4 16l8 4l8 -4\" />\n\u003c/svg>","refresh":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-refresh\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" />\n  \u003cpath d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />\n\u003c/svg>","download":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-download\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" />\n  \u003cpath d=\"M7 11l5 5l5 -5\" />\n  \u003cpath d=\"M12 4l0 12\" />\n\u003c/svg>","search":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-search\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" />\n  \u003cpath d=\"M21 21l-6 -6\" />\n\u003c/svg>","chevron-down":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-chevron-down\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M6 9l6 6l6 -6\" />\n\u003c/svg>","chevron-right":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-chevron-right\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M9 6l6 6l-6 6\" />\n\u003c/svg>","chevron-left":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-chevron-left\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M15 6l-6 6l6 6\" />\n\u003c/svg>","check":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-check\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M5 12l5 5l10 -10\" />\n\u003c/svg>","x":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-x\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M18 6l-12 12\" />\n  \u003cpath d=\"M6 6l12 12\" />\n\u003c/svg>","arrow-up-right":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-arrow-up-right\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M17 7l-10 10\" />\n  \u003cpath d=\"M8 7l9 0l0 9\" />\n\u003c/svg>","arrow-right":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-arrow-right\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M5 12l14 0\" />\n  \u003cpath d=\"M13 18l6 -6\" />\n  \u003cpath d=\"M13 6l6 6\" />\n\u003c/svg>","circle-check":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-circle-check\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n  \u003cpath d=\"M9 12l2 2l4 -4\" />\n\u003c/svg>","info-circle":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-info-circle\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" />\n  \u003cpath d=\"M12 9h.01\" />\n  \u003cpath d=\"M11 12h1v4h1\" />\n\u003c/svg>","external-link":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-external-link\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" />\n  \u003cpath d=\"M11 13l9 -9\" />\n  \u003cpath d=\"M15 4h5v5\" />\n\u003c/svg>","coins":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-coins\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3\" />\n  \u003cpath d=\"M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4\" />\n  \u003cpath d=\"M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598\" />\n  \u003cpath d=\"M3 6v10c0 .888 .772 1.45 2 2\" />\n  \u003cpath d=\"M3 11c0 .888 .772 1.45 2 2\" />\n\u003c/svg>","cloud":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-cloud\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />\n\u003c/svg>","link":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-link\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M9 15l6 -6\" />\n  \u003cpath d=\"M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464\" />\n  \u003cpath d=\"M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463\" />\n\u003c/svg>","alert-triangle":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-alert-triangle\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M12 9v4\" />\n  \u003cpath d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" />\n  \u003cpath d=\"M12 16h.01\" />\n\u003c/svg>","server":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-server\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2\" />\n  \u003cpath d=\"M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2\" />\n  \u003cpath d=\"M7 8l0 .01\" />\n  \u003cpath d=\"M7 16l0 .01\" />\n\u003c/svg>","device-desktop":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-device-desktop\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10\" />\n  \u003cpath d=\"M7 20h10\" />\n  \u003cpath d=\"M9 16v4\" />\n  \u003cpath d=\"M15 16v4\" />\n\u003c/svg>","chart-bar":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-chart-bar\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\" />\n  \u003cpath d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10\" />\n  \u003cpath d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14\" />\n  \u003cpath d=\"M4 20h14\" />\n\u003c/svg>","adjustments-horizontal":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-adjustments-horizontal\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  \u003cpath d=\"M4 6l8 0\" />\n  \u003cpath d=\"M16 6l4 0\" />\n  \u003cpath d=\"M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  \u003cpath d=\"M4 12l2 0\" />\n  \u003cpath d=\"M10 12l10 0\" />\n  \u003cpath d=\"M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  \u003cpath d=\"M4 18l11 0\" />\n  \u003cpath d=\"M19 18l1 0\" />\n\u003c/svg>","pencil":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-pencil\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" />\n  \u003cpath d=\"M13.5 6.5l4 4\" />\n\u003c/svg>","receipt":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-receipt\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2\" />\n\u003c/svg>","report-money":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-report-money\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" />\n  \u003cpath d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />\n  \u003cpath d=\"M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5\" />\n  \u003cpath d=\"M12 17v1m0 -8v1\" />\n\u003c/svg>","video":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-video\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4\" />\n  \u003cpath d=\"M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8\" />\n\u003c/svg>","file-text":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-file-text\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M14 3v4a1 1 0 0 0 1 1h4\" />\n  \u003cpath d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" />\n  \u003cpath d=\"M9 9l1 0\" />\n  \u003cpath d=\"M9 13l6 0\" />\n  \u003cpath d=\"M9 17l6 0\" />\n\u003c/svg>","arrows-sort":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-arrows-sort\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M3 9l4 -4l4 4m-4 -4v14\" />\n  \u003cpath d=\"M21 15l-4 4l-4 -4m4 4v-14\" />\n\u003c/svg>","stack":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-stack\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M12 6l-8 4l8 4l8 -4l-8 -4\" />\n  \u003cpath d=\"M4 14l8 4l8 -4\" />\n\u003c/svg>","arrow-back-up":"\u003csvg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n  class=\"icon icon-tabler icons-tabler-outline icon-tabler-arrow-back-up\"\n>\n  \u003cpath stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  \u003cpath d=\"M9 14l-4 -4l4 -4\" />\n  \u003cpath d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />\n\u003c/svg>"}, brands={"qwen":"data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPlF3ZW48L3RpdGxlPjxwYXRoIGQ9Ik0xOS43MTMgMi44MjVoLTUuOTA3YzAtLjI1MS0uMDY2LS41MDMtLjE5Ni0uNzI4TDEyLjgxOS43MjhBMS40NiAxLjQ2IDAgMCAwIDExLjU1OSAwaC0xLjU4Yy0uNTIgMC0xIC4yNzUtMS4yNi43MjhsLTIuNDIgNC4xOWExLjQ1IDEuNDUgMCAwIDAgMCAxLjQ1M2wuNzkxIDEuMzdjLjI2LjQ0OC43NC43MjcgMS4yNi43MjdoMTEuMzZjLjUyIDAgMS0uMjc1IDEuMjYtLjcyOGwuNzktMS4zN2ExLjQ1IDEuNDUgMCAwIDAgMC0xLjQ1MWwtLjc5LTEuMzdhMS40NiAxLjQ2IDAgMCAwLTEuMjYtLjcyOHpNLjE5NSA5LjkwNWwyLjk1MSA1LjExNWExLjQ2IDEuNDYgMCAwIDAtLjUzMS41MzFsLS43OTEgMS4zN2ExLjQ1IDEuNDUgMCAwIDAgMCAxLjQ1MmwuNzkgMS4zN2MuMjYuNDQ4Ljc0LjcyNyAxLjI2LjcyN2g0Ljg0Yy41MiAwIDEtLjI3NSAxLjI2LS43MjhsLjc5LTEuMzdhMS40NSAxLjQ1IDAgMCAwIDAtMS40NTFMNS4wODYgNy4wODNhMS40NiAxLjQ2IDAgMCAwLTEuMjYtLjcyOGgtMS41OGMtLjUyIDAtMSAuMjc2LTEuMjYuNzI4bC0uNzkgMS4zN2ExLjQ1IDEuNDUgMCAwIDAgMCAxLjQ1Mm0xNS44ODggMTMuMzY3IDIuOTUxLTUuMTE1Yy4yMTcuMTI1LjQ2OS4xOTYuNzI4LjE5NmgxLjU4MmMuNTIgMCAxLS4yNzUgMS4yNi0uNzI4bC43OS0xLjM3YTEuNDUgMS40NSAwIDAgMCAwLTEuNDUxbC0yLjQyLTQuMTkxYTEuNDYgMS40NiAwIDAgMC0xLjI1OS0uNzI4aC0xLjU4MmMtLjUyIDAtMSAuMjc2LTEuMjU5LjcyOGwtNS42NzggOS44MzhhMS40NSAxLjQ1IDAgMCAwIDAgMS40NTJsLjc5IDEuMzdjLjI2LjQ0OC43NC43MjcgMS4yNi43MjdoMS41ODJjLjUyIDAgMS0uMjc1IDEuMjYtLjcyOHoiIGZpbGw9IiMwODJkZmYiPjwvcGF0aD48L3N2Zz4=","deepseek":"data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkRlZXBTZWVrPC90aXRsZT48cGF0aCBkPSJNMjMuNzQ4IDQuNDgyYy0uMjU0LS4xMjQtLjM2NC4xMTMtLjUxMi4yMzQtLjA1MS4wMzktLjA5NC4wOS0uMTM3LjEzNi0uMzcyLjM5Ny0uODA2LjY1Ny0xLjM3My42MjYtLjgyOS0uMDQ2LTEuNTM3LjIxNC0yLjE2My44NDgtLjEzMy0uNzgyLS41NzUtMS4yNDgtMS4yNDctMS41NDgtLjM1Mi0uMTU2LS43MDgtLjMxMS0uOTU1LS42NS0uMTcyLS4yNDEtLjIxOS0uNTEtLjMwNS0uNzc0LS4wNTUtLjE2LS4xMS0uMzIzLS4yOTMtLjM1LS4yLS4wMzEtLjI3OC4xMzYtLjM1Ni4yNzYtLjMxMy41NzItLjQzNCAxLjIwMi0uNDIyIDEuODQuMDI3IDEuNDM2LjYzMyAyLjU4IDEuODM4IDMuMzkzLjEzNy4wOTMuMTcyLjE4Ny4xMjkuMzIzLS4wODIuMjgtLjE4LjU1Mi0uMjY2LjgzMy0uMDU1LjE3OS0uMTM3LjIxNy0uMzI5LjE0YTUuNTI2IDUuNTI2IDAgMDEtMS43MzYtMS4xOGMtLjg1Ny0uODI4LTEuNjMxLTEuNzQyLTIuNTk3LTIuNDU4YTExLjM2NSAxMS4zNjUgMCAwMC0uNjg5LS40NzFjLS45ODUtLjk1Ny4xMy0xLjc0My4zODgtMS44MzYuMjctLjA5OC4wOTMtLjQzMi0uNzc5LS40MjgtLjg3Mi4wMDQtMS42Ny4yOTUtMi42ODcuNjg0YTMuMDU1IDMuMDU1IDAgMDEtLjQ2NS4xMzcgOS41OTcgOS41OTcgMCAwMC0yLjg4My0uMTAyYy0xLjg4NS4yMS0zLjM5IDEuMTAyLTQuNDk3IDIuNjIzQy4wODIgOC42MDYtLjIzMSAxMC42ODQuMTUyIDEyLjg1Yy40MDMgMi4yODQgMS41NjkgNC4xNzUgMy4zNiA1LjY1MyAxLjg1OCAxLjUzMyAzLjk5NyAyLjI4NCA2LjQzOCAyLjE0IDEuNDgyLS4wODUgMy4xMzMtLjI4NCA0Ljk5NC0xLjg2LjQ3LjIzNC45NjIuMzI3IDEuNzguMzk3LjYzLjA1OSAxLjIzNi0uMDMgMS43MDUtLjEyOC43MzUtLjE1Ni42ODQtLjgzNy40MTktLjk2MS0yLjE1NS0xLjAwNC0xLjY4Mi0uNTk1LTIuMTEzLS45MjYgMS4wOTYtMS4yOTYgMi43NDYtMi42NDIgMy4zOTItNy4wMDMuMDUtLjM0Ny4wMDctLjU2NSAwLS44NDUtLjAwNC0uMTcuMDM1LS4yMzcuMjMtLjI1NmE0LjE3MyA0LjE3MyAwIDAwMS41NDUtLjQ3NWMxLjM5Ni0uNzYzIDEuOTYtMi4wMTUgMi4wOTMtMy41MTcuMDItLjIzLS4wMDQtLjQ2Ny0uMjQ3LS41ODh6TTExLjU4MSAxOGMtMi4wODktMS42NDItMy4xMDItMi4xODMtMy41Mi0yLjE2LS4zOTIuMDI0LS4zMjEuNDcxLS4yMzUuNzYzLjA5LjI4OC4yMDcuNDg2LjM3MS43MzkuMTE0LjE2Ny4xOTIuNDE2LS4xMTMuNjAzLS42NzMuNDE2LTEuODQyLS4xNC0xLjg5Ny0uMTY3LTEuMzYxLS44MDItMi41LTEuODYtMy4zMDEtMy4zMDctLjc3NC0xLjM5My0xLjIyNC0yLjg4Ny0xLjI5OC00LjQ4Mi0uMDItLjM4Ni4wOTMtLjUyMi40NzctLjU5MmE0LjY5NiA0LjY5NiAwIDAxMS41MjktLjAzOWMyLjEzMi4zMTIgMy45NDYgMS4yNjUgNS40NjggMi43NzQuODY4Ljg2IDEuNTI1IDEuODg3IDIuMjAyIDIuODkxLjcyIDEuMDY2IDEuNDk0IDIuMDgyIDIuNDggMi45MTQuMzQ4LjI5Mi42MjUuNTE0Ljg5MS42NzctLjgwMi4wOS0yLjE0LjExLTMuMDU0LS42MTR6bTEtNi40NGEuMzA2LjMwNiAwIDAxLjQxNS0uMjg3LjMwMi4zMDIgMCAwMS4yLjI4OC4zMDYuMzA2IDAgMDEtLjMxLjMwNy4zMDMuMzAzIDAgMDEtLjMwNC0uMzA4em0zLjExIDEuNTk2Yy0uMi4wODEtLjM5OS4xNTEtLjU5LjE2YTEuMjQ1IDEuMjQ1IDAgMDEtLjc5OC0uMjU0Yy0uMjc0LS4yMy0uNDctLjM1OC0uNTUyLS43NThhMS43MyAxLjczIDAgMDEuMDE2LS41ODhjLjA3LS4zMjctLjAwOC0uNTM3LS4yMzktLjcyNy0uMTg3LS4xNTYtLjQyNi0uMTk5LS42ODgtLjE5OWEuNTU5LjU1OSAwIDAxLS4yNTQtLjA3OGMtLjExLS4wNTQtLjItLjE5LS4xMTQtLjM1OC4wMjgtLjA1NC4xNi0uMTg2LjE5Mi0uMjEuMzU2LS4yMDIuNzY3LS4xMzYgMS4xNDYuMDE2LjM1Mi4xNDQuNjE4LjQwOCAxLjAwMS43ODIuMzkxLjQ1MS40NjIuNTc2LjY4NS45MTQuMTc2LjI2NS4zMzYuNTM3LjQ0NS44NDguMDY3LjE5NS0uMDE5LjM1NC0uMjUuNDUyeiIgZmlsbD0iIzRENkJGRSI+PC9wYXRoPjwvc3ZnPg==","gemma":"data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkdlbW1hPC90aXRsZT48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImxvYmUtaWNvbnMtZ2VtbWEtX1JfMF8iIHgxPSIyNC40MTklIiB4Mj0iNzUuMTk0JSIgeTE9Ijc1LjU4MSUiIHkyPSIyNS4xOTQlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNDQ2RUZGIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIzNi42NjElIiBzdG9wLWNvbG9yPSIjMkU5NkZGIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSI4My4yMjElIiBzdG9wLWNvbG9yPSIjQjFDNUZGIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTEyLjM0IDUuOTUzYTguMjMzIDguMjMzIDAgMDEtLjI0Ny0xLjEyNVYzLjcyYTguMjUgOC4yNSAwIDAxNS41NjIgMi4yMzJIMTIuMzR6bS0uNjkgMGMuMTEzLS4zNzMuMTk5LS43NTUuMjU3LTEuMTQ1VjMuNzJhOC4yNSA4LjI1IDAgMDAtNS41NjIgMi4yMzJoNS4zMDR6bS01LjQzMy4xODdoNS4zNzNhNy45OCA3Ljk4IDAgMDEtLjI2Ny42OTYgOC40MSA4LjQxIDAgMDEtMS43NiAyLjY1TDYuMjE2IDYuMTR6bS0uMjY0LS4xODdIMi45Nzd2LjE4N2gyLjkxNWE4LjQzNiA4LjQzNiAwIDAwLTIuMzU3IDUuNzY3SDB2LjE4NmgzLjUzNWE4LjQzNiA4LjQzNiAwIDAwMi4zNTcgNS43NjdIMi45Nzd2LjE4NmgyLjk3NnYyLjk3N2guMTg3di0yLjkxNWE4LjQzNiA4LjQzNiAwIDAwNS43NjcgMi4zNTdWMjRoLjE4NnYtMy41MzVhOC40MzYgOC40MzYgMCAwMDUuNzY3LTIuMzU3djIuOTE1aC4xODZ2LTIuOTc3aDIuOTc3di0uMTg2aC0yLjkxNWE4LjQzNiA4LjQzNiAwIDAwMi4zNTctNS43NjdIMjR2LS4xODZoLTMuNTM1YTguNDM2IDguNDM2IDAgMDAtMi4zNTctNS43NjdoMi45MTV2LS4xODdoLTIuOTc3VjIuOTc3aC0uMTg2djIuOTE1YTguNDM2IDguNDM2IDAgMDAtNS43NjctMi4zNTdWMGgtLjE4NnYzLjUzNUE4LjQzNiA4LjQzNiAwIDAwNi4xNCA1Ljg5MlYyLjk3N2gtLjE4N3YyLjk3NnptNi4xNCAxNC4zMjZhOC4yNSA4LjI1IDAgMDA1LjU2Mi0yLjIzM0gxMi4zNGMtLjEwOC4zNjctLjE5Ljc0My0uMjQ3IDEuMTI2djEuMTA3em0tLjE4Ni0xLjA4N2E4LjAxNSA4LjAxNSAwIDAwLS4yNTgtMS4xNDZINi4zNDVhOC4yNSA4LjI1IDAgMDA1LjU2MiAyLjIzM3YtMS4wODd6bS04LjE4Ni03LjI4NWgxLjEwN2E4LjIzIDguMjMgMCAwMDEuMTI1LS4yNDdWNi4zNDVhOC4yNSA4LjI1IDAgMDAtMi4yMzIgNS41NjJ6bTEuMDg3LjE4NkgzLjcyYTguMjUgOC4yNSAwIDAwMi4yMzIgNS41NjJ2LTUuMzA0YTguMDEyIDguMDEyIDAgMDAtMS4xNDUtLjI1OHptMTUuNDctLjE4NmE4LjI1IDguMjUgMCAwMC0yLjIzMi01LjU2MnY1LjMxNWMuMzY3LjEwOC43NDMuMTkgMS4xMjYuMjQ3aDEuMTA3em0tMS4wODYuMTg2Yy0uMzkuMDU4LS43NzIuMTQ0LTEuMTQ2LjI1OHY1LjMwNGE4LjI1IDguMjUgMCAwMDIuMjMzLTUuNTYyaC0xLjA4N3ptLTEuMzMyIDUuNjlWMTIuNDFhNy45NyA3Ljk3IDAgMDAtLjY5Ni4yNjcgOC40MDkgOC40MDkgMCAwMC0yLjY1IDEuNzZsMy4zNDYgMy4zNDZ6bTAtNi4xOHYtNS40NWwtLjAxMi0uMDEzaC01LjQ1MWMuMDc2LjIzNS4xNjIuNDY4LjI2LjY5NmE4LjY5OCA4LjY5OCAwIDAwMS44MTkgMi42ODggOC42OTggOC42OTggMCAwMDIuNjg4IDEuODJjLjIyOC4wOTcuNDYuMTgzLjY5Ni4yNTl6TTYuMTQgMTcuODQ4VjEyLjQxYy4yMzUuMDc4LjQ2OC4xNjcuNjk2LjI2N2E4LjQwMyA4LjQwMyAwIDAxMi42ODggMS43OTkgOC40MDQgOC40MDQgMCAwMTEuNzk5IDIuNjg4Yy4xLjIyOC4xOS40Ni4yNjcuNjk2SDYuMTUybC0uMDEyLS4wMTJ6bTAtNi4yNDVWNi4zMjZsMy4yOSAzLjI5YTguNzE2IDguNzE2IDAgMDEtMi41OTQgMS43MjggOC4xNCA4LjE0IDAgMDEtLjY5Ni4yNTl6bTYuMjU3IDYuMjU3aDUuMjc3bC0zLjI5LTMuMjlhOC43MTYgOC43MTYgMCAwMC0xLjcyOCAyLjU5NCA4LjEzNSA4LjEzNSAwIDAwLS4yNTkuNjk2em0tMi4zNDctNy44MWE5LjQzNSA5LjQzNSAwIDAxLTIuODggMS45NiA5LjE0IDkuMTQgMCAwMTIuODggMS45NCA5LjE0IDkuMTQgMCAwMTEuOTQgMi44OCA5LjQzNSA5LjQzNSAwIDAxMS45Ni0yLjg4IDkuMTQgOS4xNCAwIDAxMi44OC0xLjk0IDkuNDM1IDkuNDM1IDAgMDEtMi44OC0xLjk2IDkuNDM0IDkuNDM0IDAgMDEtMS45Ni0yLjg4IDkuMTQgOS4xNCAwIDAxLTEuOTQgMi44OHoiIGZpbGw9InVybCgjbG9iZS1pY29ucy1nZW1tYS1fUl8wXykiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==","hunyuan":"data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkh1bnl1YW48L3RpdGxlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIGZpbGw9IiMwMDU1RTkiIHI9IjEyIj48L2NpcmNsZT48cGF0aCBkPSJNMTIgMGMuNTE4IDAgMS4wMjguMDMzIDEuNTI4LjA5NkE2LjE4OCA2LjE4OCAwIDAxMTIuMTIgMTIuMjhsLS4xMi4wMDFjLTIuOTkgMC01LjI0MiAyLjE3OS01LjU1NCA1LjExLS4yMjMgMi4wODYuMzUzIDQuNDEyIDIuMjQyIDYuMTQ2QzMuNjcyIDIyLjEgMCAxNy40NzkgMCAxMiAwIDUuMzczIDUuMzczIDAgMTIgMHoiIGZpbGw9IiNBOERGRjUiPjwvcGF0aD48cGF0aCBkPSJNNS4yODYgNWEyLjQzOCAyLjQzOCAwIDAxLjY4MiAzLjM4Yy0zLjk2MiA1Ljk2Ni0zLjIxNSAxMC43NDMgMi42NDggMTUuMTM2QzMuNjM2IDIyLjA1NiAwIDE3LjQ1MiAwIDEyYzAtMS43ODcuMzktMy40ODIgMS4wOS01LjAwNi4yNTMtLjQzNS41MjUtLjg3Mi44MTctMS4zMTFBMi40MzggMi40MzggMCAwMTUuMjg2IDV6IiBmaWxsPSIjMDA1NUU5Ij48L3BhdGg+PHBhdGggZD0iTTEyLjk4LjA0Yy4yNzIuMDIxLjU0My4wNTMuODEuMDkzLjU4My4xMDYgMS4xMTcuMjU0IDEuNTM4LjQ0IDYuNjM4IDIuOTI3IDguMDcgMTAuMDUyIDEuNzQ4IDE1LjY0MmE0LjEyNSA0LjEyNSAwIDAxLTUuODIyLS4zNThjLTEuNTEtMS43MDYtMS4zLTQuMTg0LjM1Ny01LjgyMi44NTgtLjg0OCAzLjEwOC0xLjIyMyA0LjA0NS0yLjQ0MSAxLjI1Ny0xLjYzNCAyLjEyMi02LjAwOS0yLjUyMy03LjUwNkwxMi45OC4wMzl6IiBmaWxsPSIjMDBCQ0ZGIj48L3BhdGg+PHBhdGggZD0iTTEzLjUyOC4wOTZBNi4xODcgNi4xODcgMCAwMTEyIDEyLjI4MWE1Ljc1IDUuNzUgMCAwMC0xLjcxLjI1NWMuMTQ3LS45MDUuNTk1LTEuNzg0IDEuMzIxLTIuNTAxLjg1OC0uODQ4IDMuMTA4LTEuMjIzIDQuMDQ1LTIuNDQxIDEuMjctMS42NTEgMi4xNC02LjEwNC0yLjY3Ni03LjU1NC4xODQuMDE0LjM2Ny4wMzMuNTQ4LjA1NnoiIGZpbGw9IiNFQ0VDRUUiPjwvcGF0aD48L3N2Zz4=","minimax":"data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPk1pbmltYXg8L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ibG9iZS1pY29ucy1taW5pbWF4LV9SXzBfIiB4MT0iMCUiIHgyPSIxMDAuMTgyJSIgeTE9IjUwLjA1NyUiIHkyPSI1MC4wNTclIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRTIxNjdFIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRkU2MDNDIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTE2LjI3OCAyYzEuMTU2IDAgMi4wOTMuOTI3IDIuMDkzIDIuMDd2MTIuNTAxYS43NC43NCAwIDAwLjc0NC43MDkuNzQuNzQgMCAwMC43NDMtLjcwOVY5LjA5OWEyLjA2IDIuMDYgMCAwMTIuMDcxLTIuMDQ5QTIuMDYgMi4wNiAwIDAxMjQgOS4xdjYuNTYxYS42NDkuNjQ5IDAgMDEtLjY1Mi42NDUuNjQ5LjY0OSAwIDAxLS42NTMtLjY0NVY5LjFhLjc2Mi43NjIgMCAwMC0uNzY2LS43NTguNzYyLjc2MiAwIDAwLS43NjYuNzU4djcuNDcyYTIuMDM3IDIuMDM3IDAgMDEtMi4wNDggMi4wMjYgMi4wMzcgMi4wMzcgMCAwMS0yLjA0OC0yLjAyNnYtMTIuNWEuNzg1Ljc4NSAwIDAwLS43ODgtLjc1My43ODUuNzg1IDAgMDAtLjc4OS43NTJsLS4wMDEgMTUuOTA0QTIuMDM3IDIuMDM3IDAgMDExMy40NDEgMjJhMi4wMzcgMi4wMzcgMCAwMS0yLjA0OC0yLjAyNlYxOC4wNGMwLS4zNTYuMjkyLS42NDUuNjUyLS42NDUuMzYgMCAuNjUyLjI4OS42NTIuNjQ1djEuOTM0YzAgLjI2My4xNDIuNTA2LjM3Mi42MzguMjMuMTMxLjUxNC4xMzEuNzQ0IDBhLjczNC43MzQgMCAwMC4zNzItLjYzOFY0LjA3YzAtMS4xNDMuOTM3LTIuMDcgMi4wOTMtMi4wN3ptLTUuNjc0IDBjMS4xNTYgMCAyLjA5My45MjcgMi4wOTMgMi4wN3YxMS41MjNhLjY0OC42NDggMCAwMS0uNjUyLjY0NS42NDguNjQ4IDAgMDEtLjY1Mi0uNjQ1VjQuMDdhLjc4NS43ODUgMCAwMC0uNzg5LS43OC43ODUuNzg1IDAgMDAtLjc4OS43OHYxNC4wMTNhMi4wNiAyLjA2IDAgMDEtMi4wNyAyLjA0OCAyLjA2IDIuMDYgMCAwMS0yLjA3MS0yLjA0OFY5LjFhLjc2Mi43NjIgMCAwMC0uNzY2LS43NTguNzYyLjc2MiAwIDAwLS43NjYuNzU4djMuOGEyLjA2IDIuMDYgMCAwMS0yLjA3MSAyLjA0OUEyLjA2IDIuMDYgMCAwMTAgMTIuOXYtMS4zNzhjMC0uMzU3LjI5Mi0uNjQ2LjY1Mi0uNjQ2LjM2IDAgLjY1My4yOS42NTMuNjQ2VjEyLjljMCAuNDE4LjM0My43NTcuNzY2Ljc1N3MuNzY2LS4zMzkuNzY2LS43NTdWOS4wOTlhMi4wNiAyLjA2IDAgMDEyLjA3LTIuMDQ4IDIuMDYgMi4wNiAwIDAxMi4wNzEgMi4wNDh2OC45ODRjMCAuNDE5LjM0My43NTguNzY3Ljc1OC40MjMgMCAuNzY2LS4zMzkuNzY2LS43NThWNC4wN2MwLTEuMTQzLjkzNy0yLjA3IDIuMDkzLTIuMDd6IiBmaWxsPSJ1cmwoI2xvYmUtaWNvbnMtbWluaW1heC1fUl8wXykiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==","chatglm":"data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNoYXRHTE08L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ibG9iZS1pY29ucy1jaGF0LWdsbS1fUl8wXyIgeDE9Ii0xOC43NTYlIiB4Mj0iNzAuODk0JSIgeTE9IjQ5LjM3MSUiIHkyPSI5MC45NDQlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNTA0QUY0Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMzQ4NUZGIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTkuOTE3IDJjNC45MDYgMCAxMC4xNzggMy45NDcgOC45MyAxMC41OC0uMDE0LjA3LS4wMzcuMTQtLjA1Ny4yMWwtLjAwMy0uMjc3Yy0uMDgzLTMtMS41MzQtOC45MzQtOC44Ny04LjkzNC0zLjM5MyAwLTguMTM3IDMuMDU0LTcuOTMgOC4xNTgtLjA0IDQuNzc4IDMuNTU1IDguNCA3Ljk1IDguMzMybC4wNzMtLjAwMWMxLjItLjAzMyAyLjc2My0uNDI5IDMuMS0xLjY1Ny4wNjMtLjAzMS4yNi41MzQuMjY4LjU5OC4wNDguMjU2LjExMi4zNjkuMTkyLjM0Ljk4MS0uMzQ4IDIuMjg2LTEuMjIyIDEuOTUyLTIuMzgtLjE3Ni0uNjEtMS43NzUtLjE0Ny0xLjkyMS0uMzQ3LjQxOC0uOTc5IDIuMjM0LS45MjYgMy4xNTMtLjcxNi40NDMuMTAyLjY1Ny4zOCAxLjAxMi40NDIuMjkuMDUyLjk4MS0uMi45Ni4yNDItMS41IDMuMDQyLTQuODkzIDUuNDEtOC44MDggNS40MUMzLjY1NCAyMiAwIDE2LjU3NCAwIDExLjczNyAwIDUuOTQ3IDQuOTU5IDIgOS45MTcgMnpNOS45IDUuM2MuNDg0IDAgMS4xMjUuMjI1IDEuMzguNTg1IDMuNjY5LjE0NSA0LjMxMyAyLjY4NiA0LjY5NCA1LjQ0NC4yNTUgMS44MzguMzE1IDIuMy4xODIgMS4zODdsLjA4My41OWMuMDY4LjQ0OC41NTQuNzM3Ljk4Mi41MTYuMTQ0LS4wNzUuMjU0LS4yMzEuMzI4LS40N2EuMi4yIDAgMDEuMjU4LS4xM2wuNjI1LjIyYS4yLjIgMCAwMS4xMjQuMjM4IDIuMTcyIDIuMTcyIDAgMDEtLjUxLjkyYy0uODc4LjkxNy0yLjc1Ny42NjQtMy4wOC0uNjItLjE0LS41NTQtLjA1NS0uNjI2LS4zNDUtMS4yNDItLjI5Mi0uNjIxLTEuMjM4LS43MDktMS42OS0uMjk1LS4zNDUuMzE1LS40MDcuODA1LS40MDYgMS4yODJMMTIuNiAxNS45YS45LjkgMCAwMS0uOS45aC0xLjRhLjkuOSAwIDAxLS45LS45di0uNjVhMS4xNSAxLjE1IDAgMTAtMi4zIDB2LjY1YS45LjkgMCAwMS0uOS45SDQuOGEuOS45IDAgMDEtLjktLjlsLjAzNS0zLjIzOWMuMDEyLTEuODg0LjM1Ni0zLjY1OCAyLjQ3LTQuMTM0LjItLjA0NS4yNTIuMTMuMjkuMzQyLjAyNS4xNTQuMDQzLjI1Mi4wNTMuMjk0LjcwMSAzLjA1OCAxLjc1IDQuMjk5IDMuMTQ0IDMuNzIybC42Ni0uMzMxLjI1NC0uMTNjLjE1OC0uMDgyLjI1LS4xMzEuMjc2LS4xNS4wMTItLjAxLS4xNjUtLjIwNi0uNDA3LS40NjRsLTEuMDEyLTEuMDY3YTguOTI1IDguOTI1IDAgMDEtLjE5OS0uMjE2Yy0uMDQ3LS4wMzQtLjExNi4wNjgtLjIwOC4zMDYtLjA3NC4xNTctLjI1MS4yNTItLjI3Mi4zMjYtLjAxMy4wNTguMTA4LjI5OC4zNjIuNzIuMTY0LjI4OC4yMi41MDgtLjMxLjM0My0xLjA0LS44LTEuNTE4LTIuMjczLTEuNjg0LTMuNzI1LS4wMDQtLjAzNS0uMTYyLTEuOTEzLS4xNjItMS45MTNhMS4yIDEuMiAwIDAxMS4xMTMtMS4yODFMOS45IDUuM3ptMTIuOTk0IDguNjhjLjAzNy42OTctLjQwMy43MDQtMS4yMTMuNTkxbC0xLjc4My0uMjc2Yy0uMjY1LS4wNTMtLjM4NS0uMDk5LS4zMTMtLjE0Ny40Ny0uMzE1IDMuMjY4LS45MyAzLjMxLS4xNjh6bS0uOTE1LS4wODNsLS45MjYuMDQyYy0uODUuMDc3LTEuNDUyLjI0LjMzOC4zMzZsLjEwMy4wMDNjLjgxNS4wMTIgMS4yNjQtLjM1OS40ODUtLjM4MXptMS42NjctMy42MDFoLjAxYy43OS4zOTguMDY3IDEuMDMtLjY1IDEuMzkzLS4xNC4wNy0uNDkxLjE3Ni0xLjA1Mi4zMTUtLjI0MS4wNC0uNDU3LjA5Mi0uMzMzLjE2bC4wMS4wMDVjMS45NTIuOTU4LTMuMTIzIDEuNTM0LTIuNDk1IDEuMjg1bC4zOC0uMTQ4Yy42OC0uMjY2IDEuNjE0LS42ODIgMS42NjYtMS4zMzcuMDM4LS40OCAxLjI1My0uNDQyIDEuNDkzLS45NjguMDQ4LS4xMDYgMC0uMjM2LS4xNDQtLjM4OS0uMDUtLjA0Ny0uMDk0LS4wOTQtLjEwNy0uMTQ4LS4wNzMtLjMwNS43LS40MzEgMS4yMjItLjE2OHptLTIuNTY4LS40NzRjLS4xMzUgMS4xOTgtMi40NzkgNC4xOTItMS45NDkgMi44NjNsLjAxNy0uMDQyYy4yOTgtLjcxNy4zNzYtMi4yMjEgMS4zMzctMy4yMjEuMjUtLjI2LjYzNi4wMzUuNTk1LjR6bS03Ljk3Ni0uMjUzYy4wMi0uNjk0IDEuMDAyLS45NjggMS4zNDYtLjM0Ny4wMS0xLjI3NC0xLjk0MS0uNzY4LTEuMzQ2LjM0N3oiIGZpbGw9InVybCgjbG9iZS1pY29ucy1jaGF0LWdsbS1fUl8wXykiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==","alibabacloud":"data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkFsaWJhYmFDbG91ZDwvdGl0bGU+PHBhdGggZD0iTTE0Ljc1MiA0LjY0aDUuMjc0QzIyLjI0MiA0LjY0IDI0IDYuNDc1IDI0IDguNjkxVjE1LjhhMy45NDcgMy45NDcgMCAwMS0zLjk3NCAzLjk3NWgtNS4yNzRsMS4yOTktMS44MzUgMy44MjItMS4yMjJjLjY4OC0uMjMgMS4xNDYtLjkxOCAxLjE0Ni0xLjYwNXYtNS44MWMwLS42ODctLjQ1OC0xLjM3NS0xLjE0Ni0xLjYwNUwxNi4wNSA2LjQ3NWwtMS4zLTEuODM1ek0yLjk4IDE1LjExMWMwIC42ODguNDYgMS4zNzYgMS4xNDcgMS42MDZsMy44MjIgMS4xNDYgMS4zIDEuODM1SDMuOTc0QTMuOTQ3IDMuOTQ3IDAgMDEwIDE1LjcyM1Y4LjY5YzAtMi4yMTYgMS43NTgtNC4wNSAzLjk3NS00LjA1aDUuMjczTDcuOTUgNi40NzQgNC4xMjcgNy42OTdjLS42ODguMjMtMS4xNDYuOTE4LTEuMTQ2IDEuNjA2djUuODA4eiIgZmlsbD0iI0ZGNkEwMCI+PC9wYXRoPjxwYXRoIGQ9Ik0xNi4wNTEgMTEuMjEzSDguMDI1djEuODM1aDguMDI2di0xLjgzNXoiIGZpbGw9IiNGRjZBMDAiPjwvcGF0aD48L3N2Zz4=","lightricks":"data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5MaWdodHJpY2tzPC90aXRsZT48cGF0aCBkPSJNMTkuNjY3IDEzLjI0M2MuMDAzIDAgLjAwMyAwIDAgMCAuNTQyLTEuMjE5LjkzNC0yLjM3NCAxLjA4NC0zLjM0Mi4xOTItMS4yMzcuMDA4LTIuMjEzLS41NTItMi45MDMtLjY3LS44MjctMS43MTQtMS4wNTctMi43NTYtMS4wNjUtLjc2NiAwLTEuNjYzLjEzMy0yLjYyMS4zNThDMTQuMTQ3IDMuNjk1IDEyLjc2MiAwIDEwLjE2MiAwIDcuMTU3IDAgNC43NzMgNS4zMTcgMy4zNzggOS45OTYgMi44NjcgMTEuNzE2IDIgMTUuMTM0IDIgMTYuODEzIDIgMjAuNzc1IDUuMTMzIDI0IDguOTg0IDI0YzQuMzYgMCAxMi43LTIuOCAxMi43LTcuMTg3IDAtMS4zNTUtLjc5My0yLjU1My0yLjAxNy0zLjU3em0tMi4yMy01LjcyYy41NDMuMDA0IDEuMjc3LjA3NiAxLjYxLjUyLjMwMi40MDQuMjczIDEuMDk3LjE5NCAxLjYwNS0uMTM4Ljg5NC0uNDk1IDEuODc2LS44NDUgMi43YTE2Ljg4IDE2Ljg4IDAgMDAtMi43MS0xLjMyNSAzOS4wMDUgMzkuMDA1IDAgMDAtLjUxLTMuMTljLjgzOC0uMTk2IDEuNjEyLS4zMSAyLjI2Mi0uMzF6bS0xLjU3NiA1LjI2NWMuNjUuMjg0IDEuMjY3LjU5NiAxLjg3Mi45NzRhMzIuNjg5IDMyLjY4OSAwIDAxLTEuNzUzIDMuMDI4Yy4wMzktMS4wMy4wMS0yLjQzNS0uMTE5LTQuMDAyem0tMS43ODMtMi4zMTdjLTEuNDAyLS40Mi0yLjgwMS0uNjkzLTQuMDE4LS43OTdBMzAuNTc5IDMwLjU3OSAwIDAxMTMuNyA4LjI0Yy4xNDkuNzMzLjI3NCAxLjQ4NS4zNzggMi4yM3pNNS44OTcgNy4yOTJjMS40MDItMy41NzIgMy01LjcwMyA0LjI3NC01LjcwMyAxLjYzMyAwIDIuNzQ3IDMuNDczIDMuMTc1IDUuMTA4QTMxLjc3NyAzMS43NzcgMCAwMDguNTgyIDguNjRjLTEuNDguNzQ0LTIuOTY2IDEuNzM4LTMuOTcgMi41NzMuMzE0LTEuMjcyLjk4LTMuMTM3IDEuMjg1LTMuOTIyem0zLjA1IDE1LjExOWMtMi45OS0uMDItNS40MTUtMi41MjUtNS40MTUtNS41OTggMC0zLjA5IDIuNDQ2LTUuNjAxIDUuNDU0LTUuNjAxIDEuNTQ3IDAgMy40NzguMzY1IDUuMjk2Ljk3LjIgMi4wNS4yNCAzLjkyOC4xMzggNS4xMjEtLjI1NiAzLjAwMi0yLjgxMyA1LjEtNS40NzMgNS4xMDh6bTcuMjQ0LTEuNzIyYy0uNTg2LjI3LTEuMjA3LjUxNi0xLjg0NS43MyAxLjU0Mi0xLjYzNyAzLjMyMS00LjIxMyA0LjYyNC02LjcyNy43NjYuNzAzIDEuMTgzIDEuNDI4IDEuMTgzIDIuMTIuMDAyIDEuMzAxLTEuNDQ0IDIuNzE0LTMuOTYyIDMuODc3eiI+PC9wYXRoPjwvc3ZnPg=="}
+let db={"sources":{"ali":{"title":"阿里云百炼","url":"https://help.aliyun.com/zh/model-studio/model-pricing","interval":3600,"checked":1797322352.878873,"error":false,"rows":[{"id":"aliqwen3.8-27b","name":"Qwen3.8 27B","brand":"阿里云","p":[3.0,12.0,0.6],"url":"https://help.aliyun.com/zh/model-studio/model-pricing","wp":6,"candidate":false,"code":"qwen3.8-27b","tag":"北京 · 输入 ≤ 1M","maxIn":1048576,"note":"华北 2（北京）在线推理，未扣免费额度与批量折扣。隐式缓存按普通输入的 20% 计。"},{"id":"aliqwen3.6-35b-a3b","name":"Qwen3.6 35B A3B","brand":"阿里云","p":[1.8,10.8],"url":"https://help.aliyun.com/zh/model-studio/model-pricing","wp":5,"candidate":false,"code":"qwen3.6-35b-a3b","tag":"北京 · 输入 ≤ 256K","maxIn":262144,"note":"华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"},{"id":"aliqwen3.5-122b-a10b","name":"Qwen3.5 122B-A10B","brand":"阿里云","p":[0.8,6.4],"url":"https://help.aliyun.com/zh/model-studio/model-pricing","wp":4,"candidate":false,"code":"qwen3.5-122b-a10b","tag":"北京 · 输入 ≤ 128K","maxIn":131072,"note":"华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"},{"id":"alizhipu/glm-5.3-flash","name":"GLM-5.3 Flash","brand":"智谱","p":[0.8,2.8],"url":"https://help.aliyun.com/zh/model-studio/model-pricing","wp":14,"candidate":false,"code":"ZHIPU/GLM-5.3-Flash","tag":"北京 · 在线推理","maxIn":null,"note":"华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"},{"id":"aliqwen3.8-flash","name":"Qwen3.8 Flash","brand":"阿里云","p":[0.8,2.7],"url":"https://help.aliyun.com/zh/model-studio/model-pricing","wp":7,"candidate":true,"code":"qwen3.8-flash","tag":"北京 · 输入 ≤ 1M","maxIn":1048576,"note":"华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"}],"last":"2026-12-15 16:12:34"},"or":{"title":"OpenRouter","url":"https://openrouter.ai/api/v1/models","interval":3600,"checked":1797322352.8791611,"error":false,"rows":[{"id":"orqwen/qwen3-30b-a3b","name":"Qwen3 30B A3B","brand":"阿里云","p":[0.12,0.5],"url":"https://openrouter.ai/qwen/qwen3-30b-a3b","wp":3,"candidate":true,"currency":"USD","code":"qwen/qwen3-30b-a3b","cap":40960,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3-30B-A3B"},{"id":"orqwen/qwen3.8-flash","name":"Qwen3.8 Flash Next","brand":"阿里云","p":[0.15,0.47,0.016],"url":"https://openrouter.ai/qwen/qwen3.8-flash","wp":7,"candidate":false,"currency":"USD","code":"qwen/qwen3.8-flash","cap":1000000,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.8-Flash-Next"},{"id":"orz-ai/glm-4.7-flash","name":"GLM-4.7-Flash","brand":"智谱","p":[0.0605,0.4],"url":"https://openrouter.ai/z-ai/glm-4.7-flash","wp":13,"candidate":false,"currency":"USD","code":"z-ai/glm-4.7-flash","cap":131072,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 zai-org/GLM-4.7-Flash"},{"id":"orgoogle/gemma-4-26b-a4b-it","name":"Gemma 4 26B A4B IT","brand":"Google","p":[0.09,0.27,0.045],"url":"https://openrouter.ai/google/gemma-4-26b-a4b-it","wp":15,"candidate":true,"currency":"USD","code":"google/gemma-4-26b-a4b-it","cap":262144,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 google/gemma-4-26B-A4B-it"},{"id":"orthinkingmachines/inkling-2-mini","name":"Inkling 2 Mini","brand":"Thinking Machines","p":[0.075,0.3,0.015],"url":"https://openrouter.ai/thinkingmachines/inkling-2-mini","wp":19,"candidate":true,"currency":"USD","code":"thinkingmachines/inkling-2-mini","cap":1048576,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 thinkingmachines/Inkling-2-Mini"},{"id":"orthinkingmachines/inkling-small","name":"Inkling Small","brand":"Thinking Machines","p":[0.45,1.2,0.1],"url":"https://openrouter.ai/thinkingmachines/inkling-small","wp":20,"candidate":true,"currency":"USD","code":"thinkingmachines/inkling-small","cap":524288,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 thinkingmachines/Inkling-Small"},{"id":"ordeepseek/deepseek-v4-flash","name":"DeepSeek V4 Flash","brand":"DeepSeek","p":[0.09,0.18,0.018],"url":"https://openrouter.ai/deepseek/deepseek-v4-flash","wp":12,"candidate":true,"currency":"USD","code":"deepseek/deepseek-v4-flash","cap":1048576,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 deepseek-ai/DeepSeek-V4-Flash"},{"id":"ortencent/hy4-flash","name":"Hy4 Flash","brand":"腾讯","p":[0.07,0.281,0.003],"url":"https://openrouter.ai/tencent/hy4-flash","wp":18,"candidate":false,"currency":"USD","code":"tencent/hy4-flash","cap":1048576,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 tencent/Hy4-flash"},{"id":"orqwen/qwen3.8-27b","name":"Qwen3.8 27B","brand":"阿里云","p":[0.035,1.5,0.0175],"url":"https://openrouter.ai/qwen/qwen3.8-27b","wp":6,"candidate":false,"currency":"USD","code":"qwen/qwen3.8-27b","cap":1024000,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.8-27B"},{"id":"orqwen/qwen3.6-35b-a3b","name":"Qwen3.6 35B A3B","brand":"阿里云","p":[0.12,0.9,0.108],"url":"https://openrouter.ai/qwen/qwen3.6-35b-a3b","wp":5,"candidate":false,"currency":"USD","code":"qwen/qwen3.6-35b-a3b","cap":262144,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.6-35B-A3B"},{"id":"orqwen/qwen3.5-122b-a10b","name":"Qwen3.5 122B-A10B","brand":"阿里云","p":[0.26,2.08],"url":"https://openrouter.ai/qwen/qwen3.5-122b-a10b","wp":4,"candidate":false,"currency":"USD","code":"qwen/qwen3.5-122b-a10b","cap":262144,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.5-122B-A10B"},{"id":"orz-ai/glm-5.3-flash","name":"GLM-5.3 Flash","brand":"智谱","p":[0.042,0.184,0.041],"url":"https://openrouter.ai/z-ai/glm-5.3-flash","wp":14,"candidate":false,"currency":"USD","code":"z-ai/glm-5.3-flash","cap":1048576,"maxIn":null,"tag":"聚合平台 · 美元","note":"平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 zai-org/GLM-5.3-Flash"}],"last":"2026-12-15 16:12:39"},"q14":{"title":"AI Model Directory","url":"https://www.modeldirectory.dev/models/qwen2-5-14b-instruct","interval":3600,"checked":1797322352.882642,"error":false,"rows":[{"id":"q14","name":"Qwen2.5-14B-Instruct","brand":"阿里云","p":[0.8,0.8],"url":"https://www.modeldirectory.dev/models/qwen2-5-14b-instruct","wp":1,"candidate":false,"unit":"Token","currency":"USD","tag":"Together AI","code":"Qwen2.5-14B-Instruct","note":"仅供预算参考，请向上游确认可用性和账单。"}],"last":"2026-12-15 16:12:34"},"d14":{"title":"LLM Cost · Nscale","url":"https://llmcost.app/models/deepseek-r1-distill-qwen-14b","interval":3600,"checked":1797322352.884958,"error":false,"rows":[{"id":"d14","name":"DeepSeek-R1-Distill-Qwen-14B","brand":"DeepSeek","p":[0.07,0.07],"url":"https://llmcost.app/models/deepseek-r1-distill-qwen-14b","wp":10,"candidate":false,"unit":"Token","currency":"USD","tag":"Nscale","code":"DeepSeek-R1-Distill-Qwen-14B","note":"页面标注 Nov 4, 2026。仅供预算参考，请向上游确认可用性和账单。"}],"last":"2026-12-15 16:12:40"},"d70":{"title":"LLM Cost · DeepInfra","url":"https://llmcost.app/models/deepseek-r1-distill-llama-70b","interval":3600,"checked":1797322352.885267,"error":false,"rows":[{"id":"d70","name":"DeepSeek-R1-Distill-Llama-70B","brand":"DeepSeek","p":[0.2,0.6],"url":"https://llmcost.app/models/deepseek-r1-distill-llama-70b","wp":11,"candidate":false,"unit":"Token","currency":"USD","tag":"DeepInfra","code":"DeepSeek-R1-Distill-Llama-70B","note":"页面标注 Nov 4, 2026。仅供预算参考，请向上游确认可用性和账单。"}],"last":"2026-12-15 16:12:48"},"q32":{"title":"LLM Cost · Nebius","url":"https://llmcost.app/models/qwen2-5-32b","interval":3600,"checked":1797322353.2347698,"error":false,"rows":[{"id":"q32","name":"Qwen2.5-32B","brand":"阿里云","p":[0.06,0.2],"url":"https://llmcost.app/models/qwen2-5-32b","wp":2,"candidate":true,"unit":"Token","currency":"USD","tag":"Nebius","code":"Qwen2.5-32B","note":"页面标注 Apr 7, 2026。仅供预算参考，请向上游确认可用性和账单。"}],"last":"2026-12-15 16:12:35"},"orn":{"title":"RouterPlus","url":"https://app.routerplus.com/models/ornith-ai%2Fornith-1.5-35b-a3b","interval":3600,"checked":1797322354.2441149,"error":false,"rows":[{"id":"orn","name":"Ornith 1.5 35B A3B","brand":"Ornith","p":[0.1,0.4,0.01],"url":"https://app.routerplus.com/models/ornith-ai%2Fornith-1.5-35b-a3b","wp":22,"candidate":true,"unit":"Token","currency":"USD","tag":"RunInfra","code":"Ornith 1.5 35B A3B","note":"仅供预算参考，请向上游确认可用性和账单。"}],"last":"2026-12-15 16:12:35"},"ltx":{"title":"LTX 官网","url":"https://ltx.io/studio/platform/text-to-video-ai","interval":3600,"checked":1797322354.826985,"error":false,"rows":[{"id":"ltx","name":"LTX-2.5 Pro","brand":"Lightricks","p":[0.12],"url":"https://ltx.io/studio/platform/text-to-video-ai","wp":16,"candidate":true,"unit":"秒","currency":"USD","tag":"文生视频 · 720p","code":"LTX-2.5 Pro","note":"按指定规格的成片秒数计费，未计其他素材和生成失败的费用。"}],"last":"2026-12-15 16:12:37"},"fal":{"title":"fal","url":"https://fal.ai/models/minimax/h3/text-to-video","interval":3600,"checked":1797322355.5742662,"error":false,"rows":[{"id":"fal","name":"MiniMax H3","brand":"MiniMax","p":[0.13],"url":"https://fal.ai/models/minimax/h3/text-to-video","wp":21,"candidate":true,"unit":"秒","currency":"USD","tag":"文生视频 · 2K","code":"MiniMax H3","note":"按指定规格的成片秒数计费，未计其他素材和生成失败的费用。"}],"last":"2026-12-15 16:12:38"}},"events":[],"fx":{"date":"2026-12-15 09:15","value":6.7066,"checked":1797322853.667348,"last":"2026-12-15 16:20:53","error":false}}
+function isAiFusion2(m) {
+        return String(m[0]).indexOf("AI Fusion 2.0") >= 0;
+      }
+function fusionOffloadGB(m) {
+        return isAiFusion2(m) ? 5 : 0;
+      }
+function fusionSsdKvGB(m) {
+        return isAiFusion2(m) ? 1 : 0;
+      }
+function fusionUtilization(m, fallback) {
+        return isAiFusion2(m) ? 0.95 : fallback;
+      }
+function calculateModelMemory(m, bits, contextK, con, utilizationPercent) {
+  const ctx = contextK * 1024;
+  const userVramUtilization = Math.min(99, Math.max(50, (+utilizationPercent || 90))) / 100;
+  const vramUtilization = fusionUtilization(m, userVramUtilization),
+          weight = ((m[1] * bits) / 8) * 1.04,
+          offload = fusionOffloadGB(m),
+          gpuWeight = Math.max(0, weight - offload),
+          kvKnown = Number.isFinite(m[2]),
+          totalKv = kvKnown ? (m[2] * ctx * con) / 1024 / 1024 / 1024 : null,
+          ssdKv = kvKnown ? Math.min(fusionSsdKvGB(m), totalKv) : 0,
+          kv = kvKnown ? totalKv - ssdKv : null,
+          need = kvKnown ? Math.ceil((gpuWeight + kv) / vramUtilization) : null,
+          safetyReserve = kvKnown ? need - gpuWeight - kv : null;
+  return { m, weight: gpuWeight, offload, ssdKv, kv, kvKnown, util: vramUtilization, need, reserve: safetyReserve };
+}
+
+function inspectMemory(m, bits, contextK, con, utilizationPercent = 90) {
+  const result = calculateModelMemory(m, bits, contextK, con, utilizationPercent);
+  return { w: result.weight, kv: result.kv, off: result.offload, ssd: result.ssdKv, util: result.util, need: result.need, reserve: result.reserve, supported: m.slice(4).some(q => q[1] === bits), contextOK: contextK * 1024 <= m[3] };
+}
+const $=s=>document.querySelector(s),ic=n=>icons[n]||'',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const fmt=(n,d=2)=>Number(n).toLocaleString(en?'en-US':'zh-CN',{maximumFractionDigits:d}),cash=(n,d=2)=>n==null?textFor('待填写','Pending'):(n<0?'−':'')+(en?'$':'¥')+fmt(Math.abs(n),d)
+function brand(i){
+ let k=i<=7?'qwen':i<=12?'deepseek':i<=14?'chatglm':i==15?'gemma':i==16?'lightricks':i==17?'alibabacloud':i==18?'hunyuan':i==21?'minimax':null
+ return k?'<img class="logo" src="'+brands[k]+'" alt="">':'<span class="letter">'+(i==22?'O':'I')+'</span>'
+}
+
+let en=(new URLSearchParams(location.search).get('lang')||'en')==='en'
+const live=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&location.port==='18331'
+const hosted=/^https?:$/.test(location.protocol)&&!live
+const defaults={calls:100000,input:10000,output:1500,hits:0,seconds:1000,local:80,months:36,days:22,hours:8,fx:6.67,target:20}
+let c={...defaults},s={model:5,device:devices.find(d=>d.model==="ThinkCentre X Ultra"&&d.mem===96).j,bits:4,ctx:128,con:1,util:90,fusion:0},rev=true,quoted={},chosen={},example=true,busy=false,failed=false,focusId=null,autoFX=false,checked='',imported=false
+const dialog=$('#dialog'),textFor=(zh,us)=>en?us:zh,unit=()=>en?'USD':'CNY'
+const money=(n,currency='CNY')=>currency===unit()?n:en?n/c.fx:n*c.fx
+function amount(j,k,display=false){
+ const entry=quoted[j]?.[k]
+ if(!entry)return ''
+ const exact=money(+entry.value,entry.unit)
+ return display?(entry.unit===unit()?entry.value:exact.toFixed(2)):exact
+}
+function changePrice(el,j,k){
+ (quoted[j]??=[])[k]=el.validity.valid&&el.value!==''?{value:el.value,unit:unit()}:null
+ salesTable()
+}
+function cardName(d){
+ if(!en)return d.card
+ return d.card.replace(/^双 /,'2 × ').replace(/总计 (\d+)GB，可分配 (\d+)GB 给 GPU/,'$1 GB shared · $2 GB for GPU')
+}
+function provider(k,x){
+ return en?({ali:'Alibaba Cloud',ltx:'LTX'}[k]||x.title):x.title
+}
+function nativeName(x){
+ return x.name
+}
+function rateLabel(){
+ return (autoFX?textFor('中间价','CFETS'):textFor('预算','Budget'))+' · 1 USD = '+c.fx+' CNY'
+}
+function updateStatus(){
+ const missing=Object.values(db.sources).filter(x=>x.error).length
+ const fx=db.fx
+ $('#sync').textContent=busy?textFor('正在更新…','Updating…'):failed?textFor('更新失败 · 保留快照','Update failed · saved data'):!live&&!hosted?(imported?textFor('已导入快照','Imported snapshot'):textFor('离线快照','Offline snapshot')):missing||fx?.error?textFor('部分未更新 · 查看详情','Partial update · details'):checked?textFor('已检查 ','Checked ')+checked:''
+ $('#refresh').disabled=busy
+ $('#fx').innerHTML=ic('coins')+' '+rateLabel()+' '+ic('chevron-down')
+ $('#ref').textContent=fx?.value?textFor('中间价 ','CFETS ')+fx.value.toFixed(4)+' · '+fx.date.slice(0,10)+(fx.error||failed?textFor(' · 上次记录',' · saved'):''):textFor('中间价暂缺','No reference rate')
+ $('#refresh').innerHTML=ic('refresh')+(hosted?textFor('检查价格快照','Check snapshot'):textFor('更新云价和汇率','Update prices & FX'))
+}
+function fxPanel(){
+ const f=db.fx
+ const pick=(v,title,descr)=>`<label class="pickrate"><input name="fxType" type="radio" value="${v}" ${(v==='daily')===autoFX?'checked':''} ${v==='daily'&&!f?.value?'disabled':''}><span><b>${title}</b><small>${descr}</small></span></label>`
+ const body=`${hosted?'<p>'+textFor('网页版检查最近发布的快照。运行本地服务可直接更新公开报价和中间价。','This page checks the latest published snapshot. Use the local server to refresh upstream prices and FX directly.')+'</p>':''}<p>${textFor('使用同一组渠道价格。中国渠道按人民币计价，美元来源单独标注。','Both languages use the same offers. China rates are converted from CNY. USD offers keep their original prices.')}</p>
+ <form id="fxForm">${pick('fixed',textFor('固定预算汇率 · 6.67','Fixed budget rate · 6.67'),textFor('更新参考价时保持本次测算汇率不变。','Keep the estimate at 6.67 when the reference rate changes.'))}
+ ${pick('daily',textFor('跟随中间价','Follow CFETS')+' · '+(f?.value?.toFixed(4)??'—'),textFor('每次同步后采用最新发布值。','Use the latest published rate after each update.'))}
+ <p><a href="https://www.chinamoney.com.cn/${en?'english':'chinese'}/bkccpr/" target="_blank" rel="noopener noreferrer">${textFor('中国外汇交易中心 · 人民币汇率中间价','CFETS · RMB central parity')} ${ic('arrow-up-right')}</a>
+ <small>${esc(f?.date)} UTC+8 · USD/CNY ${f?.error||failed?textFor('（上次成功值）','(last known rate)'):''}</small></p>
+ <small>${textFor('销售录入的金额按原币保存。换语言或汇率时只换算显示金额。','Quotes retain their original currency. Switching language or rates only converts their displayed value.')}</small>
+ <div class="line"><button type="submit" class="primary">${textFor('应用汇率','Apply rate')}</button><button type="button" onclick="dialog.close();sync(true)">${textFor('更新云价和汇率','Update prices & FX')}</button></div></form>
+ <details><summary>${textFor('数据来源和最近成功时间（北京时间）','Sources and last successful checks (UTC+8)')}</summary>
+ ${Object.entries(db.sources).map(([key,x])=>`<div class="line"><span>${esc(provider(key,x))}</span><small>${esc(x.last)} ${x.error||failed?' · '+textFor('保留旧价','Saved price'):''}</small></div>`).join('')}
+ ${live?'<a href="/prices" download="AI-Sizing-data.json">'+textFor('下载离线更新包','Download offline data')+'</a>':''}</details>`
+ show(textFor('汇率与数据来源','Rates & data sources'),body)
+ $('#fxForm').onsubmit=e=>{
+ e.preventDefault();autoFX=e.target.fxType.value==='daily'&&!!db.fx?.value;c.fx=autoFX?db.fx.value:defaults.fx;dialog.close();render();updateStatus()
+ }
+}
+function offlinePanel(){
+ show(textFor('更新云价和汇率','Update prices & FX'),`<p>${textFor('当前打开的是独立 HTML 快照。在线更新请双击 AI Sizing Tool.command，然后点击顶部更新按钮。','This HTML file contains a snapshot. For online updates, open AI Sizing Tool.command and click Update prices & FX.')}</p><p>${textFor('也可以导入动态版在「汇率与数据来源」中下载的 JSON 更新包。','Or import a JSON snapshot downloaded from Rates & data sources in the live app.')}</p><input id="loadData" type="file" accept="application/json,.json"><p id="importMsg" role="status"></p>`)
+ $('#loadData').onchange=async e=>{
+ try{
+ const file=e.target.files[0];if(!file||file.size>5000000)throw Error()
+ const d=JSON.parse(await file.text())
+ if(!d.fx||!Number.isFinite(d.fx.value)||d.fx.value<=1||d.fx.value>=30||typeof d.fx.date!=='string'||d.fx.date<db.fx.date)throw Error()
+ if(Object.keys(d.sources).sort().join()!==Object.keys(db.sources).sort().join())throw Error()
+ for(const [k,x] of Object.entries(d.sources)){
+ if(!Array.isArray(x.rows)||typeof x.last!=='string'||x.last<db.sources[k].last)throw Error()
+ const hosts=db.sources[k].rows.map(r=>new URL(r.url).origin)
+ for(const r of x.rows){
+ if(!['CNY','USD'].includes(r.currency||'CNY')||typeof r.url!=='string'||!Number.isInteger(r.wp)||r.wp<1||r.wp>22||!Array.isArray(r.p)||!r.p.every(n=>Number.isFinite(n)&&n>=0)||!hosts.includes(new URL(r.url).origin)||typeof r.id!=='string')throw Error()
+ }
+ }
+ db=d;imported=true;if(autoFX)c.fx=d.fx.value;dialog.close();render();updateStatus()
+ }catch{$('#importMsg').textContent=textFor('文件无效或数据较旧，保留当前数据。','Invalid or older snapshot. Existing data retained.')}
+ }
+}
+async function sync(manual=false){
+ if(!live&&!hosted){if(manual)offlinePanel();return}
+ if(busy||dialog.open&&!manual)return
+ busy=true;updateStatus()
+ try{
+ const response=hosted?await fetch('./sizing-data.json',{cache:'no-store'}):await fetch('/sync',{method:'POST',headers:{'X-Fusion':'1','X-Manual':manual?'1':'0'},signal:AbortSignal.timeout(100000)})
+ if(!response.ok)throw Error()
+ const next=await response.json()
+ if(!next.sources||!next.fx?.value)throw Error()
+ while(dialog.open)await new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}))
+ db=next;failed=false;checked=new Date().toLocaleTimeString('en-GB',{hour12:false})
+ if(autoFX)c.fx=db.fx.value
+ }catch{failed=true}
+ busy=false;updateStatus()
+ function paint(){
+  if(dialog.open)return dialog.addEventListener('close',paint,{once:true})
+  const el=document.activeElement
+  if(el?.matches('#panel input'))return el.addEventListener('blur',()=>setTimeout(paint,100),{once:true})
+  render()
+ }
+ paint()
+}
+
+function mountCN(){
+
+const live=location.protocol==='http:',video=i=>[16,17,21].includes(i),all=names.map((_,k)=>k+1)
+const button=(txt,fn,cls='link')=>`<button class="${cls}" onclick="${fn}">${txt}</button>`
+const source=r=>`<a href="${esc(r.url)}" target="_blank" rel="noreferrer noopener">${esc(r.label)}${ic('arrow-up-right')}</a>`
+function options(i){
+ return Object.entries(db.sources).flatMap(([k,x])=>x.rows.filter(r=>r.wp==i&&r.p.length&&!r.status).map(r=>({...r,k,label:provider(k,x),last:x.last,err:x.error}))).sort((a,b)=>Number(!!a.candidate)-Number(!!b.candidate)||(['ali','or'].indexOf(a.k)-['ali','or'].indexOf(b.k)))
+}
+function price(i){
+ const list=options(i),r=chosen[i]?list.find(x=>x.id===chosen[i]):list[0]
+ if(!r)return {reason:chosen[i]?'渠道失效':'待核价',p:[]}
+ chosen[i]=r.id
+ const p=r.p.map(x=>x==null?null:money(x,r.currency)),v=video(i),hit=p[2]==null?0:c.hits/100
+ const reason=!v&&(r.maxIn!=null&&c.input>r.maxIn||r.cap!=null&&c.input+c.output>r.cap)?'超报价长度':p[0]==null||!v&&p[1]==null?'待核价':''
+ const cloud=reason?null:v?p[0]*c.seconds:c.calls*(c.input*((1-hit)*p[0]+hit*(p[2]||0))+c.output*p[1])/1e6
+ return {r,p,cloud,reason,hit,flag:[r.candidate?'候选价':'',r.currency==='USD'&&!en?'美元折算':'',r.err||failed?'上次报价':''].filter(Boolean).join(' · ')}
+}
+function memory(i){
+ const p=profiles[i]?.[s.fusion]
+ if(video(i))return {reason:'需视频实测'}
+ if(!p)return {reason:s.fusion&&profiles[i]?'无此优化版':'参数待核'}
+ const x=inspectMemory(p,s.bits,s.ctx,s.con,s.util)
+ if(!x.supported||!x.contextOK||x.need==null)return {reason:!x.supported?'精度不支持':!x.contextOK?'超上下文上限':'KV 待核'}
+ return x
+}
+function match(i,d){
+ const x=memory(i),gap=d.mem-x.need
+ return {gap,reason:x.reason||(gap<0?'差 '+(-gap)+' GB':''),conditional:d.dual&&x.need>d.mem/2}
+}
+function field(j,k){
+ const label=k?'每月维护费':'整机售价'
+ return `<input type="number" step="0.01" min="0" max="1000000000000" placeholder="${k?'无维护费填 0':'由销售填写'}" aria-label="${label} ${j+1}" value="${esc(amount(j,k,true))}" oninput="changePrice(this,${j},${k})">`
+}
+
+const ready=all.filter(i=>!video(i)&&profiles[i]?.[0]?.[2]!=null),regular=devices.filter(d=>!d.group)
+const period=()=>c.months%12===0?c.months/12+' 年':c.months+' 个月'
+function economy(i,d=devices[s.device]){
+ const q=price(i),fit=match(i,d),a=amount(d.j,0),b=amount(d.j,1)
+ const block=fit.reason||d.group&&'仅供查询'||q.reason||c.input+c.output>s.ctx*1024&&'超出上下文'||q.r?.candidate&&'候选价待核'
+ if(block)return {block}
+ const C=q.cloud,L=c.local/100,T=c.months
+ const ops=Number(b),cost=Number(a),saved=C*L-ops,cloud=C*T,remaining=cloud*(1-L)
+ const ceiling=b===''?null:Math.floor(((saved-C*c.target/100)*T+1e-8)*100)/100
+ if(a===''||b==='')return {ceiling,missing:a===''&&b===''?'待填报价':a===''?'待填售价':'待填维护费'}
+ const total=cost+ops*T+remaining,delta=Math.round((cloud-total)*100)/100
+ const back=cost===0&&saved>=0?0:saved<=0?Infinity:cost/saved
+ const threshold=C*L>0?Math.ceil(((cost/T+ops)/(C*L))*c.calls-1e-8):cost===0&&ops===0?0:Infinity
+ return {cost,ops,cloud,remaining,saved,total,delta,back,threshold,ceiling}
+}
+function pay(e){return !isFinite(e.back)?'无法回本':e.back===0?'无需回收':fmt(Math.ceil(e.back*10-1e-9)/10,1)+' 个月'}
+function select(k,title,opts,disabled=false){
+ return `<label>${title}<select id="${k}" ${disabled?'disabled':''} onchange="choose('${k}',+this.value)">${opts.map(([n,t])=>`<option value="${n}" ${s[k]==n?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`
+}
+function choose(k,n){
+ if(k==="con"&&!concurrencyOptions.includes(n))return
+ s[k]=n
+
+ if(k==='device')focusId=null
+ render()
+}
+
+function go(hardware,i=s.model,j=s.device){
+ rev=hardware;s.device=j;s.model=i
+ if(!hardware&&arguments.length>=2)highlightModel(i)
+ focusId=hardware?i:null
+ render();window.scrollTo(0,0)
+}
+function controls(){
+ const disabled=false
+ return `<div class="tune">${select('ctx','上下文上限',[[128,'128K'],[256,'256K']],disabled)}${select('con','并发请求',concurrencyOptions.map(v=>[v,v+' 路']),disabled)}${select('bits','量化精度',[[4,'Q4'],[8,'Q8'],[16,'16 bit']],disabled)}${select('fusion','部署方式',[[0,'标准部署'],[1,'AI Fusion 2.0']],disabled)}</div>`
+}
+const tip=(text,cls='')=>`<span class="badge ${cls}">${text}</span>`
+const sizeTag=d=>d.dual?('双卡合计 '+d.mem+' GB'):('可用 '+d.mem+' GB')
+function channel(i){
+ const q=price(i)
+ return button(q.p.length?(video(i)?cash(q.p[0],6)+'/秒':q.p.slice(0,2).map(n=>cash(n,6)).join(' / ')):'待核价','rates('+i+')')+`<small>${esc(q.r?.label)}${q.flag?' · '+q.flag:''}</small>`
+}
+function render(){
+ $('#modes').innerHTML=button(ic('cpu')+'硬件找模型','go(true)',rev?'on':'')+button(ic('stack-2')+'模型找硬件','go(false)',!rev?'on':'')
+ $('#modes').innerHTML+=button(ic('database')+textFor('GPU 配置表','GPU catalog')+' · '+devices.length,'inventory()','')
+ if(!rev)return sizing()
+ const d=devices[s.device],ok=ready.filter(i=>!match(i,d).reason)
+ const types=Array.from(new Set(devices.map(t=>t.model)))
+ const machine=`<label>整机型号<select id="machine" onchange="choose('device',+this.value)">${types.map(t=>`<option value="${(regular.find(x=>x.model===t)||devices.find(x=>x.model===t)).j}" ${t===d.model?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`
+ const gpu=select('device','GPU 配置',devices.filter(t=>t.model===d.model).map(t=>[t.j,cardName(t)+statusSuffix(t)]))
+ const quote=d.group?statusMessage(d):ok.length?`<label>整机售价（元 / 台）${field(d.j,0)}</label><label>维护费（元 / 月）${field(d.j,1)}</label>`:`<div class="muted">暂无满足容量的模型，调整配置后再填报价。</div>`
+ $('#panel').innerHTML=`<section><div class="pick">${machine}${gpu}${quote}</div>${deviceSummary(d)}<div class="settings line">${controls()}<div class="summary">${ic('cpu')} <b>${sizeTag(d)}</b> <span>·</span> ${ok.length} 个模型满足容量</div></div>${baseline()}</section>`
+ salesTable()
+ $('#foot').innerHTML='容量按单台估算。双卡分片、实际吞吐和效果需另行验证。销售报价仅保留在本页，刷新或新建后清空。　'+button('查看配置状态','inventory()')
+}
+function usage(){
+ return `<div id="usage">${tip(example?'示例用量':'当前用量',example?'warn':'')} <span>每月 <b>${fmt(c.calls)}</b> 次</span><span>单次输入 / 输出 <b>${fmt(c.input)} / ${fmt(c.output)}</b> Token</span><span>本地处理 <b>${c.local}%</b></span><span>周期 <b>${period()}</b></span>${button(ic('adjustments-horizontal')+'调整用量','edit()','primary')}</div>`
+}
+function salesTable(){
+ const d=devices[s.device]
+ const ids=ready.filter(i=>profiles[i]?.[s.fusion]).sort((a,b)=>memory(a).need-memory(b).need)
+ if(selected.length>1)ids.sort((a,b)=>(selected.includes(a)?selected.indexOf(a):100)-(selected.includes(b)?selected.indexOf(b):100))
+ if(ids.includes(focusId))ids.unshift(...ids.splice(ids.indexOf(focusId),1))
+ const ok=ids.filter(i=>!match(i,d).reason),best=ids.slice().sort((a,b)=>memory(a).need-memory(b).need)[0]
+ const more=all.filter(i=>!ids.includes(i))
+ const head=['模型','显存需求 / 余量','输入价 / 输出价','全云月费',period()+'净节省','回本期','明细']
+ const note=!ok.length?`<div class="warning">当前条件至少需要 <b>${memory(best).need} GB</b>，这台还差 ${memory(best).need-d.mem} GB。${button('查看 '+names[best-1]+' 的配置建议 →','go(false,'+best+')')}</div>`:c.input+c.output>s.ctx*1024?'<div class="warning">单次输入和输出之和超过上下文上限，调整用量后再计算本地成本。</div>':''
+ $('#results').innerHTML=`<div class="line title"><h2>模型适配与成本估算</h2><small>单价为元 / 百万 Token，点击价格查看来源</small></div><section>${usage()}${note}<div class="scroll"><table><thead><tr>${head.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${ids.map(i=>salesRow(i,d)).join('')}</tbody></table></div><div class="more line"><small>各行单独与同模型全云方案比较，节省金额不能相加。</small>${button('其他模型与云价（'+more.length+'） '+ic('chevron-right'),'otherModels()')}</div></section>`
+}
+function salesRow(i,d){
+ const m=memory(i),fit=match(i,d),q=price(i),e=economy(i,d),cond=fit.conditional&&!fit.reason
+ const status=fit.reason?tip(fit.reason,'mute'):tip('余 '+fit.gap+' GB',cond?'warn':'')
+ const detail=fit.reason?button('看配置','go(false,'+i+')'):button('看明细','proof('+i+')')
+ const result=e.block||e.missing
+ const net=result?'':e.delta<0?'多花 '+cash(-e.delta):cash(e.delta)
+ return `<tr data-i="${i}" class="${focusId===i||selected.length>1&&selected.includes(i)?'active':''}"><td>${brand(i)}<b>${esc(names[i-1])}</b>${cond?'<small>双卡分片待验证</small>':''}</td><td><b>${m.need} GB</b>　${status}</td><td>${channel(i)}</td><td>${q.cloud==null?q.reason:cash(q.cloud)}</td>${result?`<td colspan="2"><small>${fit.reason?'显存不足':result}</small></td>`:`<td><strong class="${e.delta<0?'bad':'good'}">${net}</strong></td><td>${pay(e)}${isFinite(e.back)&&e.back>c.months?'<small>超过测算周期</small>':''}</td>`}<td>${detail}</td></tr>`
+}
+function otherModels(){
+ const ids=all.filter(i=>!ready.includes(i)||!profiles[i]?.[s.fusion])
+ show('其他模型与云价',`<p>以下模型暂不参与当前部署方式的经济性比较。文本按元 / 百万 Token，视频按元 / 秒。</p>`+ids.map(i=>`<div class="line rate"><div>${esc(names[i-1])}<small>${memory(i).reason}</small></div><div>${channel(i)}</div></div>`).join(''))
+}
+
+
+function breakdown(i){
+ const m=memory(i)
+ return `<div class="memory"><div class="need"><small>最低显存需求</small><strong>${m.need} GB</strong></div><div class="split"><div class="line"><span>模型权重 <b>${fmt(m.w)} GB</b></span><span>KV 缓存 <b>${fmt(m.kv)} GB</b></span><span>预留 <b>${fmt(m.reserve)} GB</b></span></div><div class="bar"><i style="width:${100*m.w/m.need}%"></i><i style="width:${100*m.kv/m.need}%"></i></div></div></div>`
+}
+function proof(i){
+ const d=devices[s.device],q=price(i),e=economy(i),m=memory(i),fit=match(i,d)
+ const row=(k,v)=>`<div class="line fact"><span>${k}</span><b>${v}</b></div>`
+ const needed=c.calls*c.output*(c.local/100)/(c.days*c.hours*3600)
+ const throughput=needed>0?'<div class="load">'+row('所需平均输出速度',fmt(Math.ceil(needed*10)/10,1)+' Token/秒')+'<small>按每月 '+c.days+' 天、每天 '+c.hours+' 小时、本地处理 '+c.local+'% 估算。需实测整机持续吞吐和峰值延迟。</small></div>':''
+ const stage=`<p><b>${esc(d.model)} · ${esc(cardName(d))}</b><br>${s.fusion?'AI Fusion 2.0':'标准部署'} · ${profiles[i][s.fusion].find((v,k)=>k>=4&&v[1]===s.bits)?.[0]} · ${s.ctx}K 上下文 · ${s.con} 路并发</p>${breakdown(i)}${baseline()}<p>可分配 ${d.mem} GB，剩余 ${fit.gap} GB。${fit.conditional?'本次按双卡分片估算，需验证运行时支持。':''}容量满足，模型效果待验证。</p>${throughput}`
+ const basics=`<h3>全云用量与价格　${tip(example?'示例用量':'当前用量',example?'warn':'')}</h3><p>每月 ${fmt(c.calls)} 次 · 每次输入 ${fmt(c.input)}，输出 ${fmt(c.output)} Token · 本地承担 ${c.local}%</p>${q.r?`<p>每百万 Token 输入 ${cash(q.p[0],6)}，输出 ${cash(q.p[1],6)}${q.p[2]!=null?'，缓存 '+cash(q.p[2],6)+'（命中 '+fmt(q.hit*100)+'%）':''}。${rateLabel()}</p>${source(q.r)}　${esc(q.r.last)+' UTC+8'} ${esc(q.flag)}`:''}${row('全云月费',q.cloud==null?q.reason:cash(q.cloud))}`
+ const threshold=e.ceiling==null?'':`<div class="private">${row('内部参考 · 节省 '+c.target+'% 的售价上限',e.ceiling<0?'无法达标':cash(e.ceiling))}</div>`
+ if(e.block||e.missing)return show(names[i-1],stage+basics+threshold+'<p>'+esc(e.block||e.missing)+'，暂不计算净节省和回本期。</p>')
+ const max=Math.max(e.cloud,e.total,1)
+ const bar=(k,v,kind)=>row(k,cash(v))+`<div class="bar ${kind}"><i style="width:${100*v/max}%"></i></div>`
+ const impact=e.delta<0?'多花 '+cash(-e.delta):'节省 '+cash(e.delta)
+ const slide=0.7*e.cloud*c.local/100-e.ops*c.months-e.cost
+ const proofContent=`<div class="contrast"><h3>${period()}${impact}　·　${isFinite(e.back)?'回本期 '+pay(e):pay(e)}</h3>${bar('全部使用云端',e.cloud,'cloud')}${bar('本地部署 + 剩余云费',e.total,'local')}<small>整机 ${cash(e.cost)} + 维护 ${cash(e.ops*c.months)}（${cash(e.ops)} / 月）+ 剩余云费 ${cash(e.remaining)}</small>${row('每月节余',cash(e.saved))}${row(period()+'内回本所需月调用量',isFinite(e.threshold)?fmt(e.threshold)+' 次':'无法回本')}${row('若云价下降 30%，'+period()+'净节省',cash(slide))}</div>`
+ show(names[i-1],stage+proofContent+basics+threshold+`<p>测算假设用量稳定，按本地处理占比等比例减少云费。回本门槛仅按费用推算，仍需验证设备能否承接对应业务量。</p>`+button('打印客户版','window.print()','primary private'))
+}
+$('#how').onclick=()=>show('测算说明',`<h3>有目标设备时</h3><p>选整机和 GPU，查看满足容量的模型。先调整客户用量，再填一次整机售价和月维护费，所有模型共用这笔投入。没有维护费请明确填 0。切换整机配置后单独记录报价。</p><h3>有目标模型时</h3><p>按精度、上下文上限和并发估算权重、KV 和预留空间。标准部署显存利用率 90%，AI Fusion 2.0 按对应参数估算，利用率 95%。仅展示有该版本参数的模型。实际适配和供货另行确认。</p><h3>怎么判断划算</h3><p>128K 和 256K 决定显存预留，单次真实输入输出决定账单。每月节余 = 全云月费 × 本地处理占比 − 维护费。周期净节省 = 每月节余 × 月数 − 整机售价。回本期 = 整机售价 ÷ 每月节余，向上保留一位小数。节余不为正时无法收回正的投入。</p><p>点击单价可换渠道。候选价格仅供参考。网页版检查已发布的快照。本地服务可直接更新公开渠道价格和汇率，默认缓存 1 小时。报价信息不上传。客户版打印不包含内部售价上限。</p>`)
+
+
+function show(title,html){dialog.classList.remove('wide','selecting');$('#heading').textContent=title;$('#body').innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+function rates(i){
+ let r=price(i).r
+ show(names[i-1],'<p>点击渠道名查看价格出处。候选价仅供参考，暂不计算回本期。1 美元按 ¥'+c.fx+' 换算。</p>'+(options(i).map((x,k)=>{
+ const suffix=video(i)?' / 秒':' / 百万 Token'
+ return `<div class="rate"><div class="line">${source(x)}${button(x.id===r?.id?'已采用':'采用此价','adopt('+i+','+k+')','')}</div><small>${esc(nativeName(x))} · ${esc(offerTag(x))} ${x.candidate?' · 候选价':''}</small><b>${x.p.map((n,j)=>(video(i)?'每秒':['输入','输出','缓存'][j])+(x.currency==='USD'?' $':' ¥')+fmt(n,8)).join('　')}${suffix}</b><small>${x.err?'上次成功记录 · ':''}${esc(x.last)+' UTC+8'}　${esc(offerNote(x))}</small></div>`
+ }).join('')||'未找到可核实的匹配报价。'))
+}
+function adopt(i,k){chosen[i]=options(i)[k].id;dialog.close();render()}
+function edit(){
+ const fields={
+ calls:['月调用量（次）',1,1e10],local:['本地处理占比（%）',0,100,'any'],input:['单次输入 Token',1,1e8],output:['单次输出 Token',0,1e8],months:['测算周期（月）',1,1200],target:['节省目标（%）',0,100,'any'],
+ days:['每月运行天数',1,31],hours:['每天运行小时',0.01,24,'any'],hits:['输入缓存命中率（%）',0,100,'any']}
+ function draw(keys){return '<div class="grid">'+keys.map(k=>{
+ const [label,min,max,step]=fields[k]
+ return `<label>${label}<input name="${k}" type="number" required value="${c[k]}" min="${min}" max="${max}" step="${step||1}"></label>`
+ }).join('')+'</div>'}
+ show('业务量与成本假设','<form>'+draw(Object.keys(fields).slice(0,6))+'<small>按实际平均输入和输出计费，128K 或 256K 只用于估算容量。所有模型共用同一组业务量。</small><details><summary>运行时间、缓存</summary>'+draw(Object.keys(fields).slice(6))+'<small>运行时间用于估算所需平均速度。只有提供缓存价的渠道才使用命中率。</small></details><button class="primary">应用测算</button></form>')
+ $('#body form').addEventListener('invalid',e=>{const detail=e.target.closest('details');if(detail)detail.open},true)
+ $('#body form').onsubmit=e=>{e.preventDefault();for(let [k,v] of new FormData(e.target))c[k]=Number(v);example=['calls','input','output','local'].every(k=>c[k]===defaults[k]);dialog.close();render()}
+}
+$('#close').onclick=()=>dialog.close()
+$('#mark').innerHTML=ic('stack-2');$('#close').ariaLabel=textFor('关闭','Close')
+
+$('#how').innerHTML=ic('info-circle')+'测算说明'
+$('#reset').onclick=()=>{if(confirm('清空本页报价和业务量，开始新的测算？'))location.reload()}
+
+return {options,price,memory,match,field,economy,pay,select,choose,go,controls,channel,render,usage,salesTable,salesRow,otherModels,breakdown,proof,show,rates,adopt,edit,button,tip,source,ready,regular,period,all,video}}
+function mountEN(){
+
+const live=location.protocol==='http:',video=i=>[16,17,21].includes(i),all=names.map((_,k)=>k+1)
+const button=(txt,fn,cls='link')=>`<button class="${cls}" onclick="${fn}">${txt}</button>`
+const source=r=>`<a href="${esc(r.url)}" target="_blank" rel="noreferrer noopener">${esc(r.label)}${ic('arrow-up-right')}</a>`
+function options(i){
+ return Object.entries(db.sources).flatMap(([k,x])=>x.rows.filter(r=>r.wp==i&&r.p.length&&!r.status).map(r=>({...r,k,label:provider(k,x),last:x.last,err:x.error}))).sort((a,b)=>Number(!!a.candidate)-Number(!!b.candidate)||(['ali','or'].indexOf(a.k)-['ali','or'].indexOf(b.k)))
+}
+function price(i){
+ const list=options(i),r=chosen[i]?list.find(x=>x.id===chosen[i]):list[0]
+ if(!r)return {reason:chosen[i]?'Source unavailable':'Price pending',p:[]}
+ chosen[i]=r.id
+ const p=r.p.map(x=>x==null?null:money(x,r.currency)),v=video(i),hit=p[2]==null?0:c.hits/100
+ const reason=!v&&(r.maxIn!=null&&c.input>r.maxIn||r.cap!=null&&c.input+c.output>r.cap)?'Outside pricing tier':p[0]==null||!v&&p[1]==null?'Price pending':''
+ const cloud=reason?null:v?p[0]*c.seconds:c.calls*(c.input*((1-hit)*p[0]+hit*(p[2]||0))+c.output*p[1])/1e6
+ return {r,p,cloud,reason,hit,flag:[r.candidate?'Unverified':'',r.currency!=='USD'?'China · CNY':'',r.err||failed?'Saved quote':''].filter(Boolean).join(' · ')}
+}
+function memory(i){
+ const p=profiles[i]?.[s.fusion]
+ if(video(i))return {reason:'Video testing required'}
+ if(!p)return {reason:s.fusion&&profiles[i]?'No optimized profile':'Specs pending'}
+ const x=inspectMemory(p,s.bits,s.ctx,s.con,s.util)
+ if(!x.supported||!x.contextOK||x.need==null)return {reason:!x.supported?'Unsupported precision':!x.contextOK?'Context too long':'KV data pending'}
+ return x
+}
+function match(i,d){
+ const x=memory(i),gap=d.mem-x.need
+ return {gap,reason:x.reason||(gap<0?'Short by '+(-gap)+' GB':''),conditional:d.dual&&x.need>d.mem/2}
+}
+function field(j,k){
+ const label=k?'Monthly maintenance':'System price'
+ return `<input type="number" step="0.01" min="0" max="1000000000000" placeholder="${k?'0 if none':'Enter quote'}" aria-label="${label} ${j+1}" value="${esc(amount(j,k,true))}" oninput="changePrice(this,${j},${k})">`
+}
+
+const ready=all.filter(i=>!video(i)&&profiles[i]?.[0]?.[2]!=null),regular=devices.filter(d=>!d.group)
+const period=()=>c.months%12===0?c.months/12+' yr':c.months+' mo'
+function economy(i,d=devices[s.device]){
+ const q=price(i),fit=match(i,d),a=amount(d.j,0),b=amount(d.j,1)
+ const block=fit.reason||d.group&&'Reference only'||q.reason||c.input+c.output>s.ctx*1024&&'Context exceeded'||q.r?.candidate&&'Price unverified'
+ if(block)return {block}
+ const C=q.cloud,L=c.local/100,T=c.months
+ const ops=Number(b),cost=Number(a),saved=C*L-ops,cloud=C*T,remaining=cloud*(1-L)
+ const ceiling=b===''?null:Math.floor(((saved-C*c.target/100)*T+1e-8)*100)/100
+ if(a===''||b==='')return {ceiling,missing:a===''&&b===''?'Quote needed':a===''?'Enter unit price':'Enter maintenance'}
+ const total=cost+ops*T+remaining,delta=Math.round((cloud-total)*100)/100
+ const back=cost===0&&saved>=0?0:saved<=0?Infinity:cost/saved
+ const threshold=C*L>0?Math.ceil(((cost/T+ops)/(C*L))*c.calls-1e-8):cost===0&&ops===0?0:Infinity
+ return {cost,ops,cloud,remaining,saved,total,delta,back,threshold,ceiling}
+}
+function pay(e){return !isFinite(e.back)?'No payback':e.back===0?'No upfront cost':fmt(Math.ceil(e.back*10-1e-9)/10,1)+' mo'}
+function select(k,title,opts,disabled=false){
+ return `<label>${title}<select id="${k}" ${disabled?'disabled':''} onchange="choose('${k}',+this.value)">${opts.map(([n,t])=>`<option value="${n}" ${s[k]==n?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`
+}
+function choose(k,n){
+ if(k==="con"&&!concurrencyOptions.includes(n))return
+ s[k]=n
+
+ if(k==='device')focusId=null
+ render()
+}
+
+function go(hardware,i=s.model,j=s.device){
+ rev=hardware;s.device=j;s.model=i
+ if(!hardware&&arguments.length>=2)highlightModel(i)
+ focusId=hardware?i:null
+ render();window.scrollTo(0,0)
+}
+function controls(){
+ const disabled=false
+ return `<div class="tune">${select('ctx','Context limit',[[128,'128K'],[256,'256K']],disabled)}${select('con','Concurrency',concurrencyOptions.map(v=>[v,v+' ']),disabled)}${select('bits','Precision',[[4,'Q4'],[8,'Q8'],[16,'16 bit']],disabled)}${select('fusion','Deployment',[[0,'Standard'],[1,'AI Fusion 2.0']],disabled)}</div>`
+}
+const tip=(text,cls='')=>`<span class="badge ${cls}">${text}</span>`
+const sizeTag=d=>d.dual?('Dual GPU · '+d.mem+' GB'):('Available · '+d.mem+' GB')
+function channel(i){
+ const q=price(i)
+ return button(q.p.length?(video(i)?cash(q.p[0],6)+'/s':q.p.slice(0,2).map(n=>cash(n,6)).join(' / ')):'Price pending','rates('+i+')')+`<small>${esc(q.r?.label)}${q.flag?' · '+q.flag:''}</small>`
+}
+function render(){
+ $('#modes').innerHTML=button(ic('cpu')+'Start with hardware','go(true)',rev?'on':'')+button(ic('stack-2')+'Start with a model','go(false)',!rev?'on':'')
+ $('#modes').innerHTML+=button(ic('database')+'GPU catalog'+' · '+devices.length,'inventory()','')
+ if(!rev)return sizing()
+ const d=devices[s.device],ok=ready.filter(i=>!match(i,d).reason)
+ const types=Array.from(new Set(devices.map(t=>t.model)))
+ const machine=`<label>System<select id="machine" onchange="choose('device',+this.value)">${types.map(t=>`<option value="${(regular.find(x=>x.model===t)||devices.find(x=>x.model===t)).j}" ${t===d.model?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`
+ const gpu=select('device','GPU configuration',devices.filter(t=>t.model===d.model).map(t=>[t.j,cardName(t)+statusSuffix(t)]))
+ const quote=d.group?statusMessage(d):ok.length?`<label>Unit price (USD)${field(d.j,0)}</label><label>Maintenance (USD/mo)${field(d.j,1)}</label>`:`<div class="muted">No model fits. Change the configuration before entering a quote.</div>`
+ $('#panel').innerHTML=`<section><div class="pick">${machine}${gpu}${quote}</div>${deviceSummary(d)}<div class="settings line">${controls()}<div class="summary">${ic('cpu')} <b>${sizeTag(d)}</b> <span>·</span> ${ok.length} ${ok.length===1?'model fits':'models fit'}</div></div>${baseline()}</section>`
+ salesTable()
+ $('#foot').innerHTML='Single-system estimate. Verify sharding, throughput and quality separately. Reloading or starting over clears quotes. '+button('Check availability','inventory()')
+}
+function usage(){
+ return `<div id="usage">${tip(example?'Example':'Custom',example?'warn':'')} <span>Monthly calls <b>${fmt(c.calls)}</b></span><span>Tokens in / out <b>${fmt(c.input)} / ${fmt(c.output)}</b></span><span>Local share <b>${c.local}%</b></span><span>Term <b>${period()}</b></span>${button(ic('adjustments-horizontal')+'Edit usage','edit()','primary')}</div>`
+}
+function salesTable(){
+ const d=devices[s.device]
+ const ids=ready.filter(i=>profiles[i]?.[s.fusion]).sort((a,b)=>memory(a).need-memory(b).need)
+ if(selected.length>1)ids.sort((a,b)=>(selected.includes(a)?selected.indexOf(a):100)-(selected.includes(b)?selected.indexOf(b):100))
+ if(ids.includes(focusId))ids.unshift(...ids.splice(ids.indexOf(focusId),1))
+ const ok=ids.filter(i=>!match(i,d).reason),best=ids.slice().sort((a,b)=>memory(a).need-memory(b).need)[0]
+ const more=all.filter(i=>!ids.includes(i))
+ const head=['Model','VRAM / headroom','Input / output','Cloud / mo',period()+' net savings','Payback','Details']
+ const note=!ok.length?`<div class="warning">Minimum requirement is <b>${memory(best).need} GB</b>. This system needs another ${memory(best).need-d.mem} GB. ${button('See '+names[best-1]+' options →','go(false,'+best+')')}</div>`:c.input+c.output>s.ctx*1024?'<div class="warning">Tokens per request exceed the context limit. Adjust usage to estimate local costs.</div>':''
+ $('#results').innerHTML=`<div class="line title"><h2>Model fit & cost comparison</h2><small>USD per million tokens · China prices converted from CNY</small></div><section>${usage()}${note}<div class="scroll"><table><thead><tr>${head.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${ids.map(i=>salesRow(i,d)).join('')}</tbody></table></div><div class="more line"><small>Each row compares one model with its own cloud cost. Do not add the savings.</small>${button('More models & prices ('+more.length+') '+ic('chevron-right'),'otherModels()')}</div></section>`
+}
+function salesRow(i,d){
+ const m=memory(i),fit=match(i,d),q=price(i),e=economy(i,d),cond=fit.conditional&&!fit.reason
+ const status=fit.reason?tip(fit.reason,'mute'):tip('Free '+fit.gap+' GB',cond?'warn':'')
+ const detail=fit.reason?button('Size','go(false,'+i+')'):button('Details','proof('+i+')')
+ const result=e.block||e.missing
+ const net=result?'':e.delta<0?'Extra '+cash(-e.delta):cash(e.delta)
+ return `<tr data-i="${i}" class="${focusId===i||selected.length>1&&selected.includes(i)?'active':''}"><td>${brand(i)}<b>${esc(names[i-1])}</b>${cond?'<small>Sharding unverified</small>':''}</td><td><b>${m.need} GB</b> ${status}</td><td>${channel(i)}</td><td>${q.cloud==null?q.reason:cash(q.cloud)}</td>${result?`<td colspan="2"><small>${fit.reason?'Insufficient VRAM':result}</small></td>`:`<td><strong class="${e.delta<0?'bad':'good'}">${net}</strong></td><td>${pay(e)}${isFinite(e.back)&&e.back>c.months?'<small>Beyond term</small>':''}</td>`}<td>${detail}</td></tr>`
+}
+function otherModels(){
+ const ids=all.filter(i=>!ready.includes(i)||!profiles[i]?.[s.fusion])
+ show('Other models & prices',`<p>These models have no cost comparison for this deployment. Text prices are in USD per million tokens and video prices in USD per second.</p>`+ids.map(i=>`<div class="line rate"><div>${esc(names[i-1])}<small>${memory(i).reason}</small></div><div>${channel(i)}</div></div>`).join(''))
+}
+
+
+function breakdown(i){
+ const m=memory(i)
+ return `<div class="memory"><div class="need"><small>VRAM required</small><strong>${m.need} GB</strong></div><div class="split"><div class="line"><span>Weights <b>${fmt(m.w)} GB</b></span><span>KV cache <b>${fmt(m.kv)} GB</b></span><span>Reserve <b>${fmt(m.reserve)} GB</b></span></div><div class="bar"><i style="width:${100*m.w/m.need}%"></i><i style="width:${100*m.kv/m.need}%"></i></div></div></div>`
+}
+function proof(i){
+ const d=devices[s.device],q=price(i),e=economy(i),m=memory(i),fit=match(i,d)
+ const row=(k,v)=>`<div class="line fact"><span>${k}</span><b>${v}</b></div>`
+ const needed=c.calls*c.output*(c.local/100)/(c.days*c.hours*3600)
+ const throughput=needed>0?'<div class="load">'+row('Required average output',fmt(Math.ceil(needed*10)/10,1)+' tokens/s')+'<small>Assumes '+c.days+' days/month, '+c.hours+' hours/day and a local share of '+c.local+'%. Test sustained throughput and peak latency.</small></div>':''
+ const stage=`<p><b>${esc(d.model)} · ${esc(cardName(d))}</b><br>${s.fusion?'AI Fusion 2.0':'Standard'} · ${profiles[i][s.fusion].find((v,k)=>k>=4&&v[1]===s.bits)?.[0]} · ${s.ctx}K context · Concurrency ${s.con}</p>${breakdown(i)}${baseline()}<p>Available ${d.mem} GB, free ${fit.gap} GB. ${fit.conditional?'Verify dual-GPU sharding support. ':''}Memory fits. Validate quality separately.</p>${throughput}`
+ const basics=`<h3>Cloud usage and pricing ${tip(example?'Example':'Custom',example?'warn':'')}</h3><p>Monthly calls ${fmt(c.calls)} · Input tokens ${fmt(c.input)}, output ${fmt(c.output)} · Local share ${c.local}%</p>${q.r?`<p>Per million tokens · input ${cash(q.p[0],6)}, output ${cash(q.p[1],6)}${q.p[2]!=null?', cache '+cash(q.p[2],6)+' (hit rate '+fmt(q.hit*100)+'%)':''}. ${rateLabel()}</p>${source(q.r)} ${esc(q.r.last)+' UTC+8'} ${esc(q.flag)}`:''}${row('Cloud / mo',q.cloud==null?q.reason:cash(q.cloud))}`
+ const threshold=e.ceiling==null?'':`<div class="private">${row('Internal · Price ceiling for '+c.target+'% savings',e.ceiling<0?'Target unreachable':cash(e.ceiling))}</div>`
+ if(e.block||e.missing)return show(names[i-1],stage+basics+threshold+'<p>'+esc(e.block||e.missing)+'. Net savings and payback unavailable.</p>')
+ const max=Math.max(e.cloud,e.total,1)
+ const bar=(k,v,kind)=>row(k,cash(v))+`<div class="bar ${kind}"><i style="width:${100*v/max}%"></i></div>`
+ const impact=e.delta<0?'Extra '+cash(-e.delta):'Savings '+cash(e.delta)
+ const slide=0.7*e.cloud*c.local/100-e.ops*c.months-e.cost
+ const proofContent=`<div class="contrast"><h3>${period()} · ${impact} · ${isFinite(e.back)?'Payback '+pay(e):pay(e)}</h3>${bar('Cloud only',e.cloud,'cloud')}${bar('On-premises + remaining cloud',e.total,'local')}<small>System ${cash(e.cost)} + maintenance ${cash(e.ops*c.months)} (${cash(e.ops)}/mo) + remaining cloud ${cash(e.remaining)}</small>${row('Monthly savings',cash(e.saved))}${row(period()+' break-even calls/month',isFinite(e.threshold)?fmt(e.threshold)+' calls':'No payback')}${row('Cloud price down 30% · '+period()+' net savings',cash(slide))}</div>`
+ show(names[i-1],stage+proofContent+basics+threshold+`<p>Assumes steady usage and proportional cloud savings. Validate that the system can handle the break-even volume.</p>`+button('Print customer copy','window.print()','primary private'))
+}
+$('#how').onclick=()=>show('How it works',`<h3>Start with hardware</h3><p>Choose a system and GPU. Set the workload and enter one unit price and monthly maintenance cost in USD. Enter 0 for no maintenance. Each configuration keeps its own quote.</p><h3>Start with a model</h3><p>Check memory for the selected precision, context and concurrency. Standard deployment uses 90% of memory, AI Fusion 2.0 uses 95% where a profile exists. Test performance and verify availability separately.</p><h3>Compare costs</h3><p>Monthly savings equal monthly cloud spend times the local share, less maintenance. Multiply by the number of months and subtract the system price for net savings. Payback divides the price by monthly savings and rounds up to a tenth of a month.</p><p>China prices are converted to USD. They are not US regional offers. Select a price to see its source. The web version checks the published snapshot. The local server refreshes public prices and FX hourly. Sales quotes stay on this page. The printed copy excludes the internal price ceiling.</p>`)
+
+
+function show(title,html){dialog.classList.remove('wide','selecting');$('#heading').textContent=title;$('#body').innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+function rates(i){
+ let r=price(i).r
+ show(names[i-1],'<p>Select a provider to verify the original price. Unverified offers are excluded from payback. USD 1 = CNY '+c.fx+'.</p>'+(options(i).map((x,k)=>{
+ const suffix=video(i)?' / second':' / million tokens'
+ return `<div class="rate"><div class="line">${source(x)}${button(x.id===r?.id?'Selected':'Use price','adopt('+i+','+k+')','')}</div><small>${esc(nativeName(x))} · ${esc(offerTag(x))} ${x.candidate?' · Unverified':''}</small><b>${x.p.map((n,j)=>(video(i)?'Per second':['Input','Output','Cache'][j])+(x.currency==='USD'?' $':' ¥')+fmt(n,8)).join(' ')}${suffix}</b><small>${x.err?'Last successful update · ':''}${esc(x.last)+' UTC+8'} ${esc(offerNote(x))}</small></div>`
+ }).join('')||'No matching price is available.'))
+}
+function adopt(i,k){chosen[i]=options(i)[k].id;dialog.close();render()}
+function edit(){
+ const fields={
+ calls:['Calls per month',1,1e10],local:['Local share (%)',0,100,'any'],input:['Input tokens per call',1,1e8],output:['Output tokens per call',0,1e8],months:['Term (months)',1,1200],target:['Savings target (%)',0,100,'any'],
+ days:['Operating days per month',1,31],hours:['Hours per day',0.01,24,'any'],hits:['Input cache hit rate (%)',0,100,'any']}
+ function draw(keys){return '<div class="grid">'+keys.map(k=>{
+ const [label,min,max,step]=fields[k]
+ return `<label>${label}<input name="${k}" type="number" required value="${c[k]}" min="${min}" max="${max}" step="${step||1}"></label>`
+ }).join('')+'</div>'}
+ show('Usage & cost assumptions','<form>'+draw(Object.keys(fields).slice(0,6))+'<small>Costs use average tokens per call. The context limit determines memory. All models share one workload.</small><details><summary>Operating hours and cache</summary>'+draw(Object.keys(fields).slice(6))+'<small>Hours determine required throughput. Cache hits apply only if the source quotes a cache price.</small></details><button class="primary">Apply</button></form>')
+ $('#body form').addEventListener('invalid',e=>{const detail=e.target.closest('details');if(detail)detail.open},true)
+ $('#body form').onsubmit=e=>{e.preventDefault();for(let [k,v] of new FormData(e.target))c[k]=Number(v);example=['calls','input','output','local'].every(k=>c[k]===defaults[k]);dialog.close();render()}
+}
+$('#close').onclick=()=>dialog.close()
+$('#mark').innerHTML=ic('stack-2');$('#close').ariaLabel=textFor('关闭','Close')
+
+$('#how').innerHTML=ic('info-circle')+'How it works'
+$('#reset').onclick=()=>{if(confirm('Clear quotes and usage to start a new estimate?'))location.reload()}
+
+return {options,price,memory,match,field,economy,pay,select,choose,go,controls,channel,render,usage,salesTable,salesRow,otherModels,breakdown,proof,show,rates,adopt,edit,button,tip,source,ready,regular,period,all,video}}
+
+const t=textFor
+const concurrencyOptions=[1,2,3,4]
+function baseline(){
+ return `<div class="baseline">
+ <strong>${ic('cpu')}${t('建议最低配置','Recommended minimums')}</strong>
+ <span>CPU <b>${t('U5 或 CU5','U5 or CU5')}</b></span>
+ <span>AI Fusion 1.0 ${t('系统内存','RAM')} <b>≥ 64 GB</b></span>
+ <span>AI Fusion 2.0 ${t('系统内存','RAM')} <b>≥ 32 GB</b></span>
+ <span>${t('并发请求','Concurrent requests')} <b>≤ ${concurrencyOptions.at(-1)}${t(' 路','')}</b></span>
+ </div>`
+}
+let selected=[5], draft=[], viewFilters={query:'',group:-1,fit:'all'},catalogFilter={query:'',group:-1}
+function highlightModel(i){
+ selected=[i,...selected.filter(n=>n!==i)]
+ viewFilters={query:'',group:-1,fit:'all'}
+}
+function statusName(k){
+ return [t('常规候选','Standard'),t('容量示例','Example')][k]||''
+}
+function statusSuffix(d){return d.group===1?' · '+statusName(d.group):''}
+function supply(d){
+ return d.group<2?tip(statusName(d.group),['','warn'][d.group]):''
+}
+function statusMessage(d){
+ return `<div class="muted">${supply(d)} <small>${t('可核对显存容量，暂不出具销售报价。','Review capacity only. Quoting is disabled.')}</small></div>`
+}
+function specText(d){
+ const x=d.spec
+ return [x?.band?fmt(x.band)+' GB/s':'—', x?.peak?fmt(x.peak)+' TOPS · '+(x.metric.includes('FP4')?'FP4':x.metric.includes('INT8')?'INT8':'NPU'):'—',x?.power?x.power+' W':'—']
+}
+function deviceSummary(d){
+ const ref=d.spec?specText(d).filter(x=>x!=='—').join('　'):t('带宽、算力和功耗待核','Bandwidth, compute and power pending')
+ return `<div class="device-data line"><div class="inline">${supply(d)}<span>${d.dual?t('双卡 · 以下为单卡参数','Dual GPU · per card'):d.card.includes('可分配')?t('统一内存','Shared memory'):t('单卡','Single GPU')}</span>${ref}</div>${button(t('配置详情','Specifications')+' '+ic('chevron-right'),'specInfo('+d.j+')')}</div>`
+}
+function specInfo(j){
+ const d=devices[j],ref=specText(d)
+ const line=(a,b)=>`<div class="fact line"><span>${a}</span><b>${b}</b></div>`
+ show(d.model,`<p>${esc(cardName(d))}　${supply(d)}</p>`+
+ line(t('可分配显存','Available memory'),d.mem+' GB')+
+ line(t('内存配置','Memory layout'),d.dual?'2 × '+d.mem/2+' GB':d.card.includes('可分配')?t('统一内存','Unified memory'):'1 × '+d.mem+' GB')+
+ `<h3>${t('原计算器参数','Original calculator data')}${d.dual?t(' · 单卡',' · per GPU'):''}</h3>`+
+ line(t('带宽','Bandwidth'),ref[0])+line(t('峰值算力','Peak compute'),ref[1])+line(t('板卡功耗','Board power'),ref[2])+
+ `<small>${esc(d.spec?.metric||t('原计算器无对应参数。','No matching reference in the original calculator.'))} ${d.spec?.url?source({label:t('厂商资料','Vendor reference'),url:d.spec.url}):''}</small><p>${t('不同精度和 NPU 的峰值不可直接比较。双卡合并显存需要分片支持。','Peak compute across precisions or NPU types is not directly comparable. Pooling memory requires sharding.')}</p>`+
+ button(t('在硬件页查看','View hardware'),'openHardware('+j+')','primary'))
+}
+function openHardware(j){
+ if(dialog.open)dialog.close()
+ const models=selected.filter(i=>!match(i,devices[j]).reason)
+ go(true,models[0]||s.model,j)
+}
+function hardwareFilter(isCatalog=false){
+ const f=isCatalog?catalogFilter:viewFilters
+ return `<div class="gpuFilters line">
+ <div class="inline"><input type="search" aria-label="${t('搜索配置','Search hardware')}" placeholder="${t('机型、GPU 或显存','System, GPU or memory')}" value="${esc(f.query)}" oninput="filterGPU(${isCatalog},'query',this.value)">
+ <select aria-label="${t('配置类型','Type')}" onchange="filterGPU(${isCatalog},'group',+this.value)">${[-1,0,1,2].map(k=>`<option value="${k}" ${k===f.group?'selected':''}>${k===-1?t('全部类型','All types'):k===2?t('其他','Other'):statusName(k)} · ${devices.filter(d=>k===-1||Math.min(d.group,2)===k).length}</option>`).join('')}</select>
+ ${isCatalog?'':`<select aria-label="${t('容量匹配','Memory fit')}" onchange="filterGPU(false,'fit',this.value)">${[['all',t('全部容量','All capacities')],['any',t('至少满足一个','Fits at least one')],['every',t('分别满足所有模型','Fits each separately')]].map(([k,v])=>`<option value="${k}" ${k===f.fit?'selected':''}>${v}</option>`).join('')}</select>`}${button(t('重置筛选','Reset filters'),'resetGPU('+isCatalog+')')}</div>
+ <small id="${isCatalog?'catalogCount':'matrixCount'}"></small></div>`
+}
+function filterGPU(cat,key,val){
+ ;(cat?catalogFilter:viewFilters)[key]=val
+ if(cat)catalogRows();else matrixRows()
+}
+function resetGPU(cat){
+ if(cat){catalogFilter={query:'',group:-1};inventory()}
+ else{viewFilters={query:'',group:-1,fit:'all'};sizing()}
+}
+function filteredDevices(f){
+ const q=f.query.trim().toLowerCase()
+ return devices.filter(d=>(f.group===-1||f.group===Math.min(d.group,2))&&[d.model,d.card,cardName(d),d.mem+' GB',statusName(d.group)].join(' ').toLowerCase().includes(q))
+}
+const colHeads=a=>'<thead><tr>'+a.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead>'
+function inventory(){
+ const heads=[t('行','Row'),t('型号','System'),t('配置','Configuration'),t('可用显存','VRAM'),t('类型','Type'),t('带宽','Bandwidth'),t('峰值算力','Peak'),t('板卡功耗','Power'),t('操作','Action')]
+ show(t('GPU 配置表','GPU catalog')+' · '+devices.length,hardwareFilter(true)+`<div class="tableBox catalog"><table>${colHeads(heads)}<tbody id="catalogRows"></tbody></table></div><small>${t('仅用于容量规划。示例配置不代表已发布产品。双卡规格按单卡列示，横线表示暂无数据。','For capacity planning only. Examples do not represent announced products. Dual GPU specifications are per card. A dash indicates missing data.')}</small>`)
+ dialog.classList.add('wide')
+ catalogRows()
+}
+function catalogRows(){
+ const rows=filteredDevices(catalogFilter)
+ $('#catalogCount').textContent=rows.length+' / '+devices.length
+ $('#catalogRows').innerHTML=rows.map(d=>`<tr data-sku="${d.j}"><td>${d.j+1}</td><td>${esc(d.model)}</td><td>${esc(cardName(d))}</td><td>${d.mem} GB</td><td>${supply(d)||"—"}</td>${specText(d).map(v=>`<td>${v}</td>`).join('')}<td>${button(t('查看','Open'),'openHardware('+d.j+')')}</td></tr>`).join('')||`<tr><td colspan="9">${t('无匹配配置','No matches')}</td></tr>`
+}
+function changeSelection(i){
+ if(selected.includes(i)){
+  if(selected.length===1)return
+  selected=selected.filter(k=>k!==i)
+ }else selected.push(i)
+ s.model=selected[0];sizing()
+}
+function chooseModels(){
+ draft=[...selected]
+ show(t('选择对比模型','Select models'),`<div class="inline modelTools">${button(t('只选参数齐全的模型','Select profiled models'),"setDraft(true)",'')}${button(t('全选','Select all'),"setDraft('all')",'')}${button(t('清空','Clear'),"setDraft(false)")}</div><div id="choices"></div><div class="line selectionFoot"><small id="draftCount"></small>${button(t('应用对比','Compare'),'applyModels()','primary')}</div>`)
+ dialog.classList.add('selecting')
+ listChoices()
+}
+function setDraft(v){draft=v==='all'?[...all]:v?[...ready]:[];listChoices()}
+function listChoices(){
+ $('#choices').innerHTML=[...ready,...all.filter(i=>!ready.includes(i))].map(i=>`<label><input type="checkbox" value="${i}" ${draft.includes(i)?'checked':''} onchange="updateDraft(this)"><span>${esc(names[i-1])}<small>${memory(i).reason||memory(i).need+' GB'}</small></span></label>`).join('')
+ showDraftCount()
+}
+function updateDraft(el){
+ const i=+el.value
+ draft=el.checked?[...draft,i]:draft.filter(n=>n!==i);showDraftCount()
+}
+function showDraftCount(){
+ $('#draftCount').textContent=t('已选 ','Selected ')+draft.length+' / '+all.length
+ $('.selectionFoot button').disabled=!draft.length
+}
+function applyModels(){
+ if(!draft.length)return
+ selected=[...draft];s.model=selected[0];dialog.close();sizing()
+}
+
+
+function modelSummary(){
+ const row=(key,fn)=>`<tr><th>${key}</th>${selected.map(i=>`<td>${fn(i,memory(i),profiles[i]?.[s.fusion])}</td>`).join('')}</tr>`
+ const metric=k=>(i,m)=>m.reason?'—':fmt(m[k],3)+' GB'
+ const more=row(t('参数量','Parameters'),(i,m,p)=>p?p[1]+'B':'—')+
+ row(t('支持精度','Supported precision'),(i,m,p)=>p?p.slice(4).map(a=>a[0]).join(' / '):'—')+
+ row(t('最大上下文','Max context'),(i,m,p)=>p?p[3]/1024+'K':'—')+
+ row(t('KV 字节 / Token','KV bytes / token'),(i,m,p)=>p?.[2]!=null?fmt(p[2]):'—')+
+ row(t('权重','Weights'),metric('w'))+row('KV '+t('缓存','cache'),metric('kv'))+
+ row(t('安全预留','Safety reserve'),metric('reserve'))+
+ (s.fusion?row(t('内存 / SSD 卸载','RAM / SSD offload'),(i,m)=>m.reason?'—':fmt(m.off)+' / '+fmt(m.ssd)+' GB'):'')
+ return `<small class="swipeHint">${t("左右滑动查看各模型参数","Swipe across to compare models")}</small><div class="tableBox models"><table style="min-width:${Math.max(480,172+selected.length*214)}px">${colHeads([t('对比项','Compare'),...selected.map(i=>brand(i)+esc(names[i-1]))])}<tbody>`+
+ row(t('显存需求','VRAM required'),(i,m)=>m.reason?tip(m.reason,'warn'):`<strong>${m.need} GB</strong>`)+
+ row(t('容量满足 / 其中常规','Fits / standard'),i=>memory(i).reason?'—':devices.filter(d=>!match(i,d).reason).length+' / '+regular.filter(d=>!match(i,d).reason).length)+
+ row(t('输入价 / 输出价','Input / output'),i=>channel(i))+
+ `</tbody><tbody id="technical" ${specOpen?'':'hidden'}>${more}</tbody></table></div>`
+}
+let specOpen=false
+function sizing(){
+ const chips=[...ready,...selected.filter(i=>!ready.includes(i))].map(i=>`<button class="choice ${selected.includes(i)?'chosen':''}" aria-pressed="${selected.includes(i)}" data-mid="${i}" ${selected.length===1&&selected[0]===i?'disabled':''} onclick="changeSelection(${i})">${selected.includes(i)?ic('check'):'<span>+</span>'}${esc(names[i-1])}</button>`).join('')
+ $('#panel').innerHTML=`<section class="choosePanel"><div class="line chooseHeader"><h2>${t('模型对比','Compare models')} <span>${selected.length} / ${names.length}</span></h2>${controls()}</div>${baseline()}<div class="inline choices">${chips}${button(t('选择更多模型','Choose models')+' '+ic('chevron-down'),'chooseModels()','')}</div>${modelSummary()}<div class="more line">${button(ic(specOpen?'chevron-down':'chevron-right')+t(specOpen?'收起模型参数':'展开模型参数',specOpen?'Hide specifications':'Model specifications'),'specOpen=!specOpen;sizing()')}<small>${t('文本按元 / 百万 Token，视频按元 / 秒。每个模型单独运行。','USD per million tokens or per video second. Models are evaluated separately.')}</small></div></section>`
+ $('#results').innerHTML=`<div class="line title"><h2>${t('硬件适配对比','Hardware fit')}</h2>${button(ic('database')+t('查看配置表','GPU catalog'),'inventory()','')}</div><section>${hardwareFilter()}<small class="swipeHint">${t("左右滑动查看每个模型的显存余量","Swipe across to compare memory headroom")}</small><div class="tableBox matrix"><table style="min-width:${Math.max(850,606+selected.length*170)}px">${colHeads([t('整机 / GPU 配置','System / GPU'),t('可用显存','VRAM'),t('供货状态','Status'),...selected.map(i=>esc(names[i-1])),t('操作','Action')])}<tbody id="matrixRows"></tbody></table></div></section>`
+ $('#foot').innerHTML=t('按单模型分别判断，不代表同时部署。双卡合并容量需验证分片支持。常规候选也需确认供货。点击机型查看硬件参数。','Results are for separate deployments. Verify sharding and availability. Select a system for hardware details.')
+ matrixRows()
+}
+function fitCell(i,d){
+ const x=match(i,d)
+ if(!Number.isFinite(x.gap))return tip(memory(i).reason,'mute')
+ if(x.gap<0)return tip(t('差 ','Short by ')+(-x.gap)+' GB','mute')
+ return tip(t('余 ','Free ')+x.gap+' GB',x.conditional?'warn':'')+(x.conditional?'<small>'+t('需验证双卡分片','Verify sharding')+'</small>':'')
+}
+function matrixRows(){
+ const rows=filteredDevices(viewFilters).map(d=>{
+  const fit=selected.filter(i=>!match(i,d).reason)
+  return {d,fit,full:fit.length===selected.length}
+ }).filter(r=>viewFilters.fit==='all'||(viewFilters.fit==='every'?r.full:r.fit.length))
+ rows.sort((a,b)=>Number(b.full&&!b.d.group)-Number(a.full&&!a.d.group)||b.fit.length-a.fit.length||a.d.group-b.d.group||a.d.mem-b.d.mem||a.d.j-b.d.j)
+ const fitCount=devices.filter(d=>selected.every(i=>!match(i,d).reason)).length
+ $('#matrixCount').textContent=t('显示 ','Showing ')+rows.length+' / '+devices.length+' · '+(selected.some(i=>memory(i).reason)?t('部分参数待核','Some specs pending'):t('均满足容量 ','Fits each ')+fitCount)
+ $('#matrixRows').innerHTML=rows.map(({d,fit})=>{
+  const action=d.group||!fit.length?button(t('详情','Details'),'specInfo('+d.j+')'):button(t('算经济账','Cost estimate'),'openHardware('+d.j+')')
+  return `<tr data-sku="${d.j}"><td>${button(esc(d.model),'specInfo('+d.j+')')}<small>${esc(cardName(d))}</small></td><td><b>${d.mem} GB</b>${d.dual?'<small>2 × '+d.mem/2+' GB</small>':''}</td><td>${supply(d)}${''}</td>${selected.map(i=>`<td data-model="${i}">${fitCell(i,d)}</td>`).join('')}<td>${action}</td></tr>`
+ }).join('')||`<tr><td colspan="${4+selected.length}" class="empty">${t('没有匹配项，请调整筛选或核对缺失的模型参数。','No matches. Adjust filters or review missing model data.')}</td></tr>`
+}
+
+
+function offerTag(x){
+ if(!en)return x.tag
+ if(x.k==='ali')return 'Beijing · '+(x.maxIn?'Input up to '+fmt(x.maxIn)+' tokens':'Online inference')
+
+ if(x.k==='or')return 'Marketplace · USD'
+ if(video(x.wp))return 'Text to video · '+(x.k==='ltx'?'720p':'2K')
+ return x.tag
+}
+function offerNote(x){
+ if(!en)return x.note
+ if(x.k==='ali')return 'China North 2 (Beijing). Excludes free quotas and batch discounts. '+(x.p.length===3?'Cached input is priced at 20% of the standard rate.':'No cache discount included.')
+ if(x.k==='or')return 'Starting price. Routing and add-ons can change the bill. Confirm the exact model and provider.'
+ if(video(x.wp))return 'Per second of finished video at the stated resolution.'
+ return 'Confirm the actual price and availability with the provider.'
+}
+function mount(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ Object.assign(window,en?mountEN():mountCN())
+ $('#lang').textContent=textFor('English · USD','中文 · CNY')
+ $('#reset').textContent=textFor('新建测算','New estimate')
+ $('#ref').title=$('#sync').title=textFor('查看来源与时间','View sources and timestamps')
+ updateStatus();render()
+}
+$('#lang').onclick=()=>{en=!en;mount();try{let u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');history.replaceState(null,'',u)}catch{}}
+$('#fx').onclick=$('#ref').onclick=$('#sync').onclick=fxPanel
+$('#refresh').onclick=()=>sync(true)
+const params=new URLSearchParams(location.search)
+if(params.get('view')==='models'){
+ rev=false
+ const picks=[...new Set((params.get('models')||'').split(',').map(Number).filter(i=>Number.isInteger(i)&&i>=1&&i<=names.length))]
+ if(picks.length){selected=picks;s.model=picks[0]}
+}
+mount();sync()
+if(live||hosted)setInterval(()=>sync(),300000)
+
+
+</script><!--
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+LobeHub Icons
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--></html>

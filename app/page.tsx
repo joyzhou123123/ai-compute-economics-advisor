@@ -1163,7 +1163,10 @@ export default function Home() {
           <p className="eyebrow"><span />{t.eyebrow}</p>
           <h1>{t.title}</h1>
           <p className="hero-intro">{t.intro}</p>
-          <a className="primary-link" href="#calculator">{t.start}<span>↓</span></a>
+          <div className="advisor-links">
+            <a className="primary-link" href="#calculator">{t.start}<span>↓</span></a>
+            <a className="sizing-link" href={`./ai-sizing-tool.html?lang=${language}`}>AI Sizing Tool <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div className="prototype-stamp"><span className="pulse-dot" /><div><strong>{t.prototype}</strong><small>{t.prototypeNote}</small></div></div>
       </section>

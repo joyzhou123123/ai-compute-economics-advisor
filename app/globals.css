@@ -1301,3 +1301,8 @@ footer > p { color: #7c8b80; font-size: 8px; text-align: center; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.advisor-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; }
+.hero .advisor-links .primary-link { margin-top: 0; }
+.sizing-link { color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; padding: 9px 0; }
+.sizing-link:hover, .sizing-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }

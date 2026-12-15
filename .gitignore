@@ -38,3 +38,8 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+
+# Local sizing price cache
+/.sizing-cache.json
+/.sizing-cache.tmp
+/tools/__pycache__/

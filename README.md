@@ -2,6 +2,19 @@
 
 [Standalone demo / 独立访问](https://joyzhou123123.github.io/ai-compute-economics-advisor/)
 
+## AI Sizing Tool
+
+[English · USD](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=en) · [中文 · 人民币](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh) · [多模型对比 / Compare models](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&view=models&models=5,6,7)
+
+Compare 22 model entries against 37 hardware configurations. Only models with complete local profiles get memory estimates. Rows represent separate deployments. Generic capacity examples do not establish product availability. Prices in USD use the same sources as CNY, with a default budget rate of 6.67 CNY/USD or the CFETS central parity rate.
+
+在「硬件找模型」里填一次整机售价与月维护费，或在「模型找硬件」中勾选多个模型对比。显存按每个模型分别运行估算。配置示例仅用于容量测算，实际供货和性能需另行确认。CPU 建议最低 U5 或 CU5，AI Fusion 1.0 和 2.0 系统内存分别至少 64 GB 和 32 GB，并发可选 1–4 路。
+
+- **GitHub Pages** checks the published price and FX snapshot. 网页检查已发布的公开价格和汇率快照。
+- **Offline** — open `public/ai-sizing-tool.html` directly. 单文件支持离线测算与导入公开报价快照。
+- **Live** — run `python3 tools/sizing.py` from the checkout with Python 3.8+ and curl. 本地版在浏览器中打开，可直接刷新公开报价和中间价，销售输入留在本页。On macOS, double-click `AI Sizing Tool.command` in the checkout.
+- **Maintenance** — `python3 tools/sizing.py --init` refreshes `public/sizing-data.json` for the next deployment. Failed sources retain their last successful prices.
+
 ## English
 
 **AI Compute Economics Advisor** is a standalone, bilingual decision-support prototype for comparing the economics of **Cloud**, **Local**, and **Hybrid** AI workloads. It is designed to make the business impact of workload volume, model choice, context length, data-deployment requirements, and local-system planning easier to understand.
