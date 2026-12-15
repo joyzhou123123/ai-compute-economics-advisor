@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why local compute is worth buying · AI Value White Paper V1.3</title>
+<style>
+:root{--ink:#172d37;--muted:#526974;--line:#d5e1e2;--accent:#ae332b;--paper:#fff;--yellow:#fff2c8;--ok:#e7f2ea;--no:#f8e8e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#edf1f0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.72}
+.toolbar{max-width:1060px;margin:auto;padding:18px 20px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar strong{font-size:12px;letter-spacing:.09em;margin-right:auto}
+.toolbar a,.toolbar button{font:inherit;font-size:12px;background:#fff;color:#21424b;border:1px solid #aabbbc;border-radius:4px;padding:7px 10px;text-decoration:none;cursor:pointer}
+.toolbar a.primary{background:#a8352c;color:#fff;border-color:#a8352c}
+.paper{max-width:920px;margin:20px auto 60px;padding:64px 72px 72px;background:var(--paper);box-shadow:0 8px 34px #183e4a14;border-radius:5px}
+.cover{border-top:4px solid var(--accent);padding-top:18px}
+.brand{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em}
+.eyebrow{margin:48px 0 12px;color:var(--accent);font-size:11px;letter-spacing:.14em;font-weight:800}
+h1{font-family:Georgia,"Songti SC",serif;font-size:38px;line-height:1.22;margin:0;letter-spacing:-.02em}
+.subtitle{color:var(--muted);font-size:16px;margin:16px 0 28px}
+.banner{padding:10px 15px;background:#342a25;color:#fff;font-size:11px;font-weight:750;letter-spacing:.04em}
+.note,.callout{background:var(--yellow);border-left:4px solid #d5a33b;padding:12px 15px;margin:16px 0;color:#584a25;font-size:13px}
+.callout strong{color:#3d3214}
+.toc{margin:28px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.toc h2{font-size:12px;letter-spacing:.1em;color:#9b372d;margin:0 0 10px}
+.toc nav{display:grid;grid-template-columns:1fr 1fr;gap:7px 22px}
+.toc a{font-size:13px;color:#31545f;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.chapter{margin:42px 0 0}
+.chapter h2{font-family:Georgia,"Songti SC",serif;font-size:24px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid #aabdbf;margin:0 0 16px}
+.chapter h2 span{font-family:sans-serif;color:var(--accent);font-size:13px;margin-right:12px}
+.chapter h3{font-size:15px;margin:22px 0 8px;color:#21424b}
+p{font-size:14.5px;color:#344b54;margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:1.2em;color:#344b54;font-size:14.5px}
+li{margin:0 0 6px}
+.kicker{font-size:12px;letter-spacing:.08em;font-weight:800;color:var(--accent);margin:0 0 6px}
+.claim{font-family:Georgia,serif;font-size:22px;line-height:1.45;color:var(--ink);margin:8px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 8px}
+th{background:#e6eeef;color:#254a54;font-size:11px;text-align:left;padding:8px 9px;border:1px solid #d3dfe0}
+td{border:1px solid #d3dfe0;padding:8px 9px;vertical-align:top;background:#fff}
+td.fit{background:var(--ok)}
+td.miss{background:var(--no)}
+td.wait{background:var(--yellow)}
+.caption,.role{font-size:12px;color:var(--muted);margin:0 0 12px}
+.missing{background:var(--yellow);border-left:4px solid #d5a33b;padding:12px 15px;margin:8px 0 16px;color:#584a25;font-size:13.5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-size:11px;color:#667c82}
+@media(max-width:760px){
+  .paper{margin:10px;padding:32px 20px}
+  .toc nav{grid-template-columns:1fr}
+  h1{font-size:30px}
+  .claim{font-size:19px}
+  table{display:block;overflow-x:auto}
+}
+@media print{
+  body{background:#fff}
+  .toolbar{display:none}
+  .paper{box-shadow:none;margin:0;max-width:none;padding:0}
+  td.fit,td.miss,td.wait,.note,.callout,.banner,.missing{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <strong>AI VALUE · V1.3 MACHINE SPLIT</strong>
+  <a class="primary" href="ai-value-local-compute-zh.html">中文</a>
+  <button type="button" onclick="window.print()">Print / Save PDF</button>
+</div>
+<main class="paper">
+<header class="cover">
+  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.3 · 2026-12-15</span></div>
+  <p class="eyebrow">REVIEW DRAFT · LOCAL COMPUTE</p>
+  <h1>Why local compute is worth buying</h1>
+  <p class="subtitle">Before a third party measures it, say what the machines, the models, and the two sales prices already prove. A Signal65-style study is the later form. This version keeps the proof short.</p>
+  <div class="banner">DRAFT — NOT FOR DISTRIBUTION / 审阅稿 · 请勿对外分发</div>
+  <div class="note">Written by the team that sells these ThinkCentre local desktop PCs. Signal65 did not participate, test, or endorse this paper. Yellow marks an assumption or a figure not yet measured on these machines. Replace the exchange rate, wall power, and task pass rate before any external release.</div>
+</header>
+
+<div class="callout">
+  <strong>What changed.</strong>
+  The chapter order stays. V1.3 splits the machines. The two systems with both a sales price and a full bill of materials are written in section 02 and carry the fit and buyout that follow. Catalog rows that have only a memory slot, and no price, stay on the same list with the empty cells left blank, and they are not narrated. Chapters without a customer, a measurement, or a market reference still keep only the fields to fill.
+</div>
+
+<div class="toc" id="contents">
+  <h2>CONTENTS</h2>
+  <nav aria-label="Contents">
+    <a href="#summary">Summary</a>
+    <a href="#customer">01 · Customer, task, and baseline</a>
+    <a href="#solution">02 · Offer and boundary</a>
+    <a href="#claim">03 · The proposition</a>
+    <a href="#fit">04 · Fit comes first</a>
+    <a href="#comparison">05 · Comparators</a>
+    <a href="#price">06 · What the sales price buys</a>
+    <a href="#beyond">07 · Customer value</a>
+    <a href="#results">08 · Results and quality</a>
+    <a href="#hybrid">09 · Hybrid operation</a>
+    <a href="#limits">10 · When not to choose</a>
+    <a href="#whole">11 · Whole product and deployment</a>
+    <a href="#market">12 · Market evidence</a>
+    <a href="#later">13 · Three measurements still withheld</a>
+    <a href="#sources">Appendix · Formula and sources</a>
+  </nav>
+</div>
+
+<section class="chapter" id="summary">
+  <h2><span>Summary</span>What this draft can already say</h2>
+  <p>The only sentence that can be written firmly is this: once an open-weight model fits a local desktop PC with a known sales price, sustained inference stops being a per-token bill and becomes that machine’s price. The ¥35,999 X Tower offers two 16GB slots. The ¥131,999 X Tower offers two 48GB slots. A model that misses the slot never enters that machine’s ledger. Against a low API price the hardware buyout sits in the tens of billions of tokens; against a Sonnet or Terra tier the same entry system is about 1.3 billion tokens. Data that stays on the machine, and capacity fixed on the day of purchase, are not converted into a savings claim.</p>
+  <div class="missing">[TO FILL] The summary still has no subject: who the customer is, what task they need done, and how today’s method falls short of this proof. Section 01 has to exist before these sentences can be rewritten as a conclusion for that customer.</div>
+</section>
+
+<section class="chapter" id="customer">
+  <h2><span>01</span>Customer, task, and baseline</h2>
+  <p class="role">The story starts with the reason to buy. Without this chapter, the fit table and the buyout have no subject.</p>
+  <div class="missing">[TO FILL] Target customer, industry, region, and department. End user, technical buyer, economic buyer, and why the problem is being solved now. How the task is done today, with a baseline for time, cost, or error rate. Where the task sample comes from.</div>
+</section>
+
+<section class="chapter" id="solution">
+  <h2><span>02</span>Offer and boundary</h2>
+  <p class="role">This chapter separates the local desktop PCs that can already be told as an offer from the rows that are only a GPU spec. Fit and buyout after this point use the two systems marked ready to narrate.</p>
+  <p>The offer that can be written as a whole is two ThinkCentre X Towers. Sales price and bill of materials come together from the quotes added for this revision, in RMB. Tax treatment and channel variance are still for finance to confirm. One model sees one GPU. Sharding is not validated here, so the second card is a second concurrent slot.</p>
+  <p>At ¥35,999 the system is a Core Ultra 7 270K, 2×32GB of memory, 1TB, and 2× GeForce RTX 5060 Ti 16GB. It carries 4-bit models at short context whose weights sit inside about 16GB. Gemma 4 26B is on that boundary.</p>
+  <p>At ¥131,999 the system is a Core Ultra 9 285K, 2×32GB of memory, a 1TB SSD and a 2TB HDD, and 2× RTX PRO 5000 Blackwell 48GB. It carries models that miss a 16GB slot and land in a 48GB slot: Ornith 1.5 at 4-bit, the official Inkling checkpoint, and the published LTX-2.5 minimum. The price ratio is 131,999 / 35,999 = 3.67. The larger system earns its price only when the work needs the 48GB slot.</p>
+  <h3>Every system in the catalog</h3>
+  <p>The table splits fields. A filled cell comes from a sales quote or the sizing catalog. A blank cell is a missing fact. Design power is the catalog design value, not wall power. The X Ultra does not even have a design-power figure.</p>
+  <table>
+    <thead>
+      <tr><th>System</th><th>Sales price</th><th>CPU / memory / storage</th><th>Memory one model can see</th><th>Design power</th><th>In the narrative</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>X Tower · 2× RTX 5060 Ti 16GB</td>
+        <td>¥35,999</td>
+        <td>Ultra 7 270K, 2×32GB, 1TB</td>
+        <td>16GB × 2 slots</td>
+        <td>663W</td>
+        <td class="fit">Ready to narrate</td>
+      </tr>
+      <tr>
+        <td>X Tower · 2× PRO 5000 48GB</td>
+        <td>¥131,999</td>
+        <td>Ultra 9 285K, 2×32GB, 1TB SSD + 2TB HDD</td>
+        <td>48GB × 2 slots</td>
+        <td>883W</td>
+        <td class="fit">Ready to narrate</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× RTX 5060 Ti 16GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>16GB × 1 slot</td>
+        <td>483W</td>
+        <td>Slot only</td>
+      </tr>
+      <tr>
+        <td>X Tower · RTX 5080 16GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>16GB × 1 slot</td>
+        <td>663W</td>
+        <td>Slot only. Catalog says validate before quoting</td>
+      </tr>
+      <tr>
+        <td>X Tower · RTX 5090 32GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>32GB × 1 slot</td>
+        <td>878W</td>
+        <td>Slot only</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× PRO 5000 48GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>48GB × 1 slot</td>
+        <td>603W</td>
+        <td>Slot only. Pre-release</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× PRO 5000 72GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>72GB × 1 slot</td>
+        <td>603W</td>
+        <td>Slot only. Pre-release</td>
+      </tr>
+      <tr>
+        <td>X Tower · 2× PRO 5000 72GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>72GB × 2 slots</td>
+        <td>883W</td>
+        <td>Slot only. Sharding unverified</td>
+      </tr>
+      <tr>
+        <td>X Ultra · 96GB allocation</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>96GB unified allocation</td>
+        <td class="wait">Blank</td>
+        <td>Slot only. Pre-final</td>
+      </tr>
+      <tr>
+        <td>YOGA Mini</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>Test sheet. Not in the narrative</td>
+      </tr>
+      <tr>
+        <td>EDGE</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>Test sheet. Not in the narrative</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">A slot-only system can still be used in section 04 to ask whether a model fits the memory. It cannot appear in the section 06 buyout. Without a sales price there is no economic sentence to tell.</p>
+  <div class="missing">[TO FILL] The two narratable systems still lack runtime, quantization, driver, and firmware, and where data enters and stays. Those cells stay empty. A plan is not delivered software.</div>
+</section>
+
+<section class="chapter" id="claim">
+  <h2><span>03</span>The proposition</h2>
+  <p class="kicker">PROPOSITION</p>
+  <p class="claim">Once an open-weight model fits a local desktop PC with a known sales price, sustained inference stops being a per-token bill and becomes that machine’s price.</p>
+  <p>That is the whole claim this draft can carry, and it is the claim worth writing firmly. Agents turn one chat into many tool-using turns, so token volume rises and interactive latency matters less. Signal65’s May 2026 study wrote that shift as a two-year cost comparison for Dell on-premises systems. Dell commissioned the work, and the percentages belong to Dell’s platforms and Dell’s tests. What we take is the order of argument: confirm that the work fits, then set a whole-system price against a sustained API bill. Until our own third-party measurement exists, this paper does not borrow their savings rates, and it does not open as a survey in which cloud and local are both reasonable.</p>
+  <p>Three results stay out until section 13: the share of tasks done correctly, how many tokens these machines actually emit, and a full cost that includes power and labor. Without them, the draft cannot state a realized payback month, and it cannot treat a local model as equivalent to a cloud tier.</p>
+</section>
+
+<section class="chapter" id="fit">
+  <h2><span>04</span>Fit comes first</h2>
+  <p>The proof instrument is the sizing model: the machine and model catalogs in <a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a>, plus the cloud price catalog in this repository. The catalog answers a binary question. Does the weight floor land inside one GPU’s memory? If it does, section 06 applies. If it does not, that machine has no economic claim on that model.</p>
+  <p>Two GPUs do not automatically pool their memory for one model. Sharding is not validated on these systems. A 2×16GB configuration is two 16GB concurrent slots. A 2×48GB configuration is two 48GB slots. The second slot raises how many sessions can run together. The size gate for a single model stays at one GPU.</p>
+
+  <p>Section 02 admits two slots into the narrative, 16GB and 48GB, each with a second card for concurrency. The 32GB, 72GB, and 96GB slots exist in the catalog. Those machines have no sales price, so they get no economic sentence below. Where the bulk lines up, the fit is named and then stopped.</p>
+
+  <h3>Four models added in this revision</h3>
+  <p>Selector names follow the screenshot. Gemme4 (26B) is aligned to Gemma 4 26B A4B IT in the catalog. If the selector points at a different checkpoint, this row changes.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Selector</th>
+        <th>Catalog and public spec</th>
+        <th>Weight bulk</th>
+        <th>¥35,999<br>16GB slot</th>
+        <th>¥131,999<br>48GB slot</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Gemme4 (26B)</td>
+        <td>Gemma 4 26B A4B IT. 25.2B total, about 3.8B active, MoE, 262K context. Google model card.</td>
+        <td>Planning formula: about 13.4GiB at 4-bit. A third party measured about 16.4GB for Q4_K_M weights on one RTX 5090 (August 2026, not these systems).</td>
+        <td class="wait">Plannable at short context. A 16.4GB weight file already fills a 16GB slot, so KV cache still has to be checked on the machine.</td>
+        <td class="fit">Weights and a moderate context have room. Throughput on this system is unmeasured.</td>
+      </tr>
+      <tr>
+        <td>Ornith1.5 (35B)</td>
+        <td>Ornith-1.5-35B-A3B. 35B total, about 3B active, 262K context. Ornith model card.</td>
+        <td>About 18.6GiB planned at 4-bit. The same third-party run measured about 19.7GB for Q4_K_M on an RTX 5090.</td>
+        <td class="miss">A 16GB slot does not hold the 4-bit weights. The second 5060 Ti does not turn the gate into 32GB.</td>
+        <td class="fit">A 48GB slot covers 19.7GB of weights and leaves context room. Throughput is unmeasured.</td>
+      </tr>
+      <tr>
+        <td>Inkling 26B</td>
+        <td>Inkling 2 Mini. 26.4B total, about 3.4B active per pass and about 5.4B effective across three loop passes, 1M context, image and text in, text out. Thinking Machines model card, 20 November 2026.</td>
+        <td>Official mixed NVFP4/MXFP8 checkpoint is about 20GB. The card recommends 32GB of VRAM or more. Third-party Q3 GGUF weights are about 13.6GB and only for a short context.</td>
+        <td class="miss">The official checkpoint does not enter a 16GB slot. A harder quant can be planned, and that is no longer the card’s configuration.</td>
+        <td class="fit">A 48GB slot covers the ~20GB official checkpoint. The 1M-context KV cache is outside this sentence.</td>
+      </tr>
+      <tr>
+        <td>LTX-2.5</td>
+        <td>Lightricks LTX-2.5. A 22B open-weight video and audio model, runnable and fine-tunable locally. It is not a language model and it does not enter the token buyout.</td>
+        <td>Publisher minimum: an NVIDIA GPU with 32GB of VRAM or more. Recommended: A100 80GB or H100. The component pack is about 66GiB on disk.</td>
+        <td class="miss">Below the publisher’s stated minimum.</td>
+        <td class="wait">48GB meets the published minimum and not the recommended class. Whether a multi-stage pipeline stays resident still has to be tried on this PRO 5000.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">Green means the public spec can be planned into that slot. Red means the public spec already excludes it. Yellow means a boundary that belongs in a quote only after a run on the machine.</p>
+
+  <p>The 32GB slot on the RTX 5090 covers Ornith 1.5 at about 19.7GB of 4-bit weights, and it meets the 32GB Inkling card recommendation and the published LTX-2.5 minimum. That system has no sales price, so the sentence stops at bulk and does not enter the buyout.</p>
+</section>
+
+<section class="chapter" id="comparison">
+  <h2><span>05</span>Comparators</h2>
+  <p class="role">The review asked for the status quo and a realistic alternative in the same chapter, including conditions where the alternative is the better choice. Section 06 compares price tiers only. This chapter is where fairness of that comparison is stated.</p>
+  <div class="missing">[TO FILL] The tool and process the customer uses today. The cloud API, other system, or “do not deploy” they would actually consider. The other side’s recommended configuration, and whether the gap is model, context, concurrency, or where the data sits. Whether quality is judged on the same tasks. Differences not yet aligned. Any result that favors the alternative belongs here.</div>
+</section>
+
+<section class="chapter" id="price">
+  <h2><span>06</span>What the sales price buys</h2>
+  <p>The ledger opens only for work that section 02 marks ready to narrate and that fits in section 04. Slot-only systems have no sales price, so they have no buyout here. The comparison is a price tier, not a quality match: the local side is a 26B–35B open-weight model, and the cloud side is a hosted API from the catalog. The DeepSeek promotional rates expired on 16 August 2026 and are unused.</p>
+  <p>The blended rate assumes 80% input and 20% output, as a stand-in for long agent prompts. It is a planning mix, not a customer sample. The exchange rate is 7.20 RMB per US dollar, used only so a dollar list price and an RMB sales price share one division. Token volume moves inversely with the rate on the quote date. Power, maintenance, software, labor, and cache hits are outside the table. These figures are a hardware buyout, a floor under full cost: real cost is higher, and payback is later.</p>
+  <p class="mono">tokens bought = sales price (RMB) / 7.20 / blended USD per million tokens × 1,000,000</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cloud API tier<br>catalog checked 2026-08-15</th>
+        <th>Input / output<br>USD per million tokens</th>
+        <th>Blend</th>
+        <th>¥35,999 buys</th>
+        <th>Spread over 24 months</th>
+        <th>¥131,999 buys</th>
+        <th>Spread over 24 months</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Qwen3.7 Plus, up to 256K</td>
+        <td>0.276 / 1.101</td>
+        <td>$0.441</td>
+        <td>11.34 billion</td>
+        <td>472 million / month</td>
+        <td>41.57 billion</td>
+        <td>1.732 billion / month</td>
+      </tr>
+      <tr>
+        <td>GPT-5.6 Luna</td>
+        <td>0.20 / 1.20</td>
+        <td>$0.400</td>
+        <td>12.50 billion</td>
+        <td>521 million / month</td>
+        <td>45.83 billion</td>
+        <td>1.910 billion / month</td>
+      </tr>
+      <tr>
+        <td>Claude Haiku 4.5</td>
+        <td>1.00 / 5.00</td>
+        <td>$1.800</td>
+        <td>2.78 billion</td>
+        <td>116 million / month</td>
+        <td>10.19 billion</td>
+        <td>424 million / month</td>
+      </tr>
+      <tr>
+        <td>Claude Sonnet 5</td>
+        <td>2.00 / 10.00</td>
+        <td>$3.600</td>
+        <td>1.39 billion</td>
+        <td>58 million / month</td>
+        <td>5.09 billion</td>
+        <td>212 million / month</td>
+      </tr>
+      <tr>
+        <td>GPT-5.6 Terra</td>
+        <td>2.00 / 12.00</td>
+        <td>$4.000</td>
+        <td>1.25 billion</td>
+        <td>52 million / month</td>
+        <td>4.58 billion</td>
+        <td>191 million / month</td>
+      </tr>
+      <tr>
+        <td>GPT-5.6 Sol</td>
+        <td>5.00 / 30.00</td>
+        <td>$10.000</td>
+        <td>0.50 billion</td>
+        <td>21 million / month</td>
+        <td>1.83 billion</td>
+        <td>76 million / month</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">Twenty-four months matches the window in the public Signal65 study, so a later third party can reuse it. Dividing by 24 does not mean the machine has been shown to emit that volume inside 24 months.</p>
+
+  <h3>What the table actually shows</h3>
+  <ul>
+    <li>Against a low list price such as Qwen3.7 Plus or GPT-5.6 Luna, the ¥35,999 machine has to absorb more than ten billion tokens before the hardware bill meets the API bill. At that volume the cheap cloud tier is still the lower invoice. The local reason, if any, is in section 07.</li>
+    <li>Against Claude Sonnet 5 or GPT-5.6 Terra, the same machine buys about 1.25–1.39 billion tokens, roughly 50–60 million a month over 24 months. A sustained team of agents starts to sit on the machine’s side of the invoice. Whether quality matches that tier is unmeasured.</li>
+    <li>The ¥131,999 buyout is always 3.67 times the ¥35,999 buyout. If the work stays inside a short-context Gemma 4 26B, the larger system only raises the line it has to cross. Its value is catching Ornith 1.5, the official Inkling checkpoint, and the LTX-2.5 minimum.</li>
+    <li>The second GPU does not shrink the token buyout, because it is already inside the sales price. It adds a concurrent slot. Until throughput is measured here, “tokens the price buys” is not “tokens the machine can produce.”</li>
+  </ul>
+  <div class="note">Catalog design power is an order-of-magnitude check, not wall power. The catalog lists 663W for 2×5060 Ti and 883W for 2×PRO 5000 48GB. At 8 hours a day, 22 days a month, 24 months, and ¥1 per kWh, electricity is about ¥2,800 and ¥3,700, a single-digit share of the sales price. A 24-hour agent duty multiplies that by about three and still sits inside the gap between API tiers. A full cost uses measured wall power and the local tariff.</div>
+</section>
+
+<section class="chapter" id="beyond">
+  <h2><span>07</span>Customer value</h2>
+  <p class="role">Each value lever needs a baseline. A new capability is not recorded as savings. Two levers can already be written from fit and price. The others stay empty.</p>
+  <p>Section 06 already says the hardware buyout often arrives late against a cheap API. A local desktop PC still holds two things the API price list does not price. Neither is converted into a savings claim.</p>
+  <h3>Data control</h3>
+  <p>Prompts, retrieved documents, tool results, and generations can remain on the local desktop PC. For work that is not allowed to leave the premises, the comparison is whether a cloud call is permitted. Permitted calls stay on the API. Calls that are not permitted have a local path only when the model fits a slot in section 04. A data constraint does not turn a 16GB slot into a 48GB slot.</p>
+  <h3>Capacity is fixed on the day of purchase</h3>
+  <p>Cloud capacity appears with the bill and disappears with a price change, a queue, or a region policy. Local capacity is fixed at purchase: which machine, which slot, which models. The sizing model writes that as a fit table a buyer can recheck, rather than a line that says “supports large models.” A quote can point at the table: the 4-bit Ornith 1.5 weights enter the 48GB slot and do not enter the 16GB slot; LTX-2.5 enters the 48GB slot on the publisher’s minimum and stays out of the token ledger.</p>
+  <h3>Productivity</h3>
+  <div class="missing">[TO FILL] Time saved against the section 01 baseline on the same task. Human review and retries have to be in the same account, or the time difference is not productivity.</div>
+  <h3>Quality and risk</h3>
+  <div class="missing">[TO FILL] Change in error rate, missed findings, or disallowed output versus today’s method. This stays blank until section 08 has a pass rate.</div>
+  <h3>Experience and continuity</h3>
+  <div class="missing">[TO FILL] Whether the machine still completes the task while the user waits, the network drops, or a cloud queue forms. This needs measured latency and an offline scope, not a memory spec.</div>
+  <h3>New capability</h3>
+  <div class="missing">[TO FILL] Work the customer cannot do today and can do once this machine is in place. List it on its own. Do not fold it into savings.</div>
+</section>
+
+<section class="chapter" id="results">
+  <h2><span>08</span>Results and quality</h2>
+  <p class="role">Throughput and memory do not belong in this chapter. It answers only whether the work was done correctly. With no measurement on these machines, the chapter stays empty.</p>
+  <div class="missing">[TO FILL] Where the tasks come from, how many, what counts as a pass, and who scores them. Successes and failures together, including failure type, retries, and human review. Raw records for latency, concurrency, and duration. Public model-card benchmarks do not go in this chapter.</div>
+</section>
+
+<section class="chapter" id="hybrid">
+  <h2><span>09</span>Hybrid operation</h2>
+  <p class="role">This chapter has prose only when local execution is incomplete and some calls go to an external model. If the offer does not hybridize, say so.</p>
+  <div class="missing">[TO FILL] Share of tasks finished locally, share and reason for escalation, external fee per task, and whether quality after escalation uses the same bar. Whether data leaves the machine on escalation. If there is no hybrid path: not applicable, and why.</div>
+</section>
+
+<section class="chapter" id="limits">
+  <h2><span>10</span>When not to choose</h2>
+  <p class="role">Sections 04 and 06 already show three cases where the machine should not be bought. Failures on the customer’s own tasks are separate and stay empty.</p>
+  <ul>
+    <li>The model the task needs does not fit one slot. A 16GB slot does not hold Ornith 1.5 at 4-bit, the official Inkling checkpoint, or the published LTX-2.5 minimum.</li>
+    <li>Volume stays under the buyout of a low-price API, and the data is allowed to leave. The invoice is then lower in the cloud, and local compute has no reason beyond section 07.</li>
+    <li>The requirement is a closed frontier model outside the catalog. A price-tier comparison of open weights does not stand in for that model.</li>
+  </ul>
+  <div class="missing">[TO FILL] Conditions, from real records, where the customer’s own tasks fail, quality is short, or an alternative is faster, cheaper, or easier to deliver.</div>
+</section>
+
+<section class="chapter" id="whole">
+  <h2><span>11</span>Whole product and deployment</h2>
+  <p class="role">The buyer is purchasing whatever it takes to run the task. Anything beyond the desktop PC is named here, and is not described as already delivered.</p>
+  <div class="missing">[TO FILL] Integration, accounts and data rights, operations, training, warranty and support, partners. Split into three columns: delivered, required by the task but not delivered, and plan only. Plans stay in the third column.</div>
+</section>
+
+<section class="chapter" id="market">
+  <h2><span>12</span>Market evidence</h2>
+  <p class="role">Without a customer, partner, or independent test that may be cited, this chapter stays blank. The blank is the finding: there is no third-party endorsement yet.</p>
+  <div class="missing">[TO FILL] A customer reference cleared for publication, a partner commitment, an independent lab and its scope, and the person who approves the citation. Signal65 is not evidence in this chapter.</div>
+</section>
+
+<section class="chapter" id="later">
+  <h2><span>13</span>Three measurements still withheld</h2>
+  <p>The later paper should read like a Signal65 study: real tasks, the share done correctly, capacity, and a multi-year cost on one set of books. What is missing is measurement, not more sections. When the three rows below exist, this argument can become a reviewable research note.</p>
+  <table>
+    <thead>
+      <tr><th></th><th>What this draft can say</th><th>What a third party still measures</th><th>What the paper becomes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Whether the work is right</td>
+        <td>Public model-card benchmarks, labeled as not run here and not the customer’s tasks.</td>
+        <td>Pass rate, failure type, and human review for the same tasks on the local weights and on the API used as the price tier.</td>
+        <td>A price-tier comparison can become a cost comparison at matched quality. Until then, section 06 keeps its wording.</td>
+      </tr>
+      <tr>
+        <td>Whether the machine can emit the tokens</td>
+        <td>A memory floor and a slot count. With no matched benchmark, capacity stays pending.</td>
+        <td>Prefill, decode, and queueing at the stated context, concurrency, and duration.</td>
+        <td>Buyout can be set next to output. If output is lower, payback is rewritten from output, not inferred backward from the bill.</td>
+      </tr>
+      <tr>
+        <td>The full cost</td>
+        <td>Two whole-system sales prices, and a hardware buyout that excludes power and labor.</td>
+        <td>The quote-day exchange rate, wall power, tariff, maintenance, software, deployment labor, and utilization over 24 or 36 months.</td>
+        <td>A payback month can be stated. The power sketch says electricity does not move the tier conclusion; it does not replace this row.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Until those three land, the external claim is the sentence in section 03, with the fit table in section 04 and the formula in section 06. No “up to N percent savings.”</p>
+</section>
+
+<section class="chapter" id="sources">
+  <h2><span>Appendix</span>Formula and sources</h2>
+  <h3>Weight floor</h3>
+  <p>Planned 4-bit MoE weights (GiB) = total parameters in billions × 4/8 × 1.06. Gemma 4 26B A4B: 25.2 × 0.5 × 1.06 = 13.36GiB. Ornith 1.5 35B: 35 × 0.5 × 1.06 = 18.55GiB. The formula is weights plus 6% packing. It excludes KV cache, a vision tower, and runtime. Third-party Q4_K_M file sizes on an RTX 5090 check the order of magnitude. They are not a fit certificate for these systems.</p>
+  <h3>Buyout check</h3>
+  <p>¥35,999 / 7.20 = $4,999.86. Against Claude Sonnet 5 at a $3.60 blend: $4,999.86 / 3.60 = 1,388.85 million tokens, or 1.389 billion. Over 24 months that is 57.9 million tokens a month. ¥131,999 / ¥35,999 = 3.6666, so the same tier on the larger system is 5.093 billion tokens. Every other row uses the same division.</p>
+  <h3>Sources</h3>
+  <ul>
+    <li>Sales prices and bills of materials: the two ThinkCentre X Tower quotes supplied for this revision. Tax, channel, and validity remain with finance.</li>
+    <li>Systems, memory, design power, and the sharding rule: <span class="mono">app/catalog.ts</span> in this repository, bridged from AI Compute Advisor. Design power is not wall power. Dual-GPU sharding is unverified.</li>
+    <li>Cloud prices: the same catalog, last checked 2026-08-15. Qwen3.7 Plus is the global list price at or below 256K. Cache writes, tools, and regional uplifts are excluded.</li>
+    <li>Parameter counts and memory floors for Gemma 4, Ornith 1.5, Inkling 2 Mini, and LTX-2.5: the model cards and the publisher’s system requirements. Inkling’s card recommends 32GB or more. LTX’s docs require 32GB or more and recommend an A100 80GB or H100.</li>
+    <li>Q4_K_M weight size and decode speed on an RTX 5090: KGP Talkie, August 2026, a single-GPU lab, not these systems.</li>
+    <li>Signal65, <span class="mono">The Economics of Agentic AI</span>, 18 May 2026. Method only. Commissioned by Dell. Not a test or an endorsement of this offer.</li>
+    <li>Excluded: YOGA Mini and EDGE on the AI Fusion evaluation sheet, and every system that still has no sales price.</li>
+  </ul>
+  <p><a href="#contents">Back to contents</a></p>
+</section>
+<footer>AI VALUE · Local compute argument V1.3 · 2026-12-15 · Review draft, not for distribution</footer>
+</main>
+</body>
+</html>
