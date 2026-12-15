@@ -46,6 +46,10 @@ Run the build and automated checks with:
 npm test
 ~~~
 
+### Local-compute white paper
+
+The review draft that argues from fit and sales price, before a third-party study, is in [docs/whitepaper/ai-value-local-compute-zh.html](docs/whitepaper/ai-value-local-compute-zh.html) ([English](docs/whitepaper/ai-value-local-compute-en.html)). It is marked not for distribution. Open either file in a browser.
+
 ### Project layout
 
 - app/page.tsx — bilingual calculator and comparison workspace
@@ -99,6 +103,10 @@ npm run dev
 ~~~bash
 npm test
 ~~~
+
+### 本地算力白皮书
+
+第三方评测之前的审阅稿，用适配和售价论证本地算力，见 [docs/whitepaper/ai-value-local-compute-zh.html](docs/whitepaper/ai-value-local-compute-zh.html)（[英文](docs/whitepaper/ai-value-local-compute-en.html)）。稿件标明请勿对外分发。用浏览器打开即可。
 
 ### 项目结构
 

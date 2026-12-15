@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地算力为什么值钱 · AI Value 白皮书 V1.1</title>
+<style>
+:root{--ink:#172d37;--muted:#526974;--line:#d5e1e2;--accent:#ae332b;--paper:#fff;--yellow:#fff2c8;--ok:#e7f2ea;--no:#f8e8e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#edf1f0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.72}
+.toolbar{max-width:1060px;margin:auto;padding:18px 20px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar strong{font-size:12px;letter-spacing:.09em;margin-right:auto}
+.toolbar a,.toolbar button{font:inherit;font-size:12px;background:#fff;color:#21424b;border:1px solid #aabbbc;border-radius:4px;padding:7px 10px;text-decoration:none;cursor:pointer}
+.toolbar a.primary{background:#a8352c;color:#fff;border-color:#a8352c}
+.paper{max-width:920px;margin:20px auto 60px;padding:64px 72px 72px;background:var(--paper);box-shadow:0 8px 34px #183e4a14;border-radius:5px}
+.cover{border-top:4px solid var(--accent);padding-top:18px}
+.brand{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em}
+.eyebrow{margin:48px 0 12px;color:var(--accent);font-size:11px;letter-spacing:.14em;font-weight:800}
+h1{font-family:Georgia,"Songti SC",serif;font-size:38px;line-height:1.22;margin:0;letter-spacing:-.02em}
+.subtitle{color:var(--muted);font-size:16px;margin:16px 0 28px}
+.banner{padding:10px 15px;background:#342a25;color:#fff;font-size:11px;font-weight:750;letter-spacing:.04em}
+.note,.callout{background:var(--yellow);border-left:4px solid #d5a33b;padding:12px 15px;margin:16px 0;color:#584a25;font-size:13px}
+.callout strong{color:#3d3214}
+.toc{margin:28px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.toc h2{font-size:12px;letter-spacing:.1em;color:#9b372d;margin:0 0 10px}
+.toc nav{display:grid;grid-template-columns:1fr 1fr;gap:7px 22px}
+.toc a{font-size:13px;color:#31545f;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.chapter{margin:42px 0 0}
+.chapter h2{font-family:Georgia,"Songti SC",serif;font-size:24px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid #aabdbf;margin:0 0 16px}
+.chapter h2 span{font-family:sans-serif;color:var(--accent);font-size:13px;margin-right:12px}
+.chapter h3{font-size:15px;margin:22px 0 8px;color:#21424b}
+p{font-size:14.5px;color:#344b54;margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:1.2em;color:#344b54;font-size:14.5px}
+li{margin:0 0 6px}
+.kicker{font-size:12px;letter-spacing:.08em;font-weight:800;color:var(--accent);margin:0 0 6px}
+.claim{font-family:Georgia,"Songti SC",serif;font-size:22px;line-height:1.45;color:var(--ink);margin:8px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 8px}
+th{background:#e6eeef;color:#254a54;font-size:11px;text-align:left;padding:8px 9px;border:1px solid #d3dfe0}
+td{border:1px solid #d3dfe0;padding:8px 9px;vertical-align:top;background:#fff}
+td.fit{background:var(--ok)}
+td.miss{background:var(--no)}
+td.wait{background:var(--yellow)}
+.caption{font-size:12px;color:var(--muted);margin:0 0 16px}
+code, .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-size:11px;color:#667c82}
+@media(max-width:760px){
+  .paper{margin:10px;padding:32px 20px}
+  .toc nav{grid-template-columns:1fr}
+  h1{font-size:30px}
+  .claim{font-size:19px}
+  table{display:block;overflow-x:auto}
+}
+@media print{
+  body{background:#fff}
+  .toolbar{display:none}
+  .paper{box-shadow:none;margin:0;max-width:none;padding:0}
+  td.fit,td.miss,td.wait,.note,.callout,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <strong>AI VALUE · V1.1 结构重构</strong>
+  <a class="primary" href="ai-value-local-compute-en.html">English</a>
+  <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+</div>
+<main class="paper">
+<header class="cover">
+  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.1 · 2026-12-15</span></div>
+  <p class="eyebrow">审阅稿 · 本地算力价值论证</p>
+  <h1>本地算力为什么值钱</h1>
+  <p class="subtitle">在第三方评测之前，用机型、模型和售价把这件事写清楚。Signal65 的经济研究是终稿的写法；这一版先把证明链收短。</p>
+  <div class="banner">审阅稿 · 请勿对外分发 / DRAFT — NOT FOR DISTRIBUTION</div>
+  <div class="note">这一版由销售 ThinkCentre 本地台式机的方案团队撰写。Signal65 没有参与、测试或背书。浅黄色是假设或尚未在本机实测的数字，正式对外前要换成报价日汇率、墙上功耗和任务通过率。</div>
+</header>
+
+<div class="callout">
+  <strong>这一版改了什么。</strong>
+  上一版沿用十三节并列结构：客户、方案、对照、测试、价值、经济账、混合、边界、交付、来源、Owner 表。证据还没到齐时，每一节都在等填写，本地算力的价值被摊薄。V1.1 只留一条链：命题成立的条件，是模型装得进一台已知售价的机器；装得进之后，售价对应一份可以事先算清的 token 买断量；装不进的工作，不进入这台机器的价值主张。YOGA Mini 与 EDGE 留在测试表里，不进入这台账。
+</div>
+
+<div class="toc" id="contents">
+  <h2>目录</h2>
+  <nav aria-label="目录">
+    <a href="#claim">01 · 要证明的命题</a>
+    <a href="#fit">02 · 装得下，论证才开始</a>
+    <a href="#price">03 · 售价买断多少 token</a>
+    <a href="#beyond">04 · 账单之外本地还留下什么</a>
+    <a href="#later">05 · 交给第三方之前不写的三件事</a>
+    <a href="#sources">附录 · 公式与来源</a>
+  </nav>
+</div>
+
+<section class="chapter" id="claim">
+  <h2><span>01</span>要证明的命题</h2>
+  <p class="kicker">PROPOSITION</p>
+  <p class="claim">当一个开源权重模型装得进一台已知售价的本地台式机，持续发生的推理就不再按 token 付费，而变成这台机器的售价。</p>
+  <p>这是现在能够证明的全部，也是值得先写硬的全部。Agent 把一次对话拉长成许多轮工具调用之后，token 体积上去，交互延迟的约束放松。Signal65 在 2026 年 5 月的公开研究里把这件事写成对戴尔本地基础设施的两年总拥有成本；那份研究由戴尔委托，数字属于戴尔的机型和他们的测试。我们借用的是论证顺序：先确认工作装得下，再拿整机售价去对持续的 API 账单。在自己的第三方测量完成之前，不引用他们的节省百分比，也不把文章写成“云和本地各有场景”的综述。</p>
+  <p>这一版明确放下三件事，留到第 05 节：任务做对的比例、这台机器每秒能吐出多少 token、含电力和人工的完整总拥有成本。没有这三项，就不能写回收月数已经实现，也不能写本地质量等同于某一档云模型。</p>
+</section>
+
+<section class="chapter" id="fit">
+  <h2><span>02</span>装得下，论证才开始</h2>
+  <p>证明工具是 sizing model：<a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a> 里的机型与模型目录，加上本仓库里的云价格目录。目录回答一个二元问题：这份权重的下限，落不落在单卡显存里。落得进，才有第 03 节的账。落不进，这台机器对这个模型没有经济主张。</p>
+  <p>双卡不把两张卡的显存自动加给同一个模型。分片尚未在本机验证。因此 2×16GB 是两个 16GB 并发槽，2×48GB 是两个 48GB 并发槽。并发槽提高的是同时能接待的会话数；单个模型的体积门槛仍按一张卡计算。</p>
+
+  <h3>两台进入价值证明的在售配置</h3>
+  <p>价格为本次增补的销售价，人民币，未税口径与渠道价差待财务确认。配置写全，避免把 GPU 标价当成整机价。</p>
+  <table>
+    <thead>
+      <tr><th>销售价</th><th>整机</th><th>单模型可见显存</th><th>这台机器负责的模型带</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>¥35,999</td>
+        <td>ThinkCentre X Tower<br>酷睿 Ultra 7 270K，2×32GB 内存，1TB<br>2× GeForce RTX 5060 Ti 16GB</td>
+        <td>16GB × 2 个槽</td>
+        <td>4-bit、短上下文、权重大约 16GB 以内的模型。Gemma 4 26B 落在这条边界上。</td>
+      </tr>
+      <tr>
+        <td>¥131,999</td>
+        <td>ThinkCentre X Tower<br>酷睿 Ultra 9 285K，2×32GB 内存，1TB SSD + 2TB HDD<br>2× RTX PRO 5000 Blackwell 48GB</td>
+        <td>48GB × 2 个槽</td>
+        <td>16GB 槽装不下、48GB 槽装得下的模型。Ornith 1.5、Inkling 官方检查点、LTX-2.5 的公开最低显存，都指向这里。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">两台机器的售价比是 131,999 / 35,999 = 3.67。后面的 token 买断量也是 3.67 倍。贵的那台只有在工作确实需要 48GB 槽时才成立。</p>
+
+  <h3>这次新增的四个模型</h3>
+  <p>选择器里的名称按截图记录。Gemme4 (26B) 与目录中的 Gemma 4 26B A4B IT 对齐；若选择器指向别的检查点，这一行要改。</p>
+  <table>
+    <thead>
+      <tr>
+        <th>选择器</th>
+        <th>目录与公开规格</th>
+        <th>权重体量</th>
+        <th>¥35,999<br>16GB 槽</th>
+        <th>¥131,999<br>48GB 槽</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Gemme4 (26B)</td>
+        <td>Gemma 4 26B A4B IT。25.2B 总参，约 3.8B 激活，MoE，上下文 262K。Google 模型卡。</td>
+        <td>规划公式下 4-bit 权重约 13.4GiB。第三方在一张 RTX 5090 上以 Q4_K_M 测得权重大约 16.4GB（2026-08，非本机）。</td>
+        <td class="wait">短上下文可以规划进去。16.4GB 的实测权重已经顶满 16GB 槽，KV cache 一加上去就要复核。</td>
+        <td class="fit">权重与中等上下文有余量。本机吞吐仍待测。</td>
+      </tr>
+      <tr>
+        <td>Ornith1.5 (35B)</td>
+        <td>Ornith-1.5-35B-A3B。35B 总参，约 3B 激活，262K 上下文。Ornith 模型卡。</td>
+        <td>4-bit 规划权重约 18.6GiB。同一第三方测试在 RTX 5090 上 Q4_K_M 权重大约 19.7GB。</td>
+        <td class="miss">单卡 16GB 装不下这份 4-bit 权重。第二张 5060 Ti 不能把门槛变成 32GB。</td>
+        <td class="fit">48GB 槽盖住 19.7GB 权重，并留下上下文空间。吞吐待测。</td>
+      </tr>
+      <tr>
+        <td>Inkling 26B</td>
+        <td>Inkling 2 Mini。26.4B 总参，每遍约 3.4B 激活，循环三遍后有效激活约 5.4B，1M 上下文，文本+图像入、文本出。Thinking Machines 模型卡，2026-11-20。</td>
+        <td>官方混合 NVFP4/MXFP8 检查点约 20GB。模型卡建议 32GB 及以上显存。第三方 GGUF 的 Q3 权重大约 13.6GB，只适合很短的上下文。</td>
+        <td class="miss">官方检查点不进 16GB 槽。更狠的量化可以规划，但那已经不是模型卡上的配置。</td>
+        <td class="fit">48GB 槽盖住约 20GB 的官方检查点。1M 上下文的 KV 不在这句结论里。</td>
+      </tr>
+      <tr>
+        <td>LTX-2.5</td>
+        <td>Lightricks LTX-2.5。22B 开源权重的视频与音频模型，本地可跑、可微调。不是语言模型，不参与 token 买断。</td>
+        <td>发行方公开最低要求：NVIDIA、32GB 及以上显存；推荐 A100 80GB 或 H100。整包组件大约 66GiB 磁盘。</td>
+        <td class="miss">低于发行方公开的最低显存。</td>
+        <td class="wait">48GB 达到公开最低档，没有达到推荐档。多阶段流水线是否同时驻留，要在这台 PRO 5000 上试。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">绿色表示按公开规格可以规划进该槽。红色表示公开规格已经排除。黄色表示边界，需要本机复核后才能写进报价。</p>
+
+  <h3>不进入这台账的机器</h3>
+  <p>AI Fusion 方案评估表里的 YOGA Mini 和 EDGE 是测试平台。它们的行不作为售价、适配或容量证据。表里其余未给出销售价的机型，继续维持“待补充整机 CAPEX”，不用 GPU 标价填空。</p>
+</section>
+
+<section class="chapter" id="price">
+  <h2><span>03</span>售价买断多少 token</h2>
+  <p>账只对第 02 节装得下的工作开。比较的是价格档，不是质量等价：本地跑的是 26B–35B 开源权重，云上的是目录里的托管 API。DeepSeek 限时价已于 2026-08-16 到期，不使用。</p>
+  <p>混合单价按 80% 输入、20% 输出，用来代表偏长提示的 agent 调用。这是规划比例，不是客户采样。汇率按 1 美元 = 7.20 人民币，只为把美元目录价和人民币售价放进同一个除法；报价日汇率一变，买断量反比变化。电力、维保、软件、人工和缓存命中都不在这张表里。因此表中的数字是硬件买断量，是完整总拥有成本的下限：真实成本只会更高，回收只会更晚。</p>
+  <p class="mono">买断 token 数 = 整机售价（元） / 7.20 / 每百万 token 混合单价 × 1,000,000</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>云 API 价格档<br>目录复核日 2026-08-15</th>
+        <th>输入 / 输出<br>美元 / 百万 token</th>
+        <th>混合单价</th>
+        <th>¥35,999 买断</th>
+        <th>摊到 24 个月</th>
+        <th>¥131,999 买断</th>
+        <th>摊到 24 个月</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Qwen3.7 Plus，≤256K</td>
+        <td>0.276 / 1.101</td>
+        <td>$0.441</td>
+        <td>113.4 亿</td>
+        <td>4.72 亿 / 月</td>
+        <td>415.7 亿</td>
+        <td>17.32 亿 / 月</td>
+      </tr>
+      <tr>
+        <td>GPT-5.6 Luna</td>
+        <td>0.20 / 1.20</td>
+        <td>$0.400</td>
+        <td>125.0 亿</td>
+        <td>5.21 亿 / 月</td>
+        <td>458.3 亿</td>
+        <td>19.10 亿 / 月</td>
+      </tr>
+      <tr>
+        <td>Claude Haiku 4.5</td>
+        <td>1.00 / 5.00</td>
+        <td>$1.800</td>
+        <td>27.8 亿</td>
+        <td>1.16 亿 / 月</td>
+        <td>101.9 亿</td>
+        <td>4.24 亿 / 月</td>
+      </tr>
+      <tr>
+        <td>Claude Sonnet 5</td>
+        <td>2.00 / 10.00</td>
+        <td>$3.600</td>
+        <td>13.9 亿</td>
+        <td>0.58 亿 / 月</td>
+        <td>50.9 亿</td>
+        <td>2.12 亿 / 月</td>
+      </tr>
+      <tr>
+        <td>GPT-5.6 Terra</td>
+        <td>2.00 / 12.00</td>
+        <td>$4.000</td>
+        <td>12.5 亿</td>
+        <td>0.52 亿 / 月</td>
+        <td>45.8 亿</td>
+        <td>1.91 亿 / 月</td>
+      </tr>
+      <tr>
+        <td>GPT-5.6 Sol</td>
+        <td>5.00 / 30.00</td>
+        <td>$10.000</td>
+        <td>5.0 亿</td>
+        <td>0.21 亿 / 月</td>
+        <td>18.3 亿</td>
+        <td>0.76 亿 / 月</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">24 个月与 Signal65 公开研究的观察期一致，方便以后把同一时间窗交给第三方。现在这列只是把买断量除以 24，不表示机器已被证明能在 24 个月内吐出这些 token。</p>
+
+  <h3>这张表实际证明了什么</h3>
+  <ul>
+    <li>对着 Qwen3.7 Plus 或 GPT-5.6 Luna 这种低价档，¥35,999 的机器要持续吃掉一百亿 token 以上，硬件账单才与 API 账单持平。低价云在这个体积上仍然便宜。本地的理由要到第 04 节去找，不能靠这行数字。</li>
+    <li>对着 Claude Sonnet 5、GPT-5.6 Terra 这一档，同一台机器的硬件买断量落到 12–14 亿 token，24 个月里大约每月 0.5–0.6 亿 token。持续的团队级 agent 负载开始站在机器这边。质量是否同一档，尚未测量。</li>
+    <li>¥131,999 的买断量始终是 ¥35,999 的 3.67 倍。工作若停在 Gemma 4 26B 的短上下文，专业机只是把回收线抬高。专业机的价值，是把 Ornith 1.5、Inkling 官方检查点和 LTX-2.5 的最低显存接住。</li>
+    <li>第二张 GPU 不减少买断 token，因为它已经包含在整机售价里。它增加的是并发槽。没有本机吞吐数据之前，不能把“买断量”写成“这台机器做得到的产量”。</li>
+  </ul>
+  <div class="note">目录中的设计功耗只作数量级核对，不是墙上功耗。2×5060 Ti 的目录设计功耗 663W，2×PRO 5000 48GB 为 883W。按每天 8 小时、每月 22 天、24 个月、每度电 1 元估算，电费大约是 ¥2,800 和 ¥3,700，相对售价是个位数百分比。改成每天 24 小时连续跑 agent，电费大约乘以 3，仍然小于 API 档位之间的差距。正式总拥有成本要用实测墙电和当地电价重算。</div>
+</section>
+
+<section class="chapter" id="beyond">
+  <h2><span>04</span>账单之外本地还留下什么</h2>
+  <p>第 03 节已经说明：对着低价 API，硬件买断经常来得太晚。本地台式机在两件 API 价目表不计价的事情上仍然成立。这两件不折算成节省金额。</p>
+  <h3>数据停在这台机器上</h3>
+  <p>提示、检索到的文档、工具返回和生成结果可以留在本地台式机里。需要数据不出域的任务，比较对象不是“哪边 token 更便宜”，而是“云调用是否被允许”。允许云的部分继续走 API；不允许的部分，只有装得进第 02 节槽位的模型才有本地路径。装不进的模型，数据约束也不能把 16GB 槽变成 48GB 槽。</p>
+  <h3>容量在采购时已经配准</h3>
+  <p>云的容量随账单弹性出现，也随提价、排队和区域策略消失。本地的容量是采购当天配准的：哪台机器、哪个槽、哪些模型。Sizing model 把这件事写成可复查的适配表，而不是一句“支持大模型”。报价时可以指着表说：这份 Ornith 1.5 的 4-bit 权重进 48GB 槽，不进 16GB 槽；LTX-2.5 按发行方最低要求进 48GB 槽，而且不参加 token 账。</p>
+</section>
+
+<section class="chapter" id="later">
+  <h2><span>05</span>交给第三方之前不写的三件事</h2>
+  <p>终稿要长成 Signal65 那种第三方经济研究：真实任务、做对的比例、容量、同一口径的多年成本。现在缺的是测量，不是更多章节。下面三项齐了，才把这篇从论证稿改成中庸、可被复核的研究报告。</p>
+  <table>
+    <thead>
+      <tr><th></th><th>现在能写的</th><th>第三方要补上的</th><th>补上之后文章会改成</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>任务是否做对</td>
+        <td>模型卡上的公开基准，注明不是本机、不是客户任务。</td>
+        <td>同一批任务在本地开源权重和对照 API 上的通过率、失败类型、人工复核。</td>
+        <td>价格档比较可以升格为同等质量下的成本比较。在此之前保持第 03 节的措辞。</td>
+      </tr>
+      <tr>
+        <td>机器吐得出多少 token</td>
+        <td>显存下限和并发槽数。缺少匹配基准时，容量保持待验证。</td>
+        <td>在声明的上下文、并发和持续时长下，测量预填充、解码和排队。</td>
+        <td>买断量才能和产量对照。产量低于买断量时，回收期按产量重写，不按账单反推。</td>
+      </tr>
+      <tr>
+        <td>完整成本</td>
+        <td>两台整机销售价，外加一份排除了电力和人工的硬件买断量。</td>
+        <td>报价日汇率、墙上功耗、电价、维保、软件、部署人工，以及 24 或 36 个月的利用率。</td>
+        <td>可以写回收月数。电力的数量级检查说明它改不动档位结论，但不能代替这一行。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>在这三项落地之前，对外只保留第 01 节那一句命题，并带上第 02 节的适配表和第 03 节的公式。不写“最多节省百分之多少”。</p>
+</section>
+
+<section class="chapter" id="sources">
+  <h2><span>附录</span>公式与来源</h2>
+  <h3>权重下限</h3>
+  <p>MoE 的 4-bit 规划权重（GiB）= 总参数（十亿）× 4/8 × 1.06。Gemma 4 26B A4B：25.2 × 0.5 × 1.06 = 13.36GiB。Ornith 1.5 35B：35 × 0.5 × 1.06 = 18.55GiB。公式只含权重和 6% 封装开销，不含 KV cache、视觉塔和运行时。第三方在 RTX 5090 上的 Q4_K_M 文件大小用于核对数量级，不作为本机适配证书。</p>
+  <h3>买断量抽查</h3>
+  <p>¥35,999 / 7.20 = $4,999.86。对 Claude Sonnet 5 的混合单价 $3.60：$4,999.86 / 3.60 = 1,388.85 百万 token = 13.89 亿 token。24 个月月均 0.579 亿 token。¥131,999 / ¥35,999 = 3.6666，专业机同一档为 50.93 亿 token。其余各行用同一除法。</p>
+  <h3>来源</h3>
+  <ul>
+    <li>整机销售价与配置：本次提供的 ThinkCentre X Tower 两档报价。税、渠道和有效期待财务确认。</li>
+    <li>机型、显存、设计功耗、分片规则：本仓库 <span class="mono">app/catalog.ts</span>，桥接自 AI Compute Advisor。设计功耗不是墙上功耗。双卡未验证分片。</li>
+    <li>云价格：同一目录，复核日 2026-08-15。Qwen3.7 Plus 为不超过 256K 的全球目录价。缓存写入、工具调用和区域加价未计入。</li>
+    <li>Gemma 4、Ornith 1.5、Inkling 2 Mini、LTX-2.5 的参数与显存门槛：各模型卡及发行方系统要求。Inkling 模型卡建议 32GB 及以上。LTX 文档要求 32GB 及以上，推荐 A100 80GB 或 H100。</li>
+    <li>RTX 5090 上的 Q4_K_M 权重大小与解码速度：KGP Talkie，2026-08，单卡实验室，不是本机。</li>
+    <li>Signal65，<span class="mono">The Economics of Agentic AI</span>，2026-05-18。方法参考。委托方为戴尔。不构成对本方案的测试或背书。</li>
+    <li>排除项：AI Fusion 方案评估表中的 YOGA Mini、EDGE，以及一切未标销售价的整机。</li>
+  </ul>
+  <p><a href="#contents">返回目录</a></p>
+</section>
+<footer>AI VALUE · 本地算力论证稿 V1.1 · 2026-12-15 · 审阅稿，请勿对外分发</footer>
+</main>
+</body>
+</html>
