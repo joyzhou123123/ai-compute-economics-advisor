@@ -27,3 +27,31 @@ test("sizing includes the system requirements and public prices only", () => {
   assert.deepEqual(Object.keys(snapshot.sources).sort(),
     ["ali", "d14", "d70", "fal", "ltx", "or", "orn", "q14", "q32"]);
 });
+
+test("catalog keeps original system names and GPU pairings", () => {
+  const cards = model => devices.filter(d => d.model === model).map(d => d.card);
+  assert.equal(new Set(devices.map(d => d.model)).size, 12);
+  for (const model of ["TSK-G4", "TSK-G5"]) {
+    assert.deepEqual(cards(model), ["RTX 5060 Ti 16GB", "Radeon RX 9060 XT 16GB"]);
+  }
+  assert.deepEqual(cards("ThinkCentre X Tower Gen 2"), [
+    ...cards("ThinkCentre X Tower"),
+    ...["Radeon AI PRO R9700 32GB", "Intel CRI LX 96GB", "Intel CRI HX 128GB", "行云 PB100 224GB"]
+      .flatMap(name => [name, "双 " + name]),
+  ]);
+  assert.deepEqual(cards("ThinkCentre X Ultra"), [
+    "总计 192GB，可分配 160GB 给 GPU",
+    "总计 128GB，可分配 96GB 给 GPU",
+  ]);
+  assert.deepEqual(cards("Yoga X Ultra"), ["总计 128GB，可分配 96GB 给 GPU"]);
+  assert.doesNotMatch(html, /Desktop [AB]|Reference workstation|容量示例|statusSuffix/);
+});
+
+test("catalog exports filtered records and keeps concurrency separate from minimum hardware", () => {
+  assert.match(html, /filteredDevices\(catalogFilter\)\.map\(exportRow\)/);
+  assert.match(html, /id="exportFormat"/);
+  assert.match(html, /id="exportCatalog"/);
+  const baseline = html.split("function baseline(){")[1].split("</div>")[0];
+  assert.doesNotMatch(baseline, /并发|Concurrent|concurrencyOptions/);
+  assert.match(html, /<details><summary>.*Cost formulas/);
+});
