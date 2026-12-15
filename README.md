@@ -1,134 +1,78 @@
-# AI Compute Economics Advisor
+# AI Sizing Tool
 
-[Standalone demo / 独立访问](https://joyzhou123123.github.io/ai-compute-economics-advisor/)
+[中文版 · 人民币](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh) · [English · USD](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=en) · [打开多模型对比示例](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&view=models&models=5,6,7)
 
-## AI Sizing Tool
+客户已有设备，能跑哪些模型？如果把一部分云端调用转到本地，多久能收回设备投入？用客户的实际用量和整机报价，在同一张表里对比显存需求、云端费用和回本期。
 
-[English · USD](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=en) · [中文 · 人民币](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh) · [多模型对比 / Compare models](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&view=models&models=5,6,7)
+<details>
+<summary>English quick start</summary>
 
-Compare 22 model entries against 37 hardware configurations. Only models with complete local profiles get memory estimates. Rows represent separate deployments. The recommended minimum CPU is Intel U5/CU5 or AMD Ryzen AI Max 300 Series. Confirm availability and measured performance separately. Prices in USD use the same sources as CNY, with a default budget rate of 6.67 CNY/USD or the CFETS central parity rate.
+1. Choose a system and GPU, or select several models to compare their memory requirements. Each model is evaluated separately.
+2. Select **Edit usage** and enter monthly API calls, average input and output tokens per call, the share handled locally and the comparison period.
+3. Enter the system price and monthly maintenance cost. Enter `0` if maintenance is free. Compare net savings and payback against running the same model entirely in the cloud.
 
-在「硬件找模型」里填一次整机售价与月维护费，或在「模型找硬件」中勾选多个模型对比。显存按每个模型分别运行估算。实际供货和性能需另行确认。CPU 建议最低为 Intel U5/CU5 或 AMD Ryzen AI Max 300 Series，AI Fusion 1.0 和 2.0 系统内存分别至少 64 GB 和 32 GB，并发可选 1–4 路。
+Select a unit price to check its source. The hosted tool uses a published snapshot. Run `python3 tools/sizing.py --en` locally to refresh prices and exchange rates directly. The default budget rate is 6.67 CNY per USD.
 
-### GPU catalog export / 配置导出
+</details>
 
-Open **GPU catalog**, filter if needed, choose CSV or JSON and select **Export**. Without filters, the download contains all 37 configurations grouped by system family. Configuration IDs stay the same when rows move. JSON field names are stable across languages. CSV uses UTF-8 with a BOM for Excel. Each row includes the current `model` and `configuration`, normalized memory values, per-card bandwidth, peak compute and power where known. Missing numeric fields are null in JSON and empty in CSV.
+## 先看硬件是否合适
 
-打开「GPU 配置表」，选择 CSV 或 JSON，点击「导出」。默认导出全部 37 条，筛选后只导出当前结果。机型按系列排列，同一机型下的 GPU 顺序和各配置的导出 ID 保持不变。JSON 中的 `available_gpu_memory_gb` 表示整台设备的可分配显存，双卡能否合并使用取决于分片支持。报价及联系人不会写入导出文件。
+| 客户已经确定了什么 | 从哪里开始 | 重点看什么 |
+| --- | --- | --- |
+| 整机和 GPU | 硬件找模型 | 选好配置，查看满足显存要求的模型。每套配置只需填一次报价。 |
+| 要用的模型 | 模型找硬件 | 勾选一个或多个模型，比较每款设备的显存余量。默认按机型系列排列，也可选「匹配优先」。 |
+| 需要一份配置清单 | GPU 配置表 | 在 12 个机型、37 条配置中搜索，导出全部或筛选结果。 |
 
-### Run and update / 运行与更新
+**建议最低配置**为 Intel U5/CU5 或 AMD Ryzen AI Max 300 Series。AI Fusion 1.0 至少需要 64 GB 系统内存，AI Fusion 2.0 至少需要 32 GB。
 
-- **GitHub Pages** checks the published price and FX snapshot. 网页检查已发布的公开价格和汇率快照。
-- **Offline** — open `public/ai-sizing-tool.html` directly. 单文件支持离线测算与导入公开报价快照。
-- **Live** — run `python3 tools/sizing.py` from the checkout with Python 3.8+ and curl. 本地版在浏览器中打开，可直接刷新公开报价和中间价，销售输入留在本页。On macOS, double-click `AI Sizing Tool.command` in the checkout.
-- **Maintenance** — `python3 tools/sizing.py --init` refreshes `public/sizing-data.json` for the next deployment. Failed sources retain their last successful prices.
+显存按上下文上限（128K 或 256K）、并发（1–4 路）和量化精度估算。多选时逐个判断模型能否单独运行。双卡合并显存需要部署方案支持分片，实际吞吐量需在目标设备上验证。
 
-## English
+## 再算经济账
 
-**AI Compute Economics Advisor** is a standalone, bilingual decision-support prototype for comparing the economics of **Cloud**, **Local**, and **Hybrid** AI workloads. It is designed to make the business impact of workload volume, model choice, context length, data-deployment requirements, and local-system planning easier to understand.
+1. 点「调整用量」，把示例值换成客户的月调用量、单次平均输入和输出 Token、本地处理占比及测算周期。月调用量按实际 API 请求次数统计，一次用户操作可能触发多次请求。
+2. 点击模型单价，确认计费渠道和价格来源。云费按实际用量估算，128K 或 256K 只表示上下文上限。
+3. 填整机售价和月维护费，免维护费填 `0`。查看周期净节省和回本期，确认结果后可「打印客户版」。
 
-It uses selected catalog records and technical concepts from AI Compute Advisor as a data bridge only. The UI, product structure, and economic decision logic are maintained independently.
+**举个例子**，同一模型全部走云端每月花 2,000 元，改为本地处理 80%，整机售价 18,000 元，每月维护费 100 元。假设用量稳定，云费按转到本地的比例减少。
 
-### What it does
+| 指标 | 计算 | 结果 |
+| --- | --- | ---: |
+| 每月节余 | 2,000 × 80% − 100 | 1,500 元 |
+| 回本期 | 18,000 ÷ 1,500 | 12 个月 |
+| 36 个月净节省 | 1,500 × 36 − 18,000 | 36,000 元 |
 
-- Calculates monthly AI tasks, model calls, token demand, and peak concurrency from adjustable workload assumptions.
-- Provides scenario presets for Coding/Agent, RAG/Knowledge, Office AI, Content Generation, Enterprise Agent, Model Serving, and Custom workloads.
-- Lets users compare local open-weight models with current cloud API offerings through searchable selectors.
-- Screens local capacity using model size, quantization, context length, per-device VRAM, KV-cache overhead, and multi-system planning.
-- Separates **required systems** (capacity minimum) from **planned systems** (the deployment the user intends to buy or operate).
-- Compares Cloud, Local, and Hybrid monthly cost, annual run-rate, 3-year TCO, cost per task, workload share, and confidence level.
-- Supports multiple local systems rather than assuming that a single workstation is always sufficient.
-- Includes bilingual methodology, source registry, provenance labels, and a separate maintenance workspace at /maintenance for reviewing catalog imports.
+每月节余小于或等于零时，无法收回正的设备投入。每个模型都与该模型的全云方案比较，各行节省额不能相加。
 
-### Important calculation guardrails
+## 价格与汇率怎么更新
 
-- Unknown whole-system CAPEX is shown as **Pending CAPEX**. It is never silently converted to zero or inferred from GPU list prices.
-- Capacity conclusions require matched performance evidence. If a benchmark is missing, the product shows a memory lower bound and a pending capacity state rather than claiming that a deployment meets an SLA.
-- A multi-GPU product does not automatically combine VRAM for a model unless sharding is explicitly validated.
-- Model, hardware, benchmark, and cloud-price records carry confidence or provenance labels such as Official, Measured, Vendor Spec, Directional, or Estimated.
+中英文版使用同一组报价。默认预算汇率为 **1 USD = 6.67 CNY**，也可在「汇率与数据来源」中选择「跟随中间价」，查看来源及最近成功更新时间。
 
-### Decision flow
+| 使用方式 | 如何更新 |
+| --- | --- |
+| 网页版 | 点「检查价格快照」，读取仓库最近发布的[价格和汇率数据](public/sizing-data.json)。 |
+| 本地联网版 | 在仓库根目录运行 `python3 tools/sizing.py`，或在 macOS 上双击 `AI Sizing Tool.command`。点「更新云价和汇率」直接查询公开渠道，失败时保留上次成功值。需 Python 3.8+ 和 curl。 |
+| 离线版 | 直接打开 [public/ai-sizing-tool.html](public/ai-sizing-tool.html)。需要更新时，从本地联网版下载离线数据包，再在离线版导入 JSON。 |
 
-~~~text
-Workload → AI Usage → Model Layer → Local Compute Layer
-→ Capacity Engine → Cloud / Local / Hybrid → Economic Engine → Decision
-~~~
+## 导出与二次开发
 
-### Run locally
+在「GPU 配置表」选择 CSV 或 JSON，点击「导出」。CSV 可用 Excel 打开。JSON 用 `id` 关联配置，排序变化时 ID 保持不变。`available_gpu_memory_gb` 表示整机可用显存，双卡的带宽、峰值算力和功耗按单卡列出。缺失的数值为 `null`。导出不含销售报价。
 
-~~~bash
-npm install
+<details>
+<summary>开发、测试与发布</summary>
+
+[AI Compute Economics Advisor](https://joyzhou123123.github.io/ai-compute-economics-advisor/) 提供云端、本地和混合部署的场景对比。该应用和 AI Sizing Tool 共用仓库，分别使用 [app/catalog.ts](app/catalog.ts) 和 [public/sizing-data.json](public/sizing-data.json) 中的报价数据。
+
+使用 Node.js 22.13 或更高版本，在仓库根目录运行以下命令。
+
+```bash
+npm ci
 npm run dev
-~~~
+```
 
-Run the build and automated checks with:
+- `npm test` 构建应用并运行自动化测试。
+- `npm run build:pages` 生成 GitHub Pages 静态站点。
+- `python3 tools/sizing.py --init` 更新 AI Sizing Tool 的公开价格和汇率快照。检查各渠道的更新状态及文件差异，再提交 `public/sizing-data.json`。推送到 `main` 后，[部署流程](.github/workflows/deploy-pages.yml)会自动发布。
 
-~~~bash
-npm test
-~~~
+</details>
 
-### Project layout
-
-- app/page.tsx — bilingual calculator and comparison workspace
-- app/catalog.ts — normalized models, products, cloud pricing, scenarios, and source records
-- app/engine.ts — workload, memory, capacity-screening, and economics engine
-- app/maintenance/page.tsx — local catalog import and validation workspace
-- tests/ — capacity, CAPEX guardrail, and rendered-page checks
-
----
-
-## 中文
-
-**AI Compute Economics Advisor** 是一个独立维护的中英文 AI 算力经济性决策原型，用于比较 **云端（Cloud）**、**本地（Local）** 与 **混合（Hybrid）** 三种部署路径。在这里，用户可以把工作负载、模型选择、上下文长度、数据部署边界和本地机器规划放到同一套计算逻辑中理解。
-
-项目只把 AI Compute Advisor 中的部分目录数据和技术概念作为数据桥接来源；界面、产品结构和经济决策逻辑均独立维护，不与原项目合并。
-
-### 能做什么
-
-- 根据可调的工作负载假设，实时计算月度 AI 任务、模型调用、Token 用量和峰值并发。
-- 提供 Coding/Agent、RAG/Knowledge、Office AI、内容生成、企业 Agent、模型服务及自定义等预设场景。
-- 使用可搜索选择器，对比本地开源权重模型与当前云端 API 模型。
-- 结合模型规模、量化、Context、单卡显存、KV Cache 开销以及多机规划，进行本地容量筛选。
-- 明确区分 **最低所需系统数**（容量下限）和 **计划部署系统数**（用户实际准备部署的机器数）。
-- 横向比较 Cloud / Local / Hybrid 的月度成本、年度运行成本、三年 TCO、单任务成本、负载占比与数据可信度。
-- 支持多台本地系统部署，而不是默认一台工作站一定够用。
-- 提供中英文方法论、来源目录、证据标签，以及位于 /maintenance 的独立数据维护与导入校验界面。
-
-### 关键计算边界
-
-- 整机 CAPEX 未提供时，必须显示 **Pending CAPEX / 待补充 CAPEX**；不会把它当作 0，也不会用 GPU 单卡标价替代整机价格。
-- 本地容量结论必须有匹配的性能证据。缺少 Benchmark 时，系统仅显示显存下限与“容量待验证”，不会声称满足 SLA。
-- 多 GPU 产品不会因为物理显存相加，就自动被视为可以容纳单个大模型；只有在模型分片被验证后才允许这样计算。
-- 模型、硬件、Benchmark 与云端价格数据均带有 Official、Measured、Vendor Spec、Directional 或 Estimated 等来源/可信度标识。
-
-### 决策链路
-
-~~~text
-工作负载 → AI 使用量 → 模型层 → 本地算力层
-→ 容量引擎 → Cloud / Local / Hybrid → 经济引擎 → 决策
-~~~
-
-### 本地运行
-
-~~~bash
-npm install
-npm run dev
-~~~
-
-使用下面的命令构建并运行自动检查：
-
-~~~bash
-npm test
-~~~
-
-### 项目结构
-
-- app/page.tsx：中英文计算器与对比工作区
-- app/catalog.ts：模型、产品、云端价格、场景与来源的标准化目录
-- app/engine.ts：工作负载、显存、容量筛选和经济性计算引擎
-- app/maintenance/page.tsx：本地数据目录导入与校验界面
-- tests/：容量、CAPEX 边界与页面渲染检查
-
-## License / 许可
-
-No open-source license has been selected yet. / 当前尚未指定开源许可证。
+本仓库尚未指定开源许可证。
