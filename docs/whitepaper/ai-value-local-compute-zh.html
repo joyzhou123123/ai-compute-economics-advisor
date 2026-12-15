@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>本地算力为什么值钱 · AI Value 白皮书 V1.2</title>
+<title>本地算力为什么值钱 · AI Value 白皮书 V1.3</title>
 <style>
 :root{--ink:#172d37;--muted:#526974;--line:#d5e1e2;--accent:#ae332b;--paper:#fff;--yellow:#fff2c8;--ok:#e7f2ea;--no:#f8e8e6}
 *{box-sizing:border-box}
@@ -65,13 +65,13 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 </head>
 <body>
 <div class="toolbar">
-  <strong>AI VALUE · V1.2 完整叙事</strong>
+  <strong>AI VALUE · V1.3 机型分栏</strong>
   <a class="primary" href="ai-value-local-compute-en.html">English</a>
   <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
 </div>
 <main class="paper">
 <header class="cover">
-  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.2 · 2026-12-15</span></div>
+  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.3 · 2026-12-15</span></div>
   <p class="eyebrow">审阅稿 · 本地算力价值论证</p>
   <h1>本地算力为什么值钱</h1>
   <p class="subtitle">在第三方评测之前，用机型、模型和售价把这件事写清楚。Signal65 的经济研究是终稿的写法；这一版先把证明链收短。</p>
@@ -81,7 +81,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <div class="callout">
   <strong>这一版改了什么。</strong>
-  V1.1 把证明收成一条链，叙事却缺了同事评审里要求先出现的章节。V1.2 按阅读顺序把这些章节立起来：客户要完成什么，方案的边界在哪里，拿什么对照，价值还有哪些维度，任务做得对不对，混合时怎么走，什么时候不该买，机器以外还要交付什么，谁可以公开背书。已有的适配表和售价买断仍写在原处。没有客户、实测和市场证据的章节只留待填字段，不补故事。
+  章节顺序不变。V1.3 把机型拆开：售价和整机配置都齐的两台写进第 02 节，并进入后面的适配和买断；目录里只有显存槽、没有售价的机型留在同一张清单里，空字段保持空白，不写进故事。没有客户、实测和市场证据的章节仍然只留待填字段。
 </div>
 
 <div class="toc" id="contents">
@@ -119,8 +119,109 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <section class="chapter" id="solution">
   <h2><span>02</span>方案与边界</h2>
-  <p class="role">这一章说明卖出去的是一台本地台式机和它的运行边界。两台在售配置的显存槽写在第 04 节，这里补软件和数据路径。</p>
-  <div class="missing">[待补充] 产品全称与版本，推理运行时，量化，驱动与固件。数据从哪里进入、停在哪里、是否离开这台机器。已经交付的组件，任务必需但还没有的组件，以及只存在于规划中的组件。规划不写成现有能力。</div>
+  <p class="role">这一章先分清哪些本地台式机已经能讲成一个方案，哪些还只有一张显卡规格。后面的适配和买断只使用“可叙事”的两台。</p>
+  <p>现在能整段写下来的方案是两台 ThinkCentre X Tower。销售价和整机配置一起来自本次增补，人民币，未税口径和渠道价差仍待财务确认。单模型只看一张卡的显存：分片还没有在本机验证，第二张卡是另一个并发槽。</p>
+  <p>¥35,999 的这一台是酷睿 Ultra 7 270K、2×32GB 内存、1TB，加上 2× GeForce RTX 5060 Ti 16GB。它负责 4-bit、短上下文、权重大约落在 16GB 以内的模型。Gemma 4 26B 卡在这条边界上。</p>
+  <p>¥131,999 的这一台是酷睿 Ultra 9 285K、2×32GB 内存、1TB SSD 和 2TB HDD，加上 2× RTX PRO 5000 Blackwell 48GB。它负责 16GB 槽装不下、48GB 槽装得下的模型：Ornith 1.5 的 4-bit 权重、Inkling 的官方检查点，以及 LTX-2.5 的公开最低显存。两台售价之比是 131,999 / 35,999 = 3.67。贵的那台只有在工作确实需要 48GB 槽时才成立。</p>
+  <h3>目录里的全部机型</h3>
+  <p>下表按字段拆开。有字的格子来自销售报价或 sizing 目录；空白就是还没有这条资料。设计功耗是目录中的设计值，不是墙上功耗。X Ultra 连设计功耗也没有。</p>
+  <table>
+    <thead>
+      <tr><th>机型</th><th>销售价</th><th>CPU / 内存 / 存储</th><th>单模型可见显存</th><th>设计功耗</th><th>是否进入叙事</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>X Tower · 2× RTX 5060 Ti 16GB</td>
+        <td>¥35,999</td>
+        <td>Ultra 7 270K，2×32GB，1TB</td>
+        <td>16GB × 2 槽</td>
+        <td>663W</td>
+        <td class="fit">可叙事</td>
+      </tr>
+      <tr>
+        <td>X Tower · 2× PRO 5000 48GB</td>
+        <td>¥131,999</td>
+        <td>Ultra 9 285K，2×32GB，1TB SSD + 2TB HDD</td>
+        <td>48GB × 2 槽</td>
+        <td>883W</td>
+        <td class="fit">可叙事</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× RTX 5060 Ti 16GB</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>16GB × 1 槽</td>
+        <td>483W</td>
+        <td>只有槽</td>
+      </tr>
+      <tr>
+        <td>X Tower · RTX 5080 16GB</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>16GB × 1 槽</td>
+        <td>663W</td>
+        <td>只有槽。目录标为报价前需验证</td>
+      </tr>
+      <tr>
+        <td>X Tower · RTX 5090 32GB</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>32GB × 1 槽</td>
+        <td>878W</td>
+        <td>只有槽</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× PRO 5000 48GB</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>48GB × 1 槽</td>
+        <td>603W</td>
+        <td>只有槽。预发布</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× PRO 5000 72GB</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>72GB × 1 槽</td>
+        <td>603W</td>
+        <td>只有槽。预发布</td>
+      </tr>
+      <tr>
+        <td>X Tower · 2× PRO 5000 72GB</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>72GB × 2 槽</td>
+        <td>883W</td>
+        <td>只有槽。分片未验证</td>
+      </tr>
+      <tr>
+        <td>X Ultra · 96GB 分配</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>96GB 统一内存分配</td>
+        <td class="wait">空</td>
+        <td>只有槽。预最终版</td>
+      </tr>
+      <tr>
+        <td>YOGA Mini</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>测试表，不进入叙事</td>
+      </tr>
+      <tr>
+        <td>EDGE</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td class="wait">空</td>
+        <td>测试表，不进入叙事</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">“只有槽”的机型可以在第 04 节用来判断某个模型体积上进不进得去，但不能出现在第 06 节的买断里。没有售价，就没有可叙事的经济句。</p>
+  <div class="missing">[待补充] 两台可叙事机器仍缺：推理运行时、量化、驱动与固件，数据从哪里进入、停在哪里。这些空着，不把规划写成已经交付的软件。</div>
 </section>
 
 <section class="chapter" id="claim">
@@ -136,28 +237,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   <p>证明工具是 sizing model：<a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a> 里的机型与模型目录，加上本仓库里的云价格目录。目录回答一个二元问题：这份权重的下限，落不落在单卡显存里。落得进，才有第 06 节的账。落不进，这台机器对这个模型没有经济主张。</p>
   <p>双卡不把两张卡的显存自动加给同一个模型。分片尚未在本机验证。因此 2×16GB 是两个 16GB 并发槽，2×48GB 是两个 48GB 并发槽。并发槽提高的是同时能接待的会话数；单个模型的体积门槛仍按一张卡计算。</p>
 
-  <h3>两台进入价值证明的在售配置</h3>
-  <p>价格为本次增补的销售价，人民币，未税口径与渠道价差待财务确认。配置写全，避免把 GPU 标价当成整机价。</p>
-  <table>
-    <thead>
-      <tr><th>销售价</th><th>整机</th><th>单模型可见显存</th><th>这台机器负责的模型带</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>¥35,999</td>
-        <td>ThinkCentre X Tower<br>酷睿 Ultra 7 270K，2×32GB 内存，1TB<br>2× GeForce RTX 5060 Ti 16GB</td>
-        <td>16GB × 2 个槽</td>
-        <td>4-bit、短上下文、权重大约 16GB 以内的模型。Gemma 4 26B 落在这条边界上。</td>
-      </tr>
-      <tr>
-        <td>¥131,999</td>
-        <td>ThinkCentre X Tower<br>酷睿 Ultra 9 285K，2×32GB 内存，1TB SSD + 2TB HDD<br>2× RTX PRO 5000 Blackwell 48GB</td>
-        <td>48GB × 2 个槽</td>
-        <td>16GB 槽装不下、48GB 槽装得下的模型。Ornith 1.5、Inkling 官方检查点、LTX-2.5 的公开最低显存，都指向这里。</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="caption">两台机器的售价比是 131,999 / 35,999 = 3.67。后面的 token 买断量也是 3.67 倍。贵的那台只有在工作确实需要 48GB 槽时才成立。</p>
+  <p>第 02 节里能进入叙事的只有两个槽：16GB 和 48GB，各有一张并发的第二卡。32GB、72GB、96GB 的槽在目录里存在，机器没有售价，所以下面不给它们写经济句，只在体积对得上时点一句。</p>
 
   <h3>这次新增的四个模型</h3>
   <p>选择器里的名称按截图记录。Gemme4 (26B) 与目录中的 Gemma 4 26B A4B IT 对齐；若选择器指向别的检查点，这一行要改。</p>
@@ -204,8 +284,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   </table>
   <p class="caption">绿色表示按公开规格可以规划进该槽。红色表示公开规格已经排除。黄色表示边界，需要本机复核后才能写进报价。</p>
 
-  <h3>不进入这台账的机器</h3>
-  <p>AI Fusion 方案评估表里的 YOGA Mini 和 EDGE 是测试平台。它们的行不作为售价、适配或容量证据。表里其余未给出销售价的机型，继续维持“待补充整机 CAPEX”，不用 GPU 标价填空。</p>
+  <p>32GB 槽（RTX 5090）在体积上盖得住 Ornith 1.5 大约 19.7GB 的 4-bit 权重，也刚碰到 Inkling 模型卡建议的 32GB 和 LTX-2.5 的公开最低显存。这台机器没有销售价，这句话停在体积，不进入买断。</p>
 </section>
 
 <section class="chapter" id="comparison">
@@ -216,7 +295,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <section class="chapter" id="price">
   <h2><span>06</span>售价买断多少 token</h2>
-  <p>账只对第 04 节装得下的工作开。比较的是价格档，不是质量等价：本地跑的是 26B–35B 开源权重，云上的是目录里的托管 API。DeepSeek 限时价已于 2026-08-16 到期，不使用。</p>
+  <p>账只对第 02 节标明可叙事、并且第 04 节装得下的工作开。只有显存槽的机型没有销售价，这里不为它们算买断。比较的是价格档，不是质量等价：本地跑的是 26B–35B 开源权重，云上的是目录里的托管 API。DeepSeek 限时价已于 2026-08-16 到期，不使用。</p>
   <p>混合单价按 80% 输入、20% 输出，用来代表偏长提示的 agent 调用。这是规划比例，不是客户采样。汇率按 1 美元 = 7.20 人民币，只为把美元目录价和人民币售价放进同一个除法；报价日汇率一变，买断量反比变化。电力、维保、软件、人工和缓存命中都不在这张表里。因此表中的数字是硬件买断量，是完整总拥有成本的下限：真实成本只会更高，回收只会更晚。</p>
   <p class="mono">买断 token 数 = 整机售价（元） / 7.20 / 每百万 token 混合单价 × 1,000,000</p>
 
@@ -403,7 +482,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   </ul>
   <p><a href="#contents">返回目录</a></p>
 </section>
-<footer>AI VALUE · 本地算力论证稿 V1.2 · 2026-12-15 · 审阅稿，请勿对外分发</footer>
+<footer>AI VALUE · 本地算力论证稿 V1.3 · 2026-12-15 · 审阅稿，请勿对外分发</footer>
 </main>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Why local compute is worth buying · AI Value White Paper V1.2</title>
+<title>Why local compute is worth buying · AI Value White Paper V1.3</title>
 <style>
 :root{--ink:#172d37;--muted:#526974;--line:#d5e1e2;--accent:#ae332b;--paper:#fff;--yellow:#fff2c8;--ok:#e7f2ea;--no:#f8e8e6}
 *{box-sizing:border-box}
@@ -65,13 +65,13 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 </head>
 <body>
 <div class="toolbar">
-  <strong>AI VALUE · V1.2 FULL NARRATIVE</strong>
+  <strong>AI VALUE · V1.3 MACHINE SPLIT</strong>
   <a class="primary" href="ai-value-local-compute-zh.html">中文</a>
   <button type="button" onclick="window.print()">Print / Save PDF</button>
 </div>
 <main class="paper">
 <header class="cover">
-  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.2 · 2026-12-15</span></div>
+  <div class="brand"><span>AI VALUE WHITE PAPER</span><span>V1.3 · 2026-12-15</span></div>
   <p class="eyebrow">REVIEW DRAFT · LOCAL COMPUTE</p>
   <h1>Why local compute is worth buying</h1>
   <p class="subtitle">Before a third party measures it, say what the machines, the models, and the two sales prices already prove. A Signal65-style study is the later form. This version keeps the proof short.</p>
@@ -81,7 +81,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <div class="callout">
   <strong>What changed.</strong>
-  V1.1 kept the proof and dropped the chapters a reviewer expects to meet first. V1.2 puts those chapters back in reading order: who the work is for, where the offer stops, what it is compared with, which value levers remain open, whether the work is correct, how hybrid routing would run, when not to buy, what must be delivered besides the desktop PC, and who may be cited. The fit table and the token buyout stay written. Chapters without a customer, a measurement, or a market reference keep only the fields to fill.
+  The chapter order stays. V1.3 splits the machines. The two systems with both a sales price and a full bill of materials are written in section 02 and carry the fit and buyout that follow. Catalog rows that have only a memory slot, and no price, stay on the same list with the empty cells left blank, and they are not narrated. Chapters without a customer, a measurement, or a market reference still keep only the fields to fill.
 </div>
 
 <div class="toc" id="contents">
@@ -119,8 +119,109 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <section class="chapter" id="solution">
   <h2><span>02</span>Offer and boundary</h2>
-  <p class="role">This chapter says what is sold: a local desktop PC and the boundary it runs inside. The two priced memory slots are in section 04. Software and the data path belong here.</p>
-  <div class="missing">[TO FILL] Full product name and version, inference runtime, quantization, driver, and firmware. Where data enters, where it stays, and whether it leaves the machine. Components already delivered, components the task needs that are not delivered, and components that exist only as a plan. A plan is not a current capability.</div>
+  <p class="role">This chapter separates the local desktop PCs that can already be told as an offer from the rows that are only a GPU spec. Fit and buyout after this point use the two systems marked ready to narrate.</p>
+  <p>The offer that can be written as a whole is two ThinkCentre X Towers. Sales price and bill of materials come together from the quotes added for this revision, in RMB. Tax treatment and channel variance are still for finance to confirm. One model sees one GPU. Sharding is not validated here, so the second card is a second concurrent slot.</p>
+  <p>At ¥35,999 the system is a Core Ultra 7 270K, 2×32GB of memory, 1TB, and 2× GeForce RTX 5060 Ti 16GB. It carries 4-bit models at short context whose weights sit inside about 16GB. Gemma 4 26B is on that boundary.</p>
+  <p>At ¥131,999 the system is a Core Ultra 9 285K, 2×32GB of memory, a 1TB SSD and a 2TB HDD, and 2× RTX PRO 5000 Blackwell 48GB. It carries models that miss a 16GB slot and land in a 48GB slot: Ornith 1.5 at 4-bit, the official Inkling checkpoint, and the published LTX-2.5 minimum. The price ratio is 131,999 / 35,999 = 3.67. The larger system earns its price only when the work needs the 48GB slot.</p>
+  <h3>Every system in the catalog</h3>
+  <p>The table splits fields. A filled cell comes from a sales quote or the sizing catalog. A blank cell is a missing fact. Design power is the catalog design value, not wall power. The X Ultra does not even have a design-power figure.</p>
+  <table>
+    <thead>
+      <tr><th>System</th><th>Sales price</th><th>CPU / memory / storage</th><th>Memory one model can see</th><th>Design power</th><th>In the narrative</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>X Tower · 2× RTX 5060 Ti 16GB</td>
+        <td>¥35,999</td>
+        <td>Ultra 7 270K, 2×32GB, 1TB</td>
+        <td>16GB × 2 slots</td>
+        <td>663W</td>
+        <td class="fit">Ready to narrate</td>
+      </tr>
+      <tr>
+        <td>X Tower · 2× PRO 5000 48GB</td>
+        <td>¥131,999</td>
+        <td>Ultra 9 285K, 2×32GB, 1TB SSD + 2TB HDD</td>
+        <td>48GB × 2 slots</td>
+        <td>883W</td>
+        <td class="fit">Ready to narrate</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× RTX 5060 Ti 16GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>16GB × 1 slot</td>
+        <td>483W</td>
+        <td>Slot only</td>
+      </tr>
+      <tr>
+        <td>X Tower · RTX 5080 16GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>16GB × 1 slot</td>
+        <td>663W</td>
+        <td>Slot only. Catalog says validate before quoting</td>
+      </tr>
+      <tr>
+        <td>X Tower · RTX 5090 32GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>32GB × 1 slot</td>
+        <td>878W</td>
+        <td>Slot only</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× PRO 5000 48GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>48GB × 1 slot</td>
+        <td>603W</td>
+        <td>Slot only. Pre-release</td>
+      </tr>
+      <tr>
+        <td>X Tower · 1× PRO 5000 72GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>72GB × 1 slot</td>
+        <td>603W</td>
+        <td>Slot only. Pre-release</td>
+      </tr>
+      <tr>
+        <td>X Tower · 2× PRO 5000 72GB</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>72GB × 2 slots</td>
+        <td>883W</td>
+        <td>Slot only. Sharding unverified</td>
+      </tr>
+      <tr>
+        <td>X Ultra · 96GB allocation</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>96GB unified allocation</td>
+        <td class="wait">Blank</td>
+        <td>Slot only. Pre-final</td>
+      </tr>
+      <tr>
+        <td>YOGA Mini</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>Test sheet. Not in the narrative</td>
+      </tr>
+      <tr>
+        <td>EDGE</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td class="wait">Blank</td>
+        <td>Test sheet. Not in the narrative</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">A slot-only system can still be used in section 04 to ask whether a model fits the memory. It cannot appear in the section 06 buyout. Without a sales price there is no economic sentence to tell.</p>
+  <div class="missing">[TO FILL] The two narratable systems still lack runtime, quantization, driver, and firmware, and where data enters and stays. Those cells stay empty. A plan is not delivered software.</div>
 </section>
 
 <section class="chapter" id="claim">
@@ -136,28 +237,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   <p>The proof instrument is the sizing model: the machine and model catalogs in <a href="https://github.com/joyzhou123123/ai-compute-advisor_V2">ai-compute-advisor_V2</a>, plus the cloud price catalog in this repository. The catalog answers a binary question. Does the weight floor land inside one GPU’s memory? If it does, section 06 applies. If it does not, that machine has no economic claim on that model.</p>
   <p>Two GPUs do not automatically pool their memory for one model. Sharding is not validated on these systems. A 2×16GB configuration is two 16GB concurrent slots. A 2×48GB configuration is two 48GB slots. The second slot raises how many sessions can run together. The size gate for a single model stays at one GPU.</p>
 
-  <h3>The two priced configurations in the proof</h3>
-  <p>Prices are the sales prices supplied for this revision, in RMB. Tax treatment and channel variance are still for finance to confirm. The bill of materials is written out so a GPU list price is never substituted for the system.</p>
-  <table>
-    <thead>
-      <tr><th>Sales price</th><th>System</th><th>Memory visible to one model</th><th>The band this system owns</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>¥35,999</td>
-        <td>ThinkCentre X Tower<br>Core Ultra 7 270K, 2×32GB memory, 1TB<br>2× GeForce RTX 5060 Ti 16GB</td>
-        <td>16GB × 2 slots</td>
-        <td>4-bit models whose weights sit inside about 16GB at short context. Gemma 4 26B is on that boundary.</td>
-      </tr>
-      <tr>
-        <td>¥131,999</td>
-        <td>ThinkCentre X Tower<br>Core Ultra 9 285K, 2×32GB memory, 1TB SSD + 2TB HDD<br>2× RTX PRO 5000 Blackwell 48GB</td>
-        <td>48GB × 2 slots</td>
-        <td>Models that miss a 16GB slot and land in a 48GB slot. Ornith 1.5, the official Inkling checkpoint, and the published LTX-2.5 minimum all point here.</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="caption">The price ratio is 131,999 / 35,999 = 3.67. Token volume bought by the hardware scales by the same 3.67. The larger system earns its price when the work actually needs the 48GB slot.</p>
+  <p>Section 02 admits two slots into the narrative, 16GB and 48GB, each with a second card for concurrency. The 32GB, 72GB, and 96GB slots exist in the catalog. Those machines have no sales price, so they get no economic sentence below. Where the bulk lines up, the fit is named and then stopped.</p>
 
   <h3>Four models added in this revision</h3>
   <p>Selector names follow the screenshot. Gemme4 (26B) is aligned to Gemma 4 26B A4B IT in the catalog. If the selector points at a different checkpoint, this row changes.</p>
@@ -204,8 +284,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   </table>
   <p class="caption">Green means the public spec can be planned into that slot. Red means the public spec already excludes it. Yellow means a boundary that belongs in a quote only after a run on the machine.</p>
 
-  <h3>Machines left out of the ledger</h3>
-  <p>YOGA Mini and EDGE, on the AI Fusion evaluation sheet, are test platforms. Their rows are not sales prices, fit results, or capacity evidence. Every other system on that sheet without a sales price stays at pending whole-system CAPEX. A GPU list price does not fill the gap.</p>
+  <p>The 32GB slot on the RTX 5090 covers Ornith 1.5 at about 19.7GB of 4-bit weights, and it meets the 32GB Inkling card recommendation and the published LTX-2.5 minimum. That system has no sales price, so the sentence stops at bulk and does not enter the buyout.</p>
 </section>
 
 <section class="chapter" id="comparison">
@@ -216,7 +295,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
 
 <section class="chapter" id="price">
   <h2><span>06</span>What the sales price buys</h2>
-  <p>The ledger opens only for work that fits in section 04. The comparison is a price tier, not a quality match: the local side is a 26B–35B open-weight model, and the cloud side is a hosted API from the catalog. The DeepSeek promotional rates expired on 16 August 2026 and are unused.</p>
+  <p>The ledger opens only for work that section 02 marks ready to narrate and that fits in section 04. Slot-only systems have no sales price, so they have no buyout here. The comparison is a price tier, not a quality match: the local side is a 26B–35B open-weight model, and the cloud side is a hosted API from the catalog. The DeepSeek promotional rates expired on 16 August 2026 and are unused.</p>
   <p>The blended rate assumes 80% input and 20% output, as a stand-in for long agent prompts. It is a planning mix, not a customer sample. The exchange rate is 7.20 RMB per US dollar, used only so a dollar list price and an RMB sales price share one division. Token volume moves inversely with the rate on the quote date. Power, maintenance, software, labor, and cache hits are outside the table. These figures are a hardware buyout, a floor under full cost: real cost is higher, and payback is later.</p>
   <p class="mono">tokens bought = sales price (RMB) / 7.20 / blended USD per million tokens × 1,000,000</p>
 
@@ -403,7 +482,7 @@ footer{margin-top:48px;border-top:3px solid var(--accent);padding-top:12px;font-
   </ul>
   <p><a href="#contents">Back to contents</a></p>
 </section>
-<footer>AI VALUE · Local compute argument V1.2 · 2026-12-15 · Review draft, not for distribution</footer>
+<footer>AI VALUE · Local compute argument V1.3 · 2026-12-15 · Review draft, not for distribution</footer>
 </main>
 </body>
 </html>
