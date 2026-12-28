@@ -104,12 +104,43 @@ function calculator(lang) {
   const document = { querySelector: () => ({}), addEventListener() {} };
   return new Function("document", "location", source + `
     const api = en ? mountEN() : mountCN();
-    const { options, video } = api;
-    return { ...api, c, s, quoted, customerRates, roleDefaults, monthlyCalls };
+    const { options, video, memory, match } = api;
+    return { ...api, c, s, quoted, customerRates, roleDefaults, monthlyCalls,
+      rankTargets(ids, j = null) {
+        rev = false;
+        dashPin = j;
+        return rankedTargets(ids);
+      },
+      allowHistorical(i) {
+        const row = options(i).find(x => x.referenceOnly);
+        confirmedRates.set(i, rateKey(row));
+      }
+    };
   `)(document, { protocol: "file:", search: "?lang=" + lang });
 }
 
 for (const lang of ["zh", "en"]) {
+  test(lang + " pinned systems show the largest fit and auto mode starts with minimum VRAM", () => {
+    const { rankTargets, all, s } = calculator(lang);
+    const ultra = devices.find(d => d.model === "ThinkCentre X Ultra" && d.mem === 160);
+    assert.equal(rankTargets(all)[0], 6);
+    assert.deepEqual(rankTargets(all, ultra.j).slice(0, 5), [7, 5, 22, 6, 15]);
+    assert.equal(new Set(rankTargets(all, ultra.j)).size, 22);
+    s.ctx = 256;
+    assert.equal(rankTargets(all, s.device)[0], 5);
+  });
+
+  test(lang + " historical Ornith prices only apply after opt-in", () => {
+    const { price, allowHistorical, customerRates } = calculator(lang);
+    assert.equal(price(22).cloud, null);
+    assert.equal(price(22).r.referenceOnly, true);
+    assert.equal(new URL(price(22).r.url).hostname, "models.dev");
+    allowHistorical(22);
+    assert.ok(price(22).cloud > 0);
+    customerRates.set(22, { custom: true, p: [1, 2], currency: "CNY" });
+    assert.equal(price(22).r.custom, true);
+  });
+
   test(lang + " daily estimates start with one person and scale by team size", () => {
     const { roleDefaults, monthlyCalls } = calculator(lang);
     for (let k = 0; k < 8; k++) {

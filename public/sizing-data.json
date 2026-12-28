@@ -416,11 +416,11 @@
       "last": "2026-12-28 11:34:18"
     },
     "orn": {
-      "title": "RouterPlus",
-      "url": "https://app.routerplus.com/models/ornith-ai%2Fornith-1.5-35b-a3b",
+      "title": "Models.dev · RunInfra",
+      "url": "https://models.dev/models/deepreinforce/ornith-1.5-35b-a3b/",
       "interval": 3600,
-      "checked": 1798428857.246882,
-      "error": true,
+      "checked": 1798450290.031401,
+      "error": false,
       "rows": [
         {
           "id": "orn",
@@ -431,17 +431,19 @@
             0.4,
             0.01
           ],
-          "url": "https://app.routerplus.com/models/ornith-ai%2Fornith-1.5-35b-a3b",
+          "url": "https://models.dev/models/deepreinforce/ornith-1.5-35b-a3b/",
           "wp": 22,
-          "candidate": true,
+          "code": "ornith-ai/Ornith-1.5-35B-A3B",
           "unit": "Token",
           "currency": "USD",
-          "tag": "RunInfra",
-          "code": "Ornith 1.5 35B A3B",
-          "note": "仅供预算参考，请向上游确认可用性和账单。"
+          "tag": "RunInfra · 2026-08-23",
+          "referenceOnly": true,
+          "candidate": true,
+          "cap": 262144,
+          "note": "第三方收录的历史价格，服务可用性和当前价格需向供应商确认。"
         }
       ],
-      "last": "2026-12-15 16:12:35"
+      "last": "2026-12-28 17:31:30"
     },
     "ltx": {
       "title": "LTX 官网",

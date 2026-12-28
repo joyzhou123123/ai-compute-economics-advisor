@@ -57,7 +57,6 @@ def router():
 def ref(key,url,pat,wp,name,brand,seller,candidate=False,unit='Token'):
  s=fetch(url);content=s if key=='fal' else plain(s)
  p=re.search(pat,content).groups()
- if key=='orn':p=[p[0],p[2],p[1]]
  date=re.search(r'verified (\w+ \d+, \d{4})|Data as of ([0-9-]+)',content)
  return [record(key,name,brand,p,url,wp=wp,candidate=candidate,unit=unit,currency='USD',tag=seller,code=name,note=('页面标注 '+(date[1] or date[2])+'。' if date else '')+('仅供预算参考，请向上游确认可用性和账单。' if unit=='Token' else '按指定规格的成片秒数计费，未计其他素材和生成失败的费用。'))]
 SOURCES={
@@ -67,7 +66,21 @@ def add(k,title,*args):
 add('q14','AI Model Directory','https://www.modeldirectory.dev/models/qwen2-5-14b-instruct',r'Together AI Qwen/Qwen2.5-14B-Instruct \$([\d.]+) \$([\d.]+)',1,'Qwen2.5-14B-Instruct','阿里云','Together AI')
 for k,slug,wp,label,brand,seller in [('d14','deepseek-r1-distill-qwen-14b',10,'DeepSeek-R1-Distill-Qwen-14B','DeepSeek','Nscale'),('d70','deepseek-r1-distill-llama-70b',11,'DeepSeek-R1-Distill-Llama-70B','DeepSeek','DeepInfra'),('q32','qwen2-5-32b',2,'Qwen2.5-32B','阿里云','Nebius')]:
  add(k,'LLM Cost · '+seller,'https://llmcost.app/models/'+slug,seller+r' Input / 1M \$([\d.]+) Output / 1M \$([\d.]+)',wp,label,brand,seller,wp==2)
-add('orn','RouterPlus','https://app.routerplus.com/models/ornith-ai%2Fornith-1.5-35b-a3b',r'RunInfra \$([\d.]+) \$([\d.]+) \$([\d.]+)',22,'Ornith 1.5 35B A3B','Ornith','RunInfra',True)
+ORNITH='ornith-ai/Ornith-1.5-35B-A3B'
+ORN_PAGE='https://models.dev/models/deepreinforce/ornith-1.5-35b-a3b/'
+def ornith():
+ # Reference only. A provider entry in the catalog does not prove live availability.
+ m=json.loads(fetch('https://models.dev/api.json'))['runinfra']['models'][ORNITH]
+ if m['id']!=ORNITH or m['canonical_model_id']!='deepreinforce/ornith-1.5-35b-a3b':raise ValueError('Ornith model mismatch')
+ cost=m['cost']
+ prices=[cost['input'],cost['output']]
+ if cost.get('cache_read') is not None:prices.append(cost['cache_read'])
+ if any(type(p) not in (float,int) for p in prices):raise ValueError('Invalid rate')
+ stamp=datetime.strptime(m['last_updated'],'%Y-%m-%d').date().isoformat()
+ return [record('orn','Ornith 1.5 35B A3B','Ornith',prices,ORN_PAGE,wp=22,code=ORNITH,
+   unit='Token',currency='USD',tag='RunInfra · '+stamp,referenceOnly=True,candidate=True,
+   cap=m['limit']['context'],note='第三方收录的历史价格，服务可用性和当前价格需向供应商确认。')]
+SOURCES['orn']=('Models.dev · RunInfra',ORN_PAGE,ornith,3600)
 add('ltx','LTX 官网','https://ltx.io/studio/platform/text-to-video-ai',r'Text-to-Video LTX-2.5 Pro.{1,120}?1280x720[^$]{0,100}\$([\d.]+) /sec',16,'LTX-2.5 Pro','Lightricks','文生视频 · 720p',True,'秒')
 add('fal','fal','https://fal.ai/models/minimax/h3/text-to-video',r'Video costs [^"]{0,150}?\$([\d.]+)\*\* per second at \*\*2K\*\*',21,'MiniMax H3','MiniMax','文生视频 · 2K',True,'秒')
 FX='https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/fx/ccpr.json'
@@ -80,6 +93,9 @@ def get_rate(old):
  return dict(date=stamp,value=value,checked=time.time(),last=now(),error=False)
 LOCK=threading.Lock()
 DB=json.loads(CACHE.read_text()) if CACHE.exists() else json.loads(SEED.read_text())
+# Discard cached records from a retired provider before the first sync.
+if DB['sources'].get('orn',{}).get('url')!=ORN_PAGE:
+ DB['sources']['orn']=json.loads(SEED.read_text())['sources']['orn']
 def sync(force=False):
  LOCK.acquire()
  try:

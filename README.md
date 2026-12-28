@@ -15,6 +15,8 @@
 
 Choose **API rates** to check the source or enter the customer's actual input, output and optional cached input rates. Confirm ambiguous model matches before using published prices. The rate applies to that model across systems. Printed reports include the rates. Reloading or starting a new estimate clears manually entered rates.
 
+With a system selected, the largest fitting model appears first. Models without a memory estimate remain available under **Cloud rates**. Historical rates require explicit opt-in for scenario estimates.
+
 Role estimates start with one active user, or one workflow for batch processing. Adjust the team size, task volume and token counts using customer data. The hosted tool uses a published snapshot. Run `python3 tools/sizing.py --en` locally to refresh prices and exchange rates directly. The default budget rate is 6.67 CNY per USD.
 
 </details>
@@ -51,9 +53,12 @@ Role estimates start with one active user, or one workflow for batch processing.
 
 每月节余小于或等于零时，无法收回正的设备投入。每个模型都与该模型的全云方案比较，各行节省额不能相加。
 
+自动推荐硬件时，按最低适配显存从低到高排列。选定一套硬件后，满足显存要求的模型优先，按参数量从大到小排列。缺少显存参数或需要视频实测的模型收在「未参与显存估算」中，仍可在「云价拆解」查看价格。
+
 ## 如何选用 API 价格
 
 - 官方公开价和型号匹配的第三方参考价可直接试算。点渠道名称查看来源。遇到「型号待确认」，请核对 API 型号后再采用。
+- Ornith 1.5 35B A3B 的 [Models.dev 历史参考价](https://models.dev/models/deepreinforce/ornith-1.5-35b-a3b/) 默认不参与经济性测算。选择「仅用历史价试算」可估算场景，报价时请使用客户实际价格。
 - 客户有协议价时，选择「客户 API 价」，按账单填写币种、每千或每百万 Token 的输入和输出单价。缓存输入价留空按普通输入价计费，填 `0` 表示缓存命中免费。
 - 客户价按模型独立保存，同一模型切换硬件时沿用。公开价格更新不会覆盖客户价。刷新或新建测算会清空客户价，打印明细会显示单价。
 
@@ -92,7 +97,7 @@ npm run dev
 ## 恢复已发布版本
 
 1. 打开 [Deploy GitHub Pages](https://github.com/joyzhou123123/ai-compute-economics-advisor/actions/workflows/deploy-pages.yml)，点 **Run workflow**，分支保持 `main`。
-2. 填写[历史版本号](https://github.com/joyzhou123123/ai-compute-economics-advisor/releases)，例如 `v0.2.0`。默认勾选「仅验证构建」，先检查该版本能否成功构建。
+2. 填写[历史版本号](https://github.com/joyzhou123123/ai-compute-economics-advisor/releases)，例如 `v0.3.0`。默认勾选「仅验证构建」，先检查该版本能否成功构建。
 3. 验证通过后，用同一版本号再运行一次，取消勾选「仅验证构建」。发布成功后访问原来的中英文链接，刷新页面核对结果。
 
 恢复会将整个 Pages 站点及公开价格快照切换到指定版本，保留 `main` 的提交历史。要切回新版，按同样步骤选择新版标签。下次推送到 `main` 时会自动发布该分支的最新内容。浏览器中临时输入的报价不在版本存档内。
