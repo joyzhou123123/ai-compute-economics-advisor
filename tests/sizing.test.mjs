@@ -105,7 +105,8 @@ function calculator(lang) {
   return new Function("document", "location", source + `
     const api = en ? mountEN() : mountCN();
     const { options, video, memory, match } = api;
-    return { ...api, c, s, quoted, customerRates, roleDefaults, monthlyCalls,
+    return { ...api, c, s, quoted, customerRates, roleDefaults, monthlyCalls, scenarios,
+      books, activeVendor, optYarn, configureEstimates,
       rankTargets(ids, j = null) {
         rev = false;
         dashPin = j;
@@ -124,7 +125,7 @@ for (const lang of ["zh", "en"]) {
     const { rankTargets, all, s } = calculator(lang);
     const ultra = devices.find(d => d.model === "ThinkCentre X Ultra" && d.mem === 160);
     assert.equal(rankTargets(all)[0], 6);
-    assert.deepEqual(rankTargets(all, ultra.j).slice(0, 5), [7, 5, 22, 6, 15]);
+    assert.deepEqual(rankTargets(all, ultra.j).slice(0, 5), [7, 11, 5, 22, 2]);
     assert.equal(new Set(rankTargets(all, ultra.j)).size, 22);
     s.ctx = 256;
     assert.equal(rankTargets(all, s.device)[0], 5);
@@ -142,14 +143,59 @@ for (const lang of ["zh", "en"]) {
   });
 
   test(lang + " daily estimates start with one person and scale by team size", () => {
-    const { roleDefaults, monthlyCalls } = calculator(lang);
+    const { roleDefaults, monthlyCalls, scenarios } = calculator(lang);
     for (let k = 0; k < 8; k++) {
       const w = roleDefaults(k);
       assert.equal(w.people, 1);
       assert.equal(monthlyCalls({ ...w, people: 3 }), monthlyCalls(w) * 3);
     }
     assert.equal(monthlyCalls(roleDefaults(1)), 300);
+    assert.match(scenarios()[6][0], lang === "zh" ? /重度使用/ : /Heavy usage/);
+    assert.doesNotMatch(scenarios()[6][0], /P75/);
+    assert.match(scenarios()[6][4], /P75/);
+    assert.equal(monthlyCalls(roleDefaults(6)), 7560);
+    assert.equal(monthlyCalls({ ...roleDefaults(6), days: 30 }), 11340);
     assert.equal(monthlyCalls({ ...roleDefaults(5), days: 30 }), 4890);
+  });
+
+  test(lang + " public estimates respect context, precision and runtime limits", () => {
+    const { memory, s, optYarn, configureEstimates } = calculator(lang);
+    Object.assign(s, { ctx: 128, con: 1, bits: 4, fusion: 0, util: 90 });
+    assert.deepEqual([2, 10, 11].map(i => memory(i).need), [55, 36, 86]);
+    for (const i of [1, 3, 4, 8, 9, 12, 13, 14, 18, 19, 20]) assert.ok(memory(i).reason);
+    optYarn.add(1);
+    optYarn.add(3);
+    configureEstimates();
+    assert.equal(memory(1).need, 36);
+    assert.ok(memory(3).reason);
+    s.bits = 16;
+    assert.equal(memory(3).need, 84);
+    s.ctx = 256;
+    for (const i of [1, 2, 3, 10, 11]) assert.ok(memory(i).reason);
+    Object.assign(s, { ctx: 128, bits: 4, fusion: 1 });
+    for (const i of [1, 2, 3, 10, 11]) assert.ok(memory(i).reason);
+  });
+
+  test(lang + " provider selection overrides one model and restores prior pricing", () => {
+    const { price, c, books, activeVendor, customerRates } = calculator(lang);
+    const scale = lang === "en" ? c.fx : 1;
+    Object.assign(c, { calls: 7560, input: 67892, output: 528, hits: 85.7 });
+    customerRates.set(5, { custom: true, currency: "CNY", p: [1.8, 10.8, null] });
+    assert.ok(Math.abs(price(5).cloud * scale - 966.98448) < 1e-6);
+    const other = price(6).cloud;
+    const base = { custom: true, currency: "CNY", p: [1, 4, null] };
+    customerRates.set(5, base);
+    const manual = price(5).cloud;
+    books.set(5, [{ ...base, id: 1, vendor: "A", p: [1, 4, 0] },
+      { ...base, id: 2, vendor: "B", p: [2, 8, 0] }]);
+    activeVendor.set(5, 1);
+    const a = price(5).cloud;
+    assert.ok(Math.abs(a * scale - 7560 * (67892 * 0.143 + 528 * 4) / 1e6) < 1e-6);
+    activeVendor.set(5, 2);
+    assert.equal(price(5).cloud, a * 2);
+    assert.equal(price(6).cloud, other);
+    activeVendor.delete(5);
+    assert.equal(price(5).cloud, manual);
   });
 
   test(lang + " customer rates follow the model, currency, cache and break-even formulas", () => {

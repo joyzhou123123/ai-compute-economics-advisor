@@ -15,6 +15,8 @@
 
 Choose **API rates** to check the source or enter the customer's actual input, output and optional cached input rates. Confirm ambiguous model matches before using published prices. The rate applies to that model across systems. Printed reports include the rates. Reloading or starting a new estimate clears manually entered rates.
 
+Use **New API rate** to compare multiple providers for a model. Enter the final contracted prices and select a plan to recalculate. **VRAM sources** lists the public estimates and the checkpoints that still need verification.
+
 With a system selected, the largest fitting model appears first. Models without a memory estimate remain available under **Cloud rates**. Historical rates require explicit opt-in for scenario estimates.
 
 Role estimates start with one active user, or one workflow for batch processing. Adjust the team size, task volume and token counts using customer data. The hosted tool uses a published snapshot. Run `python3 tools/sizing.py --en` locally to refresh prices and exchange rates directly. The default budget rate is 6.67 CNY per USD.
@@ -33,6 +35,8 @@ Role estimates start with one active user, or one workflow for batch processing.
 
 显存按上下文上限（128K 或 256K）、并发（1–4 路）和量化精度估算。多选时逐个判断模型能否单独运行。双卡合并显存需要部署方案支持分片，实际吞吐量需在目标设备上验证。
 
+点「显存依据」核对 14 个模型的来源。标准部署新增 3 个公开参数估算，另 2 个需确认版本与 YaRN 长上下文设置。估算采用 16 位 KV 缓存，不用于 AI Fusion 2.0。上线前请实测显存峰值、延迟和吞吐。
+
 ## 再算经济账
 
 1. 点「调整用量」，把示例值换成客户的月调用量、单次平均输入和输出 Token、本地处理占比及测算周期。月调用量按实际 API 请求次数统计，一次用户操作可能触发多次请求。
@@ -42,6 +46,8 @@ Role estimates start with one active user, or one workflow for batch processing.
 两个入口共用每套硬件的报价。切换机型会保留已填金额，刷新或新建测算会清空。月回本门槛等于整机售价除以周期月数再加月维护费。打印对比前请替换示例报价和用量。
 
 按岗位估算时，初次打开、切换岗位和恢复示例默认按 **1 人** 计算，批量文档按 1 条流程计算。人数与每人每日任务数可分别调整。岗位示例仅用于试算，建议用客户账单或日志校准。
+
+编程智能体使用 [CodeRouter 团队样本](https://www.coderouter.io/claude-code-pricing)的两档日请求量。典型使用取中位数 163 次，重度使用取第 75 百分位 378 次。[打开重度使用示例](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&demo=heavy)，点「月回本差额」下的金额查看费用明细和回本需要的请求数。
 
 **举个例子**，同一模型全部走云端每月花 2,000 元，改为本地处理 80%，整机售价 18,000 元，每月维护费 100 元。假设用量稳定，云费按转到本地的比例减少。
 
@@ -59,6 +65,7 @@ Role estimates start with one active user, or one workflow for batch processing.
 
 - 官方公开价和型号匹配的第三方参考价可直接试算。点渠道名称查看来源。遇到「型号待确认」，请核对 API 型号后再采用。
 - Ornith 1.5 35B A3B 的 [Models.dev 历史参考价](https://models.dev/models/deepreinforce/ornith-1.5-35b-a3b/) 默认不参与经济性测算。选择「仅用历史价试算」可估算场景，报价时请使用客户实际价格。
+- 多家供应商给同一模型报价时，点「新建 API 价」，选模型并填写供应商名称和折后单价。点「保存并应用」联动月费、回本期与打印明细。报价仅在当前页面有效。
 - 客户有协议价时，选择「客户 API 价」，按账单填写币种、每千或每百万 Token 的输入和输出单价。缓存输入价留空按普通输入价计费，填 `0` 表示缓存命中免费。
 - 客户价按模型独立保存，同一模型切换硬件时沿用。公开价格更新不会覆盖客户价。刷新或新建测算会清空客户价，打印明细会显示单价。
 

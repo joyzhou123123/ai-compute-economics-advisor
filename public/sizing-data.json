@@ -4,7 +4,7 @@
       "title": "阿里云百炼",
       "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "interval": 3600,
-      "checked": 1798428856.5146172,
+      "checked": 1798452000.1531446,
       "error": false,
       "rows": [
         {
@@ -89,13 +89,13 @@
           "note": "华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"
         }
       ],
-      "last": "2026-12-28 11:34:18"
+      "last": "2026-12-28 18:00:00"
     },
     "or": {
       "title": "OpenRouter",
       "url": "https://openrouter.ai/api/v1/models",
       "interval": 3600,
-      "checked": 1798428856.5146828,
+      "checked": 1798452001.0988314,
       "error": false,
       "rows": [
         {
@@ -158,9 +158,9 @@
           "name": "Gemma 4 26B A4B IT",
           "brand": "Google",
           "p": [
-            0.05625,
-            0.16875,
-            0.028125
+            0.075,
+            0.225,
+            0.0375
           ],
           "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
           "wp": 15,
@@ -305,7 +305,7 @@
           "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 zai-org/GLM-5.3-Flash"
         }
       ],
-      "last": "2026-12-28 11:34:17"
+      "last": "2026-12-28 18:00:01"
     },
     "q14": {
       "title": "AI Model Directory",
