@@ -13,7 +13,9 @@
 2. Select **Edit usage** and enter monthly API calls, average input and output tokens per call, the share handled locally and the comparison period.
 3. Enter the system price and monthly maintenance cost. Enter `0` if maintenance is free. Compare net savings and payback against running the same model entirely in the cloud.
 
-Select a unit price to check its source. The hosted tool uses a published snapshot. Run `python3 tools/sizing.py --en` locally to refresh prices and exchange rates directly. The default budget rate is 6.67 CNY per USD.
+Choose **API rates** to check the source or enter the customer's actual input, output and optional cached input rates. Confirm ambiguous model matches before using published prices. The rate applies to that model across systems. Printed reports include the rates. Reloading or starting a new estimate clears manually entered rates.
+
+Role estimates start with one active user, or one workflow for batch processing. Adjust the team size, task volume and token counts using customer data. The hosted tool uses a published snapshot. Run `python3 tools/sizing.py --en` locally to refresh prices and exchange rates directly. The default budget rate is 6.67 CNY per USD.
 
 </details>
 
@@ -21,8 +23,8 @@ Select a unit price to check its source. The hosted tool uses a published snapsh
 
 | 客户已经确定了什么 | 从哪里开始 | 重点看什么 |
 | --- | --- | --- |
-| 整机和 GPU | 硬件找模型 | 选好配置，查看满足显存要求的模型。每套配置只需填一次报价。 |
-| 要用的模型 | 模型找硬件 | 搜索目标模型，在设备行内填报价。点「已选对比」看成本差额，切到「多模型适配表」比较显存余量。 |
+| 整机和 GPU | 硬件找模型 | 选好配置，查看显存可容纳的最大模型。点列表中的模型名可联动三张卡片。每套配置只需填一次报价。 |
+| 要用的模型 | 模型找硬件 | 多选目标模型，按最低适配显存查看配置。在设备行内填报价，切换到「经济性」对比。 |
 | 需要一份配置清单 | GPU 配置表 | 在 12 个机型、37 条配置中搜索，导出全部或筛选结果。 |
 
 **建议最低配置**为 Intel U5/CU5 或 AMD Ryzen AI Max 300 Series。AI Fusion 1.0 至少需要 64 GB 系统内存，AI Fusion 2.0 至少需要 32 GB。
@@ -32,10 +34,12 @@ Select a unit price to check its source. The hosted tool uses a published snapsh
 ## 再算经济账
 
 1. 点「调整用量」，把示例值换成客户的月调用量、单次平均输入和输出 Token、本地处理占比及测算周期。月调用量按实际 API 请求次数统计，一次用户操作可能触发多次请求。
-2. 点击模型单价，确认计费渠道和价格来源。云费按实际用量估算，128K 或 256K 只表示上下文上限。
+2. 点「API 价格」选择公开报价或输入客户实际单价。云费按实际用量估算，128K 或 256K 只表示上下文上限。
 3. 填整机售价和月维护费，免维护费填 `0`。查看周期净节省和回本期，确认结果后可「打印客户版」。
 
-两个入口共用每套硬件的报价。切换机型会保留已填金额，刷新或新建测算会清空。月回本门槛等于整机售价除以周期月数再加月维护费。候选价不参与回本测算。打印对比前请替换示例报价和用量。
+两个入口共用每套硬件的报价。切换机型会保留已填金额，刷新或新建测算会清空。月回本门槛等于整机售价除以周期月数再加月维护费。打印对比前请替换示例报价和用量。
+
+按岗位估算时，初次打开、切换岗位和恢复示例默认按 **1 人** 计算，批量文档按 1 条流程计算。人数与每人每日任务数可分别调整。岗位示例仅用于试算，建议用客户账单或日志校准。
 
 **举个例子**，同一模型全部走云端每月花 2,000 元，改为本地处理 80%，整机售价 18,000 元，每月维护费 100 元。假设用量稳定，云费按转到本地的比例减少。
 
@@ -46,6 +50,12 @@ Select a unit price to check its source. The hosted tool uses a published snapsh
 | 36 个月净节省 | 1,500 × 36 − 18,000 | 36,000 元 |
 
 每月节余小于或等于零时，无法收回正的设备投入。每个模型都与该模型的全云方案比较，各行节省额不能相加。
+
+## 如何选用 API 价格
+
+- 官方公开价和型号匹配的第三方参考价可直接试算。点渠道名称查看来源。遇到「型号待确认」，请核对 API 型号后再采用。
+- 客户有协议价时，选择「客户 API 价」，按账单填写币种、每千或每百万 Token 的输入和输出单价。缓存输入价留空按普通输入价计费，填 `0` 表示缓存命中免费。
+- 客户价按模型独立保存，同一模型切换硬件时沿用。公开价格更新不会覆盖客户价。刷新或新建测算会清空客户价，打印明细会显示单价。
 
 ## 价格与汇率怎么更新
 
@@ -82,7 +92,7 @@ npm run dev
 ## 恢复已发布版本
 
 1. 打开 [Deploy GitHub Pages](https://github.com/joyzhou123123/ai-compute-economics-advisor/actions/workflows/deploy-pages.yml)，点 **Run workflow**，分支保持 `main`。
-2. 填写[历史版本号](https://github.com/joyzhou123123/ai-compute-economics-advisor/releases)，例如 `v0.1.0`。默认勾选「仅验证构建」，先检查该版本能否成功构建。
+2. 填写[历史版本号](https://github.com/joyzhou123123/ai-compute-economics-advisor/releases)，例如 `v0.2.0`。默认勾选「仅验证构建」，先检查该版本能否成功构建。
 3. 验证通过后，用同一版本号再运行一次，取消勾选「仅验证构建」。发布成功后访问原来的中英文链接，刷新页面核对结果。
 
 恢复会将整个 Pages 站点及公开价格快照切换到指定版本，保留 `main` 的提交历史。要切回新版，按同样步骤选择新版标签。下次推送到 `main` 时会自动发布该分支的最新内容。浏览器中临时输入的报价不在版本存档内。

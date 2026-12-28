@@ -97,3 +97,44 @@ test("both sizing directions support quotes and keep minimum specs out of detail
   assert.match(script, /function printCompare\(\)/);
   assert.match(script, /function tryQuotes\(redraw=true\)/);
 });
+
+// Exercise the actual bilingual calculator without mounting the DOM or syncing online.
+function calculator(lang) {
+  const source = html.split("<script>")[1].split("const params=new URLSearchParams(location.search)")[0];
+  const document = { querySelector: () => ({}), addEventListener() {} };
+  return new Function("document", "location", source + `
+    const api = en ? mountEN() : mountCN();
+    const { options, video } = api;
+    return { ...api, c, s, quoted, customerRates, roleDefaults, monthlyCalls };
+  `)(document, { protocol: "file:", search: "?lang=" + lang });
+}
+
+for (const lang of ["zh", "en"]) {
+  test(lang + " daily estimates start with one person and scale by team size", () => {
+    const { roleDefaults, monthlyCalls } = calculator(lang);
+    for (let k = 0; k < 8; k++) {
+      const w = roleDefaults(k);
+      assert.equal(w.people, 1);
+      assert.equal(monthlyCalls({ ...w, people: 3 }), monthlyCalls(w) * 3);
+    }
+    assert.equal(monthlyCalls(roleDefaults(1)), 300);
+    assert.equal(monthlyCalls({ ...roleDefaults(5), days: 30 }), 4890);
+  });
+
+  test(lang + " customer rates follow the model, currency, cache and break-even formulas", () => {
+    const { price, economy, c, s, quoted, customerRates } = calculator(lang);
+    const prior = price(5).cloud;
+    const rate = lang === "en" ? c.fx : 1;
+    customerRates.set(7, { custom: true, p: [2, 10, null], currency: "CNY" });
+    quoted[s.device] = [20000, 130].map(value => ({ value, unit: "CNY" }));
+    assert.equal(price(5).cloud, prior);
+    assert.ok(Math.abs(price(7).cloud * rate - 3500) < 1e-7);
+    const e = economy(7);
+    assert.ok(Math.abs(e.delta * rate - 76120) < 0.04);
+    assert.equal(Math.ceil(e.back * 10) / 10, 7.5);
+    c.hits = 100;
+    assert.ok(Math.abs(price(7).cloud * rate - 3500) < 1e-7);
+    customerRates.get(7).p[2] = 0;
+    assert.ok(Math.abs(price(7).cloud * rate - 1500) < 1e-7);
+  });
+}
