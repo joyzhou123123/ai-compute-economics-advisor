@@ -4,7 +4,7 @@
       "title": "阿里云百炼",
       "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "interval": 3600,
-      "checked": 1797322352.878873,
+      "checked": 1798428856.5146172,
       "error": false,
       "rows": [
         {
@@ -89,13 +89,13 @@
           "note": "华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"
         }
       ],
-      "last": "2026-12-15 16:12:34"
+      "last": "2026-12-28 11:34:18"
     },
     "or": {
       "title": "OpenRouter",
       "url": "https://openrouter.ai/api/v1/models",
       "interval": 3600,
-      "checked": 1797322352.8791611,
+      "checked": 1798428856.5146828,
       "error": false,
       "rows": [
         {
@@ -127,13 +127,13 @@
           ],
           "url": "https://openrouter.ai/qwen/qwen3.8-flash",
           "wp": 7,
-          "candidate": false,
+          "candidate": true,
           "currency": "USD",
           "code": "qwen/qwen3.8-flash",
           "cap": 1000000,
           "maxIn": null,
           "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.8-Flash-Next"
+          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。"
         },
         {
           "id": "orz-ai/glm-4.7-flash",
@@ -158,9 +158,9 @@
           "name": "Gemma 4 26B A4B IT",
           "brand": "Google",
           "p": [
-            0.09,
-            0.27,
-            0.045
+            0.05625,
+            0.16875,
+            0.028125
           ],
           "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
           "wp": 15,
@@ -177,9 +177,9 @@
           "name": "Inkling 2 Mini",
           "brand": "Thinking Machines",
           "p": [
-            0.075,
-            0.3,
-            0.015
+            0.02475,
+            0.099,
+            0.01176
           ],
           "url": "https://openrouter.ai/thinkingmachines/inkling-2-mini",
           "wp": 19,
@@ -190,25 +190,6 @@
           "maxIn": null,
           "tag": "聚合平台 · 美元",
           "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 thinkingmachines/Inkling-2-Mini"
-        },
-        {
-          "id": "orthinkingmachines/inkling-small",
-          "name": "Inkling Small",
-          "brand": "Thinking Machines",
-          "p": [
-            0.45,
-            1.2,
-            0.1
-          ],
-          "url": "https://openrouter.ai/thinkingmachines/inkling-small",
-          "wp": 20,
-          "candidate": true,
-          "currency": "USD",
-          "code": "thinkingmachines/inkling-small",
-          "cap": 524288,
-          "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 thinkingmachines/Inkling-Small"
         },
         {
           "id": "ordeepseek/deepseek-v4-flash",
@@ -234,9 +215,9 @@
           "name": "Hy4 Flash",
           "brand": "腾讯",
           "p": [
-            0.07,
-            0.281,
-            0.003
+            0.035,
+            0.1405,
+            0.0015
           ],
           "url": "https://openrouter.ai/tencent/hy4-flash",
           "wp": 18,
@@ -253,9 +234,9 @@
           "name": "Qwen3.8 27B",
           "brand": "阿里云",
           "p": [
-            0.035,
-            1.5,
-            0.0175
+            0.06,
+            1.96,
+            0.059
           ],
           "url": "https://openrouter.ai/qwen/qwen3.8-27b",
           "wp": 6,
@@ -309,9 +290,9 @@
           "name": "GLM-5.3 Flash",
           "brand": "智谱",
           "p": [
-            0.042,
-            0.184,
-            0.041
+            0.075,
+            0.25,
+            0.015
           ],
           "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
           "wp": 14,
@@ -324,13 +305,13 @@
           "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 zai-org/GLM-5.3-Flash"
         }
       ],
-      "last": "2026-12-15 16:12:39"
+      "last": "2026-12-28 11:34:17"
     },
     "q14": {
       "title": "AI Model Directory",
       "url": "https://www.modeldirectory.dev/models/qwen2-5-14b-instruct",
       "interval": 3600,
-      "checked": 1797322352.882642,
+      "checked": 1798428856.5157619,
       "error": false,
       "rows": [
         {
@@ -351,13 +332,13 @@
           "note": "仅供预算参考，请向上游确认可用性和账单。"
         }
       ],
-      "last": "2026-12-15 16:12:34"
+      "last": "2026-12-28 11:34:17"
     },
     "d14": {
       "title": "LLM Cost · Nscale",
       "url": "https://llmcost.app/models/deepseek-r1-distill-qwen-14b",
       "interval": 3600,
-      "checked": 1797322352.884958,
+      "checked": 1798428856.517148,
       "error": false,
       "rows": [
         {
@@ -378,13 +359,13 @@
           "note": "页面标注 Nov 4, 2026。仅供预算参考，请向上游确认可用性和账单。"
         }
       ],
-      "last": "2026-12-15 16:12:40"
+      "last": "2026-12-28 11:34:18"
     },
     "d70": {
       "title": "LLM Cost · DeepInfra",
       "url": "https://llmcost.app/models/deepseek-r1-distill-llama-70b",
       "interval": 3600,
-      "checked": 1797322352.885267,
+      "checked": 1798428856.519522,
       "error": false,
       "rows": [
         {
@@ -405,13 +386,13 @@
           "note": "页面标注 Nov 4, 2026。仅供预算参考，请向上游确认可用性和账单。"
         }
       ],
-      "last": "2026-12-15 16:12:48"
+      "last": "2026-12-28 11:34:20"
     },
     "q32": {
       "title": "LLM Cost · Nebius",
       "url": "https://llmcost.app/models/qwen2-5-32b",
       "interval": 3600,
-      "checked": 1797322353.2347698,
+      "checked": 1798428856.6157792,
       "error": false,
       "rows": [
         {
@@ -432,14 +413,14 @@
           "note": "页面标注 Apr 7, 2026。仅供预算参考，请向上游确认可用性和账单。"
         }
       ],
-      "last": "2026-12-15 16:12:35"
+      "last": "2026-12-28 11:34:18"
     },
     "orn": {
       "title": "RouterPlus",
       "url": "https://app.routerplus.com/models/ornith-ai%2Fornith-1.5-35b-a3b",
       "interval": 3600,
-      "checked": 1797322354.2441149,
-      "error": false,
+      "checked": 1798428857.246882,
+      "error": true,
       "rows": [
         {
           "id": "orn",
@@ -466,7 +447,7 @@
       "title": "LTX 官网",
       "url": "https://ltx.io/studio/platform/text-to-video-ai",
       "interval": 3600,
-      "checked": 1797322354.826985,
+      "checked": 1798428857.569835,
       "error": false,
       "rows": [
         {
@@ -486,13 +467,13 @@
           "note": "按指定规格的成片秒数计费，未计其他素材和生成失败的费用。"
         }
       ],
-      "last": "2026-12-15 16:12:37"
+      "last": "2026-12-28 11:34:18"
     },
     "fal": {
       "title": "fal",
       "url": "https://fal.ai/models/minimax/h3/text-to-video",
       "interval": 3600,
-      "checked": 1797322355.5742662,
+      "checked": 1798428857.653476,
       "error": false,
       "rows": [
         {
@@ -512,15 +493,15 @@
           "note": "按指定规格的成片秒数计费，未计其他素材和生成失败的费用。"
         }
       ],
-      "last": "2026-12-15 16:12:38"
+      "last": "2026-12-28 11:34:19"
     }
   },
   "events": [],
   "fx": {
-    "date": "2026-12-15 09:15",
-    "value": 6.7066,
-    "checked": 1797322853.667348,
-    "last": "2026-12-15 16:20:53",
+    "date": "2026-12-28 09:15",
+    "value": 6.7017,
+    "checked": 1798428856.6157382,
+    "last": "2026-12-28 11:34:16",
     "error": false
   }
 }

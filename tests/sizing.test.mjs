@@ -71,3 +71,29 @@ test("catalog exports filtered records and keeps concurrency separate from minim
   assert.doesNotMatch(baseline, /并发|Concurrent|concurrencyOptions/);
   assert.match(html, /<details><summary>.*Cost formulas/);
 });
+
+test("release identifies the package version and ships only the published pricing sources", async () => {
+  const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+  assert.ok(html.includes(`<small class="version">v${pkg.version}</small>`));
+  const embedded = JSON.parse(html.split("let db=")[1].split("\n")[0]);
+  assert.deepEqual(Object.keys(embedded.sources).sort(), Object.keys(snapshot.sources).sort());
+  assert.deepEqual(embedded.events, []);
+  assert.doesNotMatch(html, /lenovomm\.com|cloud-aigc-test|18339|\/Users\//i);
+});
+
+test("both sizing directions support quotes and keep minimum specs out of details", () => {
+  const script = html.split("<script>")[1].split("</script>")[0];
+  assert.doesNotThrow(() => new Function(script));
+  const detailViews = script.split("function proof(i,j=s.device){").slice(1);
+  assert.equal(detailViews.length, 2);
+  for (const view of detailViews) {
+    const body = view.split("\n}")[0];
+    assert.ok(body.includes("breakdown(i)"));
+    assert.ok(body.includes("economy(i,d)"));
+    assert.ok(!body.includes("baseline()"));
+  }
+  assert.equal(script.split("const quote=`<label>").length - 1, 2);
+  assert.match(script, /function quoteTable\(\)/);
+  assert.match(script, /function printCompare\(\)/);
+  assert.match(script, /function tryQuotes\(redraw=true\)/);
+});

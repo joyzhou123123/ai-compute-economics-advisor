@@ -4,6 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "恢复已发布的版本，例如 v0.1.0。留空发布当前 main"
+        required: false
+        type: string
+      dry_run:
+        description: "仅验证构建，不替换线上网站"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -20,6 +29,22 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select a published version from main
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          if [[ -n "$VERSION" ]]; then
+            [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            git merge-base --is-ancestor "refs/tags/$VERSION" HEAD
+            git switch --detach "refs/tags/$VERSION"
+          fi
+          git log -1 --format='Building %H %s' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -30,11 +55,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check sizing data and release version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          current="v$(node -p 'require("./package.json").version')"
+          test -z "$VERSION" || test "$VERSION" = "$current"
+          echo "AI Sizing Tool $current" >> "$GITHUB_STEP_SUMMARY"
+          node --test tests/sizing.test.mjs
+
       - name: Build static site
         run: npm run build:pages
 
       - name: Prepare Pages artifact
         run: |
+          cmp public/ai-sizing-tool.html dist/client/ai-sizing-tool.html
+          cmp public/sizing-data.json dist/client/sizing-data.json
           mv dist/client/ai-compute-economics-advisor/_next dist/client/_next
           rmdir dist/client/ai-compute-economics-advisor
           touch dist/client/.nojekyll
@@ -45,6 +81,7 @@ jobs:
           path: dist/client
 
   deploy:
+    if: ${{ github.event_name == 'push' || !inputs.dry_run }}
     environment:
       name: github-pages
       url: \${{ steps.deployment.outputs.page_url }}

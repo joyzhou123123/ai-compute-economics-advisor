@@ -1,6 +1,8 @@
 # AI Sizing Tool
 
-[中文版 · 人民币](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh) · [English · USD](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=en) · [打开多模型对比示例](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&view=models&models=5,6,7)
+[中文版 · 人民币](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh) · [English · USD](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=en) · [三机报价示例](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&demo=1) · [打开多模型对比示例](https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh&view=models&models=5,6,7)
+
+[版本记录](https://github.com/joyzhou123123/ai-compute-economics-advisor/releases) · [恢复已发布版本](#恢复已发布版本)
 
 客户已有设备，能跑哪些模型？如果把一部分云端调用转到本地，多久能收回设备投入？用客户的实际用量和整机报价，在同一张表里对比显存需求、云端费用和回本期。
 
@@ -20,7 +22,7 @@ Select a unit price to check its source. The hosted tool uses a published snapsh
 | 客户已经确定了什么 | 从哪里开始 | 重点看什么 |
 | --- | --- | --- |
 | 整机和 GPU | 硬件找模型 | 选好配置，查看满足显存要求的模型。每套配置只需填一次报价。 |
-| 要用的模型 | 模型找硬件 | 勾选一个或多个模型，比较每款设备的显存余量。默认按机型系列排列，也可选「匹配优先」。 |
+| 要用的模型 | 模型找硬件 | 搜索目标模型，在设备行内填报价。点「已选对比」看成本差额，切到「多模型适配表」比较显存余量。 |
 | 需要一份配置清单 | GPU 配置表 | 在 12 个机型、37 条配置中搜索，导出全部或筛选结果。 |
 
 **建议最低配置**为 Intel U5/CU5 或 AMD Ryzen AI Max 300 Series。AI Fusion 1.0 至少需要 64 GB 系统内存，AI Fusion 2.0 至少需要 32 GB。
@@ -32,6 +34,8 @@ Select a unit price to check its source. The hosted tool uses a published snapsh
 1. 点「调整用量」，把示例值换成客户的月调用量、单次平均输入和输出 Token、本地处理占比及测算周期。月调用量按实际 API 请求次数统计，一次用户操作可能触发多次请求。
 2. 点击模型单价，确认计费渠道和价格来源。云费按实际用量估算，128K 或 256K 只表示上下文上限。
 3. 填整机售价和月维护费，免维护费填 `0`。查看周期净节省和回本期，确认结果后可「打印客户版」。
+
+两个入口共用每套硬件的报价。切换机型会保留已填金额，刷新或新建测算会清空。月回本门槛等于整机售价除以周期月数再加月维护费。候选价不参与回本测算。打印对比前请替换示例报价和用量。
 
 **举个例子**，同一模型全部走云端每月花 2,000 元，改为本地处理 80%，整机售价 18,000 元，每月维护费 100 元。假设用量稳定，云费按转到本地的比例减少。
 
@@ -74,5 +78,23 @@ npm run dev
 - `python3 tools/sizing.py --init` 更新 AI Sizing Tool 的公开价格和汇率快照。检查各渠道的更新状态及文件差异，再提交 `public/sizing-data.json`。推送到 `main` 后，[部署流程](.github/workflows/deploy-pages.yml)会自动发布。
 
 </details>
+
+## 恢复已发布版本
+
+1. 打开 [Deploy GitHub Pages](https://github.com/joyzhou123123/ai-compute-economics-advisor/actions/workflows/deploy-pages.yml)，点 **Run workflow**，分支保持 `main`。
+2. 填写[历史版本号](https://github.com/joyzhou123123/ai-compute-economics-advisor/releases)，例如 `v0.1.0`。默认勾选「仅验证构建」，先检查该版本能否成功构建。
+3. 验证通过后，用同一版本号再运行一次，取消勾选「仅验证构建」。发布成功后访问原来的中英文链接，刷新页面核对结果。
+
+恢复会将整个 Pages 站点及公开价格快照切换到指定版本，保留 `main` 的提交历史。要切回新版，按同样步骤选择新版标签。下次推送到 `main` 时会自动发布该分支的最新内容。浏览器中临时输入的报价不在版本存档内。
+
+### 发布新版本
+
+每次发布先同步更新 `package.json`、`package-lock.json` 和工具页标题旁的版本号，运行 `npm test` 与 `npm run build:pages` 并提交。执行以下命令让版本标签和代码一同推送，再到 GitHub Releases 填写更新说明。已发布的标签始终指向原提交。
+
+```bash
+version="v$(node -p 'require("./package.json").version')"
+git tag -a "$version" -m "AI Sizing Tool $version" &&
+git push --atomic origin HEAD:main "refs/tags/$version"
+```
 
 本仓库尚未指定开源许可证。
