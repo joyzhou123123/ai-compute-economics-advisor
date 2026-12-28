@@ -22,7 +22,7 @@ test("sizing preserves GPU variants without status suffixes", () => {
 test("sizing includes the system requirements and public prices only", () => {
   assert.match(html, /concurrencyOptions=\[1,2,3,4\]/);
   const baseline = html.split("function baseline(){")[1].split("</div>")[0];
-  for (const v of ["Intel U5/CU5", "AMD Ryzen AI Max 300 Series", "64 GB", "32 GB"]) assert.ok(baseline.includes(v));
+  for (const v of ["Intel U5/CU5", "AMD Ryzen AI Max 300 Series", "AI Fusion 2.0", "32 GB"]) assert.ok(baseline.includes(v));
   assert.ok(snapshot.fx.value > 0);
   assert.deepEqual(snapshot.events, []);
   assert.deepEqual(Object.keys(snapshot.sources).sort(),
@@ -92,21 +92,21 @@ test("both sizing directions support quotes and keep minimum specs out of detail
     assert.ok(body.includes("economy(i,d)"));
     assert.ok(!body.includes("baseline()"));
   }
-  assert.equal(script.split("const quote=`<label>").length - 1, 2);
+  assert.equal(script.split('for="hq${k}"').length - 1, 2);
   assert.match(script, /function quoteTable\(\)/);
   assert.match(script, /function printCompare\(\)/);
   assert.match(script, /function tryQuotes\(redraw=true\)/);
 });
 
 // Exercise the actual bilingual calculator without mounting the DOM or syncing online.
-function calculator(lang) {
-  const source = html.split("<script>")[1].split("const params=new URLSearchParams(location.search)")[0];
+function calculator(lang, extra = "") {
+  const source = html.split("<script>")[1].split("\nmount();sync()")[0];
   const document = { querySelector: () => ({}), addEventListener() {} };
   return new Function("document", "location", source + `
     const api = en ? mountEN() : mountCN();
-    const { options, video, memory, match } = api;
+    const { options, video, memory, match, price, evaluateQuote, all } = api;
     return { ...api, c, s, quoted, customerRates, roleDefaults, monthlyCalls, scenarios,
-      books, activeVendor, optYarn, configureEstimates,
+      books, activeVendor, fastRow, fastRows, frequency, levelSource,
       rankTargets(ids, j = null) {
         rev = false;
         dashPin = j;
@@ -117,15 +117,15 @@ function calculator(lang) {
         confirmedRates.set(i, rateKey(row));
       }
     };
-  `)(document, { protocol: "file:", search: "?lang=" + lang });
+  `)(document, { protocol: "file:", search: "?lang=" + lang + extra });
 }
 
 for (const lang of ["zh", "en"]) {
-  test(lang + " pinned systems show the largest fit and auto mode starts with minimum VRAM", () => {
+  test(lang + " full sizing ranks profiled models by minimum VRAM or largest fit on a pinned system", () => {
     const { rankTargets, all, s } = calculator(lang);
     const ultra = devices.find(d => d.model === "ThinkCentre X Ultra" && d.mem === 160);
-    assert.equal(rankTargets(all)[0], 6);
-    assert.deepEqual(rankTargets(all, ultra.j).slice(0, 5), [7, 11, 5, 22, 2]);
+    assert.deepEqual(rankTargets(all).slice(0, 3), [15, 5, 22]);
+    assert.deepEqual(rankTargets(all, ultra.j).slice(0, 3), [5, 22, 15]);
     assert.equal(new Set(rankTargets(all, ultra.j)).size, 22);
     s.ctx = 256;
     assert.equal(rankTargets(all, s.device)[0], 5);
@@ -143,7 +143,7 @@ for (const lang of ["zh", "en"]) {
   });
 
   test(lang + " daily estimates start with one person and scale by team size", () => {
-    const { roleDefaults, monthlyCalls, scenarios } = calculator(lang);
+    const { roleDefaults, monthlyCalls, scenarios, frequency, levelSource } = calculator(lang);
     for (let k = 0; k < 8; k++) {
       const w = roleDefaults(k);
       assert.equal(w.people, 1);
@@ -153,27 +153,66 @@ for (const lang of ["zh", "en"]) {
     assert.match(scenarios()[6][0], lang === "zh" ? /重度使用/ : /Heavy usage/);
     assert.doesNotMatch(scenarios()[6][0], /P75/);
     assert.match(scenarios()[6][4], /P75/);
+    const coding = roleDefaults(5);
+    assert.deepEqual([0, 1, 2].map(level =>
+      monthlyCalls({ ...coding, units: frequency(5, level) })), [1630, 3260, 7560]);
+    assert.match(levelSource(5, 0), /假设|Assumed/);
+    assert.match(levelSource(5, 2), /P75/);
     assert.equal(monthlyCalls(roleDefaults(6)), 7560);
     assert.equal(monthlyCalls({ ...roleDefaults(6), days: 30 }), 11340);
     assert.equal(monthlyCalls({ ...roleDefaults(5), days: 30 }), 4890);
   });
 
-  test(lang + " public estimates respect context, precision and runtime limits", () => {
-    const { memory, s, optYarn, configureEstimates } = calculator(lang);
-    Object.assign(s, { ctx: 128, con: 1, bits: 4, fusion: 0, util: 90 });
-    assert.deepEqual([2, 10, 11].map(i => memory(i).need), [55, 36, 86]);
-    for (const i of [1, 3, 4, 8, 9, 12, 13, 14, 18, 19, 20]) assert.ok(memory(i).reason);
-    optYarn.add(1);
-    optYarn.add(3);
-    configureEstimates();
-    assert.equal(memory(1).need, 36);
-    assert.ok(memory(3).reason);
-    s.bits = 16;
-    assert.equal(memory(3).need, 84);
+  test(lang + " quick sizing ranks all models independently of price and selected models", () => {
+    const { memory, fastRows, fastRow, s, ready } = calculator(lang);
+    assert.deepEqual([s.fusion, s.util, s.ctx, s.bits, s.con], [1, 95, 128, 4, 1]);
+    assert.deepEqual(ready, [5, 15, 22]);
+    const rows = fastRows();
+    assert.equal(new Set(rows.map(r => r.i)).size, 22);
+    assert.deepEqual(rows.filter(r => r.fit).map(r => r.i), [7, 11, 5, 22, 2, 6, 15, 10]);
+    assert.deepEqual(rows.slice(0, 3).map(r => r.m.need), [71, 62, 25]);
+    assert.equal(rows[0].inferred, true);
+    assert.equal(rows[2].inferred, false);
+    assert.ok(memory(7).reason);
+    assert.equal(memory(5).need, 25);
+    for (const i of [1, 3, 4, 8, 9, 12, 13, 14, 18, 19, 20]) {
+      assert.equal(fastRow(i).valid, false);
+      assert.ok(fastRow(i).e.block);
+    }
     s.ctx = 256;
-    for (const i of [1, 2, 3, 10, 11]) assert.ok(memory(i).reason);
-    Object.assign(s, { ctx: 128, bits: 4, fusion: 1 });
-    for (const i of [1, 2, 3, 10, 11]) assert.ok(memory(i).reason);
+    assert.equal(fastRow(5).m.need, 37);
+    for (const i of [2, 10, 11]) assert.equal(fastRow(i).valid, false);
+    Object.assign(s, { ctx: 128, bits: 8 });
+    assert.equal(fastRows()[0].i, 5);
+    Object.assign(s, { bits: 4, con: 4 });
+    assert.equal(fastRow(7).fit, false);
+    assert.equal(fastRows()[0].i, 5);
+  });
+
+  test(lang + " shared sample includes remaining cloud fees and shows payback beyond the term", () => {
+    assert.equal(calculator(lang).fastRow(7).e.delta, undefined);
+    const { fastRow, c, pay } = calculator(lang, "&sample=1");
+    const rate = lang === "en" ? 6.67 : 1;
+    const near = (value, cny) => assert.ok(Math.abs(value * rate - cny) < 1e-6);
+    assert.equal(c.calls, 11340);
+    const { q, e } = fastRow(7);
+    near(q.cloud, 632.082528);
+    near(e.cloud, 22754.971008);
+    near(e.remaining, 4550.9942016);
+    near(e.total, 59230.9942016);
+    assert.equal(e.delta, lang === "en" ? -5468.67 : -36476.02);
+    assert.match(pay(e), /133[.]1/);
+    assert.equal(e.threshold, 34063);
+    c.local = 100;
+    const local = fastRow(7).e;
+    assert.equal(local.remaining, 0);
+    near(local.total, 54680);
+    assert.match(pay(local), /99[.]6/);
+    assert.equal(local.threshold, 27250);
+    c.local = 0;
+    const cloud = fastRow(7).e;
+    assert.equal(cloud.back, Infinity);
+    assert.equal(cloud.remaining, cloud.cloud);
   });
 
   test(lang + " provider selection overrides one model and restores prior pricing", () => {
@@ -199,14 +238,15 @@ for (const lang of ["zh", "en"]) {
   });
 
   test(lang + " customer rates follow the model, currency, cache and break-even formulas", () => {
-    const { price, economy, c, s, quoted, customerRates } = calculator(lang);
+    const { price, fastRow, economy, c, s, quoted, customerRates } = calculator(lang);
     const prior = price(5).cloud;
     const rate = lang === "en" ? c.fx : 1;
     customerRates.set(7, { custom: true, p: [2, 10, null], currency: "CNY" });
     quoted[s.device] = [20000, 130].map(value => ({ value, unit: "CNY" }));
     assert.equal(price(5).cloud, prior);
     assert.ok(Math.abs(price(7).cloud * rate - 3500) < 1e-7);
-    const e = economy(7);
+    assert.ok(economy(7).block);
+    const e = fastRow(7).e;
     assert.ok(Math.abs(e.delta * rate - 76120) < 0.04);
     assert.equal(Math.ceil(e.back * 10) / 10, 7.5);
     c.hits = 100;
