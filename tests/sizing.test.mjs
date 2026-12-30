@@ -20,13 +20,13 @@ test("sizing preserves GPU variants without status suffixes", () => {
 });
 
 test("sizing includes the system requirements and public prices only", () => {
-  assert.match(html, /concurrencyOptions=\[1,2,3,4\]/);
+  assert.match(html, /concurrencyOptions=Array\.from\(\{length:128\},\(_,i\)=>i\+1\)/);
   const baseline = html.split("function baseline(){")[1].split("</div>")[0];
   for (const v of ["Intel U5/CU5", "AMD Ryzen AI Max 300 Series", "AI Fusion 2.0", "32 GB"]) assert.ok(baseline.includes(v));
   assert.ok(snapshot.fx.value > 0);
   assert.deepEqual(snapshot.events, []);
   assert.deepEqual(Object.keys(snapshot.sources).sort(),
-    ["ali", "d14", "d70", "fal", "ltx", "or", "orn", "q14", "q32"]);
+    ["ali", "deepseek", "glm", "google", "hy", "ltx", "minimax", "or", "tinker"]);
 });
 
 test("family grouping keeps configuration IDs stable and UI indices aligned", () => {
@@ -82,7 +82,7 @@ test("release identifies the package version and ships only the published pricin
 });
 
 test("both sizing directions support quotes and keep minimum specs out of details", () => {
-  const script = html.split("<script>")[1].split("</script>")[0];
+  const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
   assert.doesNotThrow(() => new Function(script));
   const detailViews = script.split("function proof(i,j=s.device){").slice(1);
   assert.equal(detailViews.length, 2);
@@ -95,26 +95,26 @@ test("both sizing directions support quotes and keep minimum specs out of detail
   assert.equal(script.split('for="hq${k}"').length - 1, 2);
   assert.match(script, /function quoteTable\(\)/);
   assert.match(script, /function printCompare\(\)/);
-  assert.match(script, /function tryQuotes\(redraw=true\)/);
+  assert.match(script, /function quickQuote\(el,k\)/);
 });
 
 // Exercise the actual bilingual calculator without mounting the DOM or syncing online.
 function calculator(lang, extra = "") {
-  const source = html.split("<script>")[1].split("\nmount();sync()")[0];
+  const source = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("\nmount();sync()"));
   const document = { querySelector: () => ({}), addEventListener() {} };
   return new Function("document", "location", source + `
     const api = en ? mountEN() : mountCN();
     const { options, video, memory, match, price, evaluateQuote, all } = api;
-    return { ...api, c, s, quoted, customerRates, roleDefaults, monthlyCalls, scenarios,
-      books, activeVendor, fastRow, fastRows, frequency, levelSource,
+    return { ...api, c, s, quoted, customerRates, scenarios37, plan37, setup38, contextSteps,
+      books, activeVendor, fastRow, fastRows, speed42, compareCosts, goal45, demand45,
       rankTargets(ids, j = null) {
         rev = false;
         dashPin = j;
         return rankedTargets(ids);
       },
-      allowHistorical(i) {
-        const row = options(i).find(x => x.referenceOnly);
-        confirmedRates.set(i, rateKey(row));
+      invoice(value) {
+        fast = false;
+        actualBill = {value, unit: "CNY"};
       }
     };
   `)(document, { protocol: "file:", search: "?lang=" + lang + extra });
@@ -122,97 +122,77 @@ function calculator(lang, extra = "") {
 
 for (const lang of ["zh", "en"]) {
   test(lang + " full sizing ranks profiled models by minimum VRAM or largest fit on a pinned system", () => {
-    const { rankTargets, all, s } = calculator(lang);
+    const { rankTargets, all, s, match } = calculator(lang);
     const ultra = devices.find(d => d.model === "ThinkCentre X Ultra" && d.mem === 160);
-    assert.deepEqual(rankTargets(all).slice(0, 3), [15, 5, 22]);
-    assert.deepEqual(rankTargets(all, ultra.j).slice(0, 3), [5, 22, 15]);
-    assert.equal(new Set(rankTargets(all, ultra.j)).size, 22);
+    assert.deepEqual(rankTargets(all).slice(0, 3), [15, 6, 5]);
+    assert.deepEqual(rankTargets(all, ultra.j).slice(0, 3), [7, 11, 23]);
+    assert.equal(new Set(rankTargets(all, ultra.j)).size, 24);
     s.ctx = 256;
-    assert.equal(rankTargets(all, s.device)[0], 5);
+    assert.equal(new Set(rankTargets(all, s.device)).size, 24);
+    const ranked = rankTargets(all, s.device);
+    const fits = all.filter(i => !match(i, devices[s.device]).reason);
+    assert.ok(fits.length > 0 && fits.length < all.length);
+    assert.deepEqual(new Set(ranked.slice(0, fits.length)), new Set(fits));
   });
 
-  test(lang + " historical Ornith prices only apply after opt-in", () => {
-    const { price, allowHistorical, customerRates } = calculator(lang);
-    assert.equal(price(22).cloud, null);
-    assert.equal(price(22).r.referenceOnly, true);
-    assert.equal(new URL(price(22).r.url).hostname, "models.dev");
-    allowHistorical(22);
-    assert.ok(price(22).cloud > 0);
+  test(lang + " no unverified historical or ambiguous rate is charged by default", () => {
+    const { price, customerRates } = calculator(lang);
+    assert.equal(price(22).cloud, undefined);
+    assert.ok(price(22).reason);
     customerRates.set(22, { custom: true, p: [1, 2], currency: "CNY" });
     assert.equal(price(22).r.custom, true);
+    assert.ok(price(22).cloud > 0);
+    assert.ok(price(12).reason);
   });
 
-  test(lang + " daily estimates start with one person and scale by team size", () => {
-    const { roleDefaults, monthlyCalls, scenarios, frequency, levelSource } = calculator(lang);
-    for (let k = 0; k < 8; k++) {
-      const w = roleDefaults(k);
-      assert.equal(w.people, 1);
-      assert.equal(monthlyCalls({ ...w, people: 3 }), monthlyCalls(w) * 3);
+  test(lang + " each 8-hour workload scales to 30 days once and leaves overrides intact", () => {
+    const { scenarios37, plan37, s } = calculator(lang);
+    assert.equal(scenarios37.length, 27);
+    for (const scenario of scenarios37) {
+      const plan = (scale, actual = null) => plan37(devices[s.device], scenario, { scale, actual });
+      const daily = scenario.period === "day" ? scenario.base : 3 * scenario.base;
+      assert.equal(plan(1).calls, 30 * daily);
+      assert.equal(plan(3).calls, plan(1).calls * 3);
+      assert.equal(plan(3, 200).calls, 200);
+      assert.equal(plan(0).valid, false);
     }
-    assert.equal(monthlyCalls(roleDefaults(1)), 300);
-    assert.match(scenarios()[6][0], lang === "zh" ? /重度使用/ : /Heavy usage/);
-    assert.doesNotMatch(scenarios()[6][0], /P75/);
-    assert.match(scenarios()[6][4], /P75/);
-    const coding = roleDefaults(5);
-    assert.deepEqual([0, 1, 2].map(level =>
-      monthlyCalls({ ...coding, units: frequency(5, level) })), [1630, 3260, 7560]);
-    assert.match(levelSource(5, 0), /假设|Assumed/);
-    assert.match(levelSource(5, 2), /P75/);
-    assert.equal(monthlyCalls(roleDefaults(6)), 7560);
-    assert.equal(monthlyCalls({ ...roleDefaults(6), days: 30 }), 11340);
-    assert.equal(monthlyCalls({ ...roleDefaults(5), days: 30 }), 4890);
   });
 
-  test(lang + " quick sizing ranks all models independently of price and selected models", () => {
-    const { memory, fastRows, fastRow, s, ready } = calculator(lang);
-    assert.deepEqual([s.fusion, s.util, s.ctx, s.bits, s.con], [1, 95, 128, 4, 1]);
-    assert.deepEqual(ready, [5, 15, 22]);
+  test(lang + " quick model selection checks model window and available GPU memory", () => {
+    const { fastRows, fastRow, contextSteps, s, scenarios37, setup38, plan37 } = calculator(lang);
+    assert.deepEqual(contextSteps, [128, 256, 512, 1024]);
+    assert.equal(new Set(fastRows().map(row => row.i)).size, 24);
+    const scenario = scenarios37.find(x => x.key === "code1024wp90");
+    setup38(plan37(devices[s.device], scenario));
     const rows = fastRows();
-    assert.equal(new Set(rows.map(r => r.i)).size, 22);
-    assert.deepEqual(rows.filter(r => r.fit).map(r => r.i), [7, 11, 5, 22, 2, 6, 15, 10]);
-    assert.deepEqual(rows.slice(0, 3).map(r => r.m.need), [71, 62, 25]);
-    assert.equal(rows[0].inferred, true);
-    assert.equal(rows[2].inferred, false);
-    assert.ok(memory(7).reason);
-    assert.equal(memory(5).need, 25);
-    for (const i of [1, 3, 4, 8, 9, 12, 13, 14, 18, 19, 20]) {
-      assert.equal(fastRow(i).valid, false);
-      assert.ok(fastRow(i).e.block);
-    }
-    s.ctx = 256;
-    assert.equal(fastRow(5).m.need, 37);
-    for (const i of [2, 10, 11]) assert.equal(fastRow(i).valid, false);
-    Object.assign(s, { ctx: 128, bits: 8 });
-    assert.equal(fastRows()[0].i, 5);
-    Object.assign(s, { bits: 4, con: 4 });
-    assert.equal(fastRow(7).fit, false);
-    assert.equal(fastRows()[0].i, 5);
+    assert.deepEqual(rows.filter(row => row.fit).map(row => row.i), [23]);
+    assert.equal(fastRow(23).m.need, 45);
+    assert.equal(fastRow(23).ctx, 1024);
+    assert.equal(fastRow(5).fit, false);
+    assert.equal(fastRow(24).fit, false);
+    assert.ok(fastRow(24).q.cloud > 0);
   });
 
-  test(lang + " shared sample includes remaining cloud fees and shows payback beyond the term", () => {
-    assert.equal(calculator(lang).fastRow(7).e.delta, undefined);
-    const { fastRow, c, pay } = calculator(lang, "&sample=1");
-    const rate = lang === "en" ? 6.67 : 1;
-    const near = (value, cny) => assert.ok(Math.abs(value * rate - cny) < 1e-6);
-    assert.equal(c.calls, 11340);
-    const { q, e } = fastRow(7);
-    near(q.cloud, 632.082528);
-    near(e.cloud, 22754.971008);
-    near(e.remaining, 4550.9942016);
-    near(e.total, 59230.9942016);
-    assert.equal(e.delta, lang === "en" ? -5468.67 : -36476.02);
-    assert.match(pay(e), /133[.]1/);
-    assert.equal(e.threshold, 34063);
-    c.local = 100;
-    const local = fastRow(7).e;
-    assert.equal(local.remaining, 0);
-    near(local.total, 54680);
-    assert.match(pay(local), /99[.]6/);
-    assert.equal(local.threshold, 27250);
-    c.local = 0;
-    const cloud = fastRow(7).e;
-    assert.equal(cloud.back, Infinity);
-    assert.equal(cloud.remaining, cloud.cloud);
+  test(lang + " cloud overflow, duration, and actual monthly bill follow local throughput", () => {
+    const { c, s, setup38, plan37, scenarios37, quoted, fastRow, compareCosts, price, invoice, speed42 } = calculator(lang);
+    const d = devices[s.device];
+    setup38(plan37(d, scenarios37.find(x => x.key === "code1024wp90")));
+    assert.equal(fastRow(23).e.delta, undefined);
+    const fx = lang === "en" ? c.fx : 1;
+    quoted[d.j] = [36000, 100].map(value => ({value, unit: "CNY"}));
+    const before = fastRow(23).e;
+    assert.equal(before.local, 15227);
+    assert.ok(before.back > c.months);
+    assert.ok(Math.abs(before.total - before.cloud + before.saved * c.months - before.cost) < 1e-6);
+    invoice(2500);
+    const calc = () => compareCosts(d.j, c, price(23), false, 23, 1024);
+    assert.ok(Math.abs(calc().avoided * fx - 2500 * 15227 / 97290) < 1e-6);
+    speed42.set(before.meter.id, 120);
+    assert.equal(calc().local, 77832);
+    assert.ok(Math.abs(calc().overflow * fx - 500) < 1e-6);
+    assert.ok(Math.abs(calc().back - 36000 / 1900) < 1e-6);
+    speed42.set(before.meter.id, 0);
+    assert.equal(calc().back, Infinity);
   });
 
   test(lang + " provider selection overrides one model and restores prior pricing", () => {
@@ -229,7 +209,7 @@ for (const lang of ["zh", "en"]) {
       { ...base, id: 2, vendor: "B", p: [2, 8, 0] }]);
     activeVendor.set(5, 1);
     const a = price(5).cloud;
-    assert.ok(Math.abs(a * scale - 7560 * (67892 * 0.143 + 528 * 4) / 1e6) < 1e-6);
+    assert.ok(Math.abs(a * scale - 7560 * (67892 * 0.3 + 528 * 4) / 1e6) < 1e-6);
     activeVendor.set(5, 2);
     assert.equal(price(5).cloud, a * 2);
     assert.equal(price(6).cloud, other);
@@ -237,21 +217,25 @@ for (const lang of ["zh", "en"]) {
     assert.equal(price(5).cloud, manual);
   });
 
-  test(lang + " customer rates follow the model, currency, cache and break-even formulas", () => {
-    const { price, fastRow, economy, c, s, quoted, customerRates } = calculator(lang);
+  test(lang + " customer rates respect currency, missing cache price and local thresholds", () => {
+    const { price, fastRow, c, s, quoted, customerRates, speed42, goal45, demand45 } = calculator(lang);
     const prior = price(5).cloud;
     const rate = lang === "en" ? c.fx : 1;
     customerRates.set(7, { custom: true, p: [2, 10, null], currency: "CNY" });
     quoted[s.device] = [20000, 130].map(value => ({ value, unit: "CNY" }));
     assert.equal(price(5).cloud, prior);
     assert.ok(Math.abs(price(7).cloud * rate - 3500) < 1e-7);
-    assert.ok(economy(7).block);
+    const pending = fastRow(7).e;
+    assert.equal(pending.delta, undefined);
+    assert.equal(pending.known, false);
+    speed42.set(pending.meter.id, 200);
     const e = fastRow(7).e;
     assert.ok(Math.abs(e.delta * rate - 76120) < 0.04);
     assert.equal(Math.ceil(e.back * 10) / 10, 7.5);
-    c.hits = 100;
-    assert.ok(Math.abs(price(7).cloud * rate - 3500) < 1e-7);
+    assert.ok(goal45(e.threshold) >= e.minLocal);
+    assert.ok(goal45(e.threshold - 1) < e.minLocal);
+    assert.equal(demand45(e.minLocal), e.threshold);
     customerRates.get(7).p[2] = 0;
-    assert.ok(Math.abs(price(7).cloud * rate - 1500) < 1e-7);
+    assert.ok(Math.abs(price(7).cloud * rate - 2100) < 1e-7);
   });
 }

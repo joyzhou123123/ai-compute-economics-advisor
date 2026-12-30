@@ -1,501 +1,685 @@
 {
   "sources": {
+    "deepseek": {
+      "title": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "interval": 3600,
+      "checked": 1798538679.338718,
+      "error": false,
+      "last": "2026-12-29 18:04:39",
+      "rows": [
+        {
+          "id": "deepseek-flash-offpeak",
+          "name": "DeepSeek V4.1 Flash",
+          "wp": 24,
+          "brand": "DeepSeek",
+          "code": "deepseek-flash",
+          "p": [
+            1,
+            4,
+            0.02
+          ],
+          "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "空闲时段 · V4.1 Flash 1214",
+          "tagEn": "Off-peak · V4.1 Flash 1214",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "北京时间周一至周五 9:00–12:00、14:00–18:00 为高峰，中国法定节假日除外。所选单价应用于整月。跨时段可在完整测算填写客户月账单。",
+          "noteEn": "Peak hours are 09:00–12:00 and 14:00–18:00 Beijing time on weekdays excluding Chinese public holidays. The selected rate applies to all calls. Use the monthly bill for a mixed schedule.",
+          "slot": "offpeak"
+        },
+        {
+          "id": "deepseek-flash-peak",
+          "name": "DeepSeek V4.1 Flash",
+          "wp": 24,
+          "brand": "DeepSeek",
+          "code": "deepseek-flash",
+          "p": [
+            2,
+            8,
+            0.04
+          ],
+          "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "高峰时段 · V4.1 Flash 1214",
+          "tagEn": "Peak · V4.1 Flash 1214",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "北京时间周一至周五 9:00–12:00、14:00–18:00 为高峰，中国法定节假日除外。所选单价应用于整月。跨时段可在完整测算填写客户月账单。",
+          "noteEn": "Peak hours are 09:00–12:00 and 14:00–18:00 Beijing time on weekdays excluding Chinese public holidays. The selected rate applies to all calls. Use the monthly bill for a mixed schedule.",
+          "slot": "peak"
+        }
+      ]
+    },
+    "google": {
+      "title": "Google Cloud",
+      "url": "https://cloud.google.com/model-garden/pricing",
+      "interval": 3600,
+      "checked": 1798536724.5418966,
+      "error": false,
+      "last": "2026-12-29 17:32:04",
+      "rows": [
+        {
+          "id": "googlegemma-4-26b-a4b-it",
+          "name": "Gemma 4 26B",
+          "wp": 15,
+          "brand": "Google Cloud",
+          "code": "gemma-4-26b-a4b-it",
+          "p": [
+            0.15,
+            0.6,
+            0.015
+          ],
+          "url": "https://cloud.google.com/model-garden/pricing",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "Gemma 4 26B · 在线推理",
+          "tagEn": "Gemma 4 26B · Online inference",
+          "cap": 262144,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        }
+      ]
+    },
     "ali": {
       "title": "阿里云百炼",
       "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "interval": 3600,
-      "checked": 1798452000.1531446,
+      "checked": 1798538679.6435087,
       "error": false,
+      "last": "2026-12-29 18:04:39",
       "rows": [
-        {
-          "id": "aliqwen3.8-27b",
-          "name": "Qwen3.8 27B",
-          "brand": "阿里云",
-          "p": [
-            3.0,
-            12.0,
-            0.6
-          ],
-          "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
-          "wp": 6,
-          "candidate": false,
-          "code": "qwen3.8-27b",
-          "tag": "北京 · 输入 ≤ 1M",
-          "maxIn": 1048576,
-          "note": "华北 2（北京）在线推理，未扣免费额度与批量折扣。隐式缓存按普通输入的 20% 计。"
-        },
-        {
-          "id": "aliqwen3.6-35b-a3b",
-          "name": "Qwen3.6 35B A3B",
-          "brand": "阿里云",
-          "p": [
-            1.8,
-            10.8
-          ],
-          "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
-          "wp": 5,
-          "candidate": false,
-          "code": "qwen3.6-35b-a3b",
-          "tag": "北京 · 输入 ≤ 256K",
-          "maxIn": 262144,
-          "note": "华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"
-        },
         {
           "id": "aliqwen3.5-122b-a10b",
           "name": "Qwen3.5 122B-A10B",
-          "brand": "阿里云",
+          "wp": 4,
+          "brand": "阿里云百炼",
+          "code": "qwen3.5-122b-a10b",
           "p": [
             0.8,
             6.4
           ],
           "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
-          "wp": 4,
           "candidate": false,
-          "code": "qwen3.5-122b-a10b",
+          "currency": "CNY",
           "tag": "北京 · 输入 ≤ 128K",
-          "maxIn": 131072,
-          "note": "华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"
+          "tagEn": "Beijing · Input ≤ 128K",
+          "cap": null,
+          "maxIn": 256000,
+          "note": "",
+          "noteEn": "",
+          "tier": {
+            "above": 128000,
+            "p": [
+              2,
+              16
+            ],
+            "tag": "北京 · 128K < 输入 ≤ 256K",
+            "tagEn": "Beijing · 128K < input ≤ 256K"
+          }
         },
         {
-          "id": "alizhipu/glm-5.3-flash",
-          "name": "GLM-5.3 Flash",
-          "brand": "智谱",
+          "id": "aliqwen3.6-35b-a3b",
+          "name": "Qwen3.6 35B A3B",
+          "wp": 5,
+          "brand": "阿里云百炼",
+          "code": "qwen3.6-35b-a3b",
           "p": [
-            0.8,
-            2.8
+            1.8,
+            10.8
           ],
-          "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
-          "wp": 14,
+          "url": "https://help.aliyun.com/zh/model-studio/qwen3-6-35b-a3b",
           "candidate": false,
-          "code": "ZHIPU/GLM-5.3-Flash",
-          "tag": "北京 · 在线推理",
-          "maxIn": null,
-          "note": "华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"
+          "currency": "CNY",
+          "tag": "北京 · 输入 ≤ 256K",
+          "tagEn": "Beijing · Input ≤ 256K",
+          "cap": null,
+          "maxIn": 256000,
+          "note": "北京区按普通输入价计费。",
+          "noteEn": "Beijing standard input price."
+        },
+        {
+          "id": "aliqwen3.8-27b",
+          "name": "Qwen3.8 27B",
+          "wp": 6,
+          "brand": "阿里云百炼",
+          "code": "qwen3.8-27b",
+          "p": [
+            3,
+            12,
+            0.6
+          ],
+          "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-27b",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "北京 · 输入 ≤ 1M",
+          "tagEn": "Beijing · Input ≤ 1M",
+          "cap": null,
+          "maxIn": 1000000,
+          "note": "北京区按普通输入、命中输入与输出分别计价。",
+          "noteEn": "Beijing input, cached read and output rates."
         },
         {
           "id": "aliqwen3.8-flash",
-          "name": "Qwen3.8 Flash",
-          "brand": "阿里云",
+          "name": "Qwen3.8-Flash-Next 125B",
+          "wp": 7,
+          "brand": "阿里云百炼",
+          "code": "qwen3.8-flash",
           "p": [
             0.8,
-            2.7
+            2.7,
+            0.1
           ],
-          "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
-          "wp": 7,
-          "candidate": true,
-          "code": "qwen3.8-flash",
-          "tag": "北京 · 输入 ≤ 1M",
-          "maxIn": 1048576,
-          "note": "华北 2（北京）在线推理，未扣免费额度与批量折扣。未采用缓存折扣。"
+          "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "北京 · Flash-Next 对应的官方服务版",
+          "tagEn": "Beijing · Official hosted counterpart of Flash-Next",
+          "cap": null,
+          "maxIn": 1000000,
+          "note": "北京区按普通输入、命中输入与输出分别计价。",
+          "noteEn": "Beijing input, cached read and output rates."
+        },
+        {
+          "id": "aliqwen4-35b-a3b",
+          "name": "Qwen4-35B-A3B",
+          "wp": 23,
+          "brand": "阿里云百炼",
+          "code": "qwen4-35b-a3b",
+          "p": [
+            0.4,
+            2.4,
+            0.02
+          ],
+          "url": "https://help.aliyun.com/zh/model-studio/qwen4-35b-a3b",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "北京 · 输入 ≤ 1,000,000 Token",
+          "tagEn": "Beijing · Up to 1,000,000 input tokens",
+          "cap": null,
+          "maxIn": 1000000,
+          "note": "北京区按普通输入、命中输入与输出分别计价。",
+          "noteEn": "Beijing input, cached read and output rates."
         }
-      ],
-      "last": "2026-12-28 18:00:00"
+      ]
+    },
+    "glm": {
+      "title": "智谱开放平台",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "interval": 3600,
+      "checked": 1798536066.7039206,
+      "error": false,
+      "last": "2026-12-29 17:21:06",
+      "rows": [
+        {
+          "id": "glmglm-4.7-flash",
+          "name": "GLM-4.7-Flash 30B-A3B",
+          "wp": 13,
+          "brand": "智谱开放平台",
+          "code": "glm-4.7-flash",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "官方免费 · 受平台限流约束",
+          "tagEn": "Free · Rate limits apply",
+          "cap": 200000,
+          "maxIn": null,
+          "note": "智谱公开免费档。高并发请按客户实际账单或协议核算。",
+          "noteEn": "Free tier. Check contracted rates for higher throughput."
+        },
+        {
+          "id": "glmglm-5.3-flash",
+          "name": "GLM-5.3 Flash",
+          "wp": 14,
+          "brand": "智谱开放平台",
+          "code": "glm-5.3-flash",
+          "p": [
+            0.8,
+            2.8,
+            0.23
+          ],
+          "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "文本 · 在线推理",
+          "tagEn": "Text · Online inference",
+          "cap": 1000000,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        }
+      ]
+    },
+    "hy": {
+      "title": "腾讯混元",
+      "url": "https://developer.cloud.tencent.com/techpedia/2753/22714",
+      "interval": 3600,
+      "checked": 1798536111.444817,
+      "error": false,
+      "last": "2026-12-29 17:21:51",
+      "rows": [
+        {
+          "id": "hyhy4-flash",
+          "name": "Hy4-Flash-224B",
+          "wp": 18,
+          "brand": "腾讯混元",
+          "code": "hy4-flash",
+          "p": [
+            0.5,
+            2,
+            0.02
+          ],
+          "url": "https://developer.cloud.tencent.com/techpedia/2753/22714",
+          "candidate": false,
+          "currency": "CNY",
+          "tag": "混元 Hy4 Flash · 文本",
+          "tagEn": "Hunyuan Hy4 Flash · Text",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "按 Hy4 Flash 服务名匹配。模型库标注 224B，权重版本请另行校验。",
+          "noteEn": "Matched by the Hy4 Flash service name. Check the exact checkpoint for the 224B catalog entry."
+        }
+      ]
+    },
+    "tinker": {
+      "title": "Thinking Machines · Tinker",
+      "url": "https://thinkingmachines.ai/tinker/pricing/",
+      "interval": 3600,
+      "checked": 1798536111.3194835,
+      "error": false,
+      "last": "2026-12-29 17:21:51",
+      "rows": [
+        {
+          "id": "tinkerthinkingmachines/Inkling-2-Mini:peft:262144:serving",
+          "name": "Inkling 26B",
+          "wp": 19,
+          "brand": "Thinking Machines · Tinker",
+          "code": "thinkingmachines/Inkling-2-Mini:peft:262144:serving",
+          "p": [
+            0.15,
+            0.5,
+            0.015
+          ],
+          "url": "https://thinkingmachines.ai/tinker/pricing/",
+          "candidate": true,
+          "currency": "USD",
+          "tag": "待确认 Inkling 2 Mini · 256K",
+          "tagEn": "Verify Inkling 2 Mini · 256K",
+          "cap": 262144,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        },
+        {
+          "id": "tinkerthinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4",
+          "name": "Inkling-276B",
+          "wp": 20,
+          "brand": "Thinking Machines · Tinker",
+          "code": "thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4",
+          "p": [
+            0.3,
+            1.2,
+            0.06
+          ],
+          "url": "https://thinkingmachines.ai/tinker/pricing/",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "Inkling-Small · NVFP4 · 256K",
+          "tagEn": "Inkling-Small · NVFP4 · 256K",
+          "cap": 262144,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        }
+      ]
+    },
+    "ltx": {
+      "title": "LTX",
+      "url": "https://docs.ltx.io/pricing/",
+      "interval": 3600,
+      "checked": 1798536112.6511588,
+      "error": false,
+      "last": "2026-12-29 17:21:52",
+      "rows": [
+        {
+          "id": "ltxltx-2-5-pro",
+          "name": "LTX-2.5",
+          "wp": 16,
+          "brand": "LTX",
+          "code": "ltx-2-5-pro",
+          "p": [
+            0.12
+          ],
+          "url": "https://docs.ltx.io/pricing/",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "文生视频 · Pro 720p",
+          "tagEn": "Text to video · Pro 720p",
+          "cap": null,
+          "maxIn": null,
+          "note": "",
+          "noteEn": "",
+          "unit": "秒"
+        }
+      ]
+    },
+    "minimax": {
+      "title": "MiniMax",
+      "url": "https://platform.minimax.io/docs/guides/pricing-paygo",
+      "interval": 3600,
+      "checked": 1798536112.1826582,
+      "error": false,
+      "last": "2026-12-29 17:21:52",
+      "rows": [
+        {
+          "id": "minimaxMiniMax-H3",
+          "name": "MiniMax H3 33B",
+          "wp": 21,
+          "brand": "MiniMax",
+          "code": "MiniMax-H3",
+          "p": [
+            0.13
+          ],
+          "url": "https://platform.minimax.io/docs/guides/pricing-paygo",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "文生视频 · 2K",
+          "tagEn": "Text to video · 2K",
+          "cap": null,
+          "maxIn": null,
+          "note": "",
+          "noteEn": "",
+          "unit": "秒"
+        }
+      ]
     },
     "or": {
       "title": "OpenRouter",
       "url": "https://openrouter.ai/api/v1/models",
       "interval": 3600,
-      "checked": 1798452001.0988314,
+      "checked": 1798538681.0187953,
       "error": false,
+      "last": "2026-12-29 18:04:41",
       "rows": [
         {
+          "id": "orqwen/qwen4-35b-a3b",
+          "name": "Qwen4-35B-A3B",
+          "wp": 23,
+          "brand": "OpenRouter",
+          "code": "qwen/qwen4-35b-a3b",
+          "p": [
+            0.02,
+            0.15
+          ],
+          "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        },
+        {
+          "id": "ordeepseek/deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash",
+          "wp": 24,
+          "brand": "OpenRouter",
+          "code": "deepseek/deepseek-v4.1-flash-1214",
+          "p": [
+            0.015,
+            0.06,
+            0.0003
+          ],
+          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        },
+        {
           "id": "orqwen/qwen3-30b-a3b",
-          "name": "Qwen3 30B A3B",
-          "brand": "阿里云",
+          "name": "Qwen3 30B MoE (FP16)",
+          "wp": 3,
+          "brand": "OpenRouter",
+          "code": "qwen/qwen3-30b-a3b",
           "p": [
             0.12,
             0.5
           ],
           "url": "https://openrouter.ai/qwen/qwen3-30b-a3b",
-          "wp": 3,
-          "candidate": true,
+          "candidate": false,
           "currency": "USD",
-          "code": "qwen/qwen3-30b-a3b",
+          "tag": "30B-A3B 首版 · 服务精度另核",
+          "tagEn": "Original 30B-A3B · Verify precision",
           "cap": 40960,
           "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3-30B-A3B"
+          "note": "",
+          "noteEn": ""
         },
         {
-          "id": "orqwen/qwen3.8-flash",
-          "name": "Qwen3.8 Flash Next",
-          "brand": "阿里云",
+          "id": "orqwen/qwen3.5-122b-a10b",
+          "name": "Qwen3.5 122B-A10B",
+          "wp": 4,
+          "brand": "OpenRouter",
+          "code": "qwen/qwen3.5-122b-a10b",
           "p": [
-            0.15,
-            0.47,
-            0.016
+            0.26,
+            2.08
           ],
-          "url": "https://openrouter.ai/qwen/qwen3.8-flash",
-          "wp": 7,
-          "candidate": true,
-          "currency": "USD",
-          "code": "qwen/qwen3.8-flash",
-          "cap": 1000000,
-          "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。"
-        },
-        {
-          "id": "orz-ai/glm-4.7-flash",
-          "name": "GLM-4.7-Flash",
-          "brand": "智谱",
-          "p": [
-            0.0605,
-            0.4
-          ],
-          "url": "https://openrouter.ai/z-ai/glm-4.7-flash",
-          "wp": 13,
+          "url": "https://openrouter.ai/qwen/qwen3.5-122b-a10b",
           "candidate": false,
           "currency": "USD",
-          "code": "z-ai/glm-4.7-flash",
-          "cap": 131072,
-          "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 zai-org/GLM-4.7-Flash"
-        },
-        {
-          "id": "orgoogle/gemma-4-26b-a4b-it",
-          "name": "Gemma 4 26B A4B IT",
-          "brand": "Google",
-          "p": [
-            0.075,
-            0.225,
-            0.0375
-          ],
-          "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
-          "wp": 15,
-          "candidate": true,
-          "currency": "USD",
-          "code": "google/gemma-4-26b-a4b-it",
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
           "cap": 262144,
           "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 google/gemma-4-26B-A4B-it"
-        },
-        {
-          "id": "orthinkingmachines/inkling-2-mini",
-          "name": "Inkling 2 Mini",
-          "brand": "Thinking Machines",
-          "p": [
-            0.02475,
-            0.099,
-            0.01176
-          ],
-          "url": "https://openrouter.ai/thinkingmachines/inkling-2-mini",
-          "wp": 19,
-          "candidate": true,
-          "currency": "USD",
-          "code": "thinkingmachines/inkling-2-mini",
-          "cap": 1048576,
-          "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 thinkingmachines/Inkling-2-Mini"
-        },
-        {
-          "id": "ordeepseek/deepseek-v4-flash",
-          "name": "DeepSeek V4 Flash",
-          "brand": "DeepSeek",
-          "p": [
-            0.09,
-            0.18,
-            0.018
-          ],
-          "url": "https://openrouter.ai/deepseek/deepseek-v4-flash",
-          "wp": 12,
-          "candidate": true,
-          "currency": "USD",
-          "code": "deepseek/deepseek-v4-flash",
-          "cap": 1048576,
-          "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 deepseek-ai/DeepSeek-V4-Flash"
-        },
-        {
-          "id": "ortencent/hy4-flash",
-          "name": "Hy4 Flash",
-          "brand": "腾讯",
-          "p": [
-            0.035,
-            0.1405,
-            0.0015
-          ],
-          "url": "https://openrouter.ai/tencent/hy4-flash",
-          "wp": 18,
-          "candidate": false,
-          "currency": "USD",
-          "code": "tencent/hy4-flash",
-          "cap": 1048576,
-          "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 tencent/Hy4-flash"
-        },
-        {
-          "id": "orqwen/qwen3.8-27b",
-          "name": "Qwen3.8 27B",
-          "brand": "阿里云",
-          "p": [
-            0.06,
-            1.96,
-            0.059
-          ],
-          "url": "https://openrouter.ai/qwen/qwen3.8-27b",
-          "wp": 6,
-          "candidate": false,
-          "currency": "USD",
-          "code": "qwen/qwen3.8-27b",
-          "cap": 1024000,
-          "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.8-27B"
+          "note": "",
+          "noteEn": ""
         },
         {
           "id": "orqwen/qwen3.6-35b-a3b",
           "name": "Qwen3.6 35B A3B",
-          "brand": "阿里云",
+          "wp": 5,
+          "brand": "OpenRouter",
+          "code": "qwen/qwen3.6-35b-a3b",
           "p": [
             0.12,
             0.9,
             0.108
           ],
           "url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b",
-          "wp": 5,
           "candidate": false,
           "currency": "USD",
-          "code": "qwen/qwen3.6-35b-a3b",
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
           "cap": 262144,
           "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.6-35B-A3B"
+          "note": "",
+          "noteEn": ""
         },
         {
-          "id": "orqwen/qwen3.5-122b-a10b",
-          "name": "Qwen3.5 122B-A10B",
-          "brand": "阿里云",
+          "id": "orqwen/qwen3.8-27b",
+          "name": "Qwen3.8 27B",
+          "wp": 6,
+          "brand": "OpenRouter",
+          "code": "qwen/qwen3.8-27b",
           "p": [
-            0.26,
-            2.08
+            0.06,
+            1.96,
+            0.059
           ],
-          "url": "https://openrouter.ai/qwen/qwen3.5-122b-a10b",
-          "wp": 4,
+          "url": "https://openrouter.ai/qwen/qwen3.8-27b",
           "candidate": false,
           "currency": "USD",
-          "code": "qwen/qwen3.5-122b-a10b",
-          "cap": 262144,
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
+          "cap": 1024000,
           "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 Qwen/Qwen3.5-122B-A10B"
+          "note": "",
+          "noteEn": ""
+        },
+        {
+          "id": "orqwen/qwen3.8-flash",
+          "name": "Qwen3.8-Flash-Next 125B",
+          "wp": 7,
+          "brand": "OpenRouter",
+          "code": "qwen/qwen3.8-flash",
+          "p": [
+            0.15,
+            0.47,
+            0.016
+          ],
+          "url": "https://openrouter.ai/qwen/qwen3.8-flash",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "Flash-Next 对应的线上版本",
+          "tagEn": "Hosted counterpart of Flash-Next",
+          "cap": 1000000,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        },
+        {
+          "id": "ordeepseek/deepseek-v4-flash",
+          "name": "DeepSeek DS 284B MoE",
+          "wp": 12,
+          "brand": "OpenRouter",
+          "code": "deepseek/deepseek-v4-flash",
+          "p": [
+            0.09,
+            0.18,
+            0.018
+          ],
+          "url": "https://openrouter.ai/deepseek/deepseek-v4-flash",
+          "candidate": true,
+          "currency": "USD",
+          "tag": "待确认 V4 Flash 版本",
+          "tagEn": "Verify V4 Flash version",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        },
+        {
+          "id": "orz-ai/glm-4.7-flash",
+          "name": "GLM-4.7-Flash 30B-A3B",
+          "wp": 13,
+          "brand": "OpenRouter",
+          "code": "z-ai/glm-4.7-flash",
+          "p": [
+            0.0605,
+            0.4
+          ],
+          "url": "https://openrouter.ai/z-ai/glm-4.7-flash",
+          "candidate": false,
+          "currency": "USD",
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
+          "cap": 131072,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
         },
         {
           "id": "orz-ai/glm-5.3-flash",
           "name": "GLM-5.3 Flash",
-          "brand": "智谱",
+          "wp": 14,
+          "brand": "OpenRouter",
+          "code": "z-ai/glm-5.3-flash",
           "p": [
             0.075,
             0.25,
             0.015
           ],
           "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
-          "wp": 14,
           "candidate": false,
           "currency": "USD",
-          "code": "z-ai/glm-5.3-flash",
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
           "cap": 1048576,
           "maxIn": null,
-          "tag": "聚合平台 · 美元",
-          "note": "平台目录起价，实际路由和服务商可能改变账单。未计缓存写入、存储、工具及多模态附加费。权重标识 zai-org/GLM-5.3-Flash"
-        }
-      ],
-      "last": "2026-12-28 18:00:01"
-    },
-    "q14": {
-      "title": "AI Model Directory",
-      "url": "https://www.modeldirectory.dev/models/qwen2-5-14b-instruct",
-      "interval": 3600,
-      "checked": 1798428856.5157619,
-      "error": false,
-      "rows": [
+          "note": "",
+          "noteEn": ""
+        },
         {
-          "id": "q14",
-          "name": "Qwen2.5-14B-Instruct",
-          "brand": "阿里云",
+          "id": "orgoogle/gemma-4-26b-a4b-it",
+          "name": "Gemma 4 26B",
+          "wp": 15,
+          "brand": "OpenRouter",
+          "code": "google/gemma-4-26b-a4b-it",
           "p": [
-            0.8,
-            0.8
+            0.075,
+            0.225,
+            0.0375
           ],
-          "url": "https://www.modeldirectory.dev/models/qwen2-5-14b-instruct",
-          "wp": 1,
+          "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
           "candidate": false,
-          "unit": "Token",
           "currency": "USD",
-          "tag": "Together AI",
-          "code": "Qwen2.5-14B-Instruct",
-          "note": "仅供预算参考，请向上游确认可用性和账单。"
-        }
-      ],
-      "last": "2026-12-28 11:34:17"
-    },
-    "d14": {
-      "title": "LLM Cost · Nscale",
-      "url": "https://llmcost.app/models/deepseek-r1-distill-qwen-14b",
-      "interval": 3600,
-      "checked": 1798428856.517148,
-      "error": false,
-      "rows": [
-        {
-          "id": "d14",
-          "name": "DeepSeek-R1-Distill-Qwen-14B",
-          "brand": "DeepSeek",
-          "p": [
-            0.07,
-            0.07
-          ],
-          "url": "https://llmcost.app/models/deepseek-r1-distill-qwen-14b",
-          "wp": 10,
-          "candidate": false,
-          "unit": "Token",
-          "currency": "USD",
-          "tag": "Nscale",
-          "code": "DeepSeek-R1-Distill-Qwen-14B",
-          "note": "页面标注 Nov 4, 2026。仅供预算参考，请向上游确认可用性和账单。"
-        }
-      ],
-      "last": "2026-12-28 11:34:18"
-    },
-    "d70": {
-      "title": "LLM Cost · DeepInfra",
-      "url": "https://llmcost.app/models/deepseek-r1-distill-llama-70b",
-      "interval": 3600,
-      "checked": 1798428856.519522,
-      "error": false,
-      "rows": [
-        {
-          "id": "d70",
-          "name": "DeepSeek-R1-Distill-Llama-70B",
-          "brand": "DeepSeek",
-          "p": [
-            0.2,
-            0.6
-          ],
-          "url": "https://llmcost.app/models/deepseek-r1-distill-llama-70b",
-          "wp": 11,
-          "candidate": false,
-          "unit": "Token",
-          "currency": "USD",
-          "tag": "DeepInfra",
-          "code": "DeepSeek-R1-Distill-Llama-70B",
-          "note": "页面标注 Nov 4, 2026。仅供预算参考，请向上游确认可用性和账单。"
-        }
-      ],
-      "last": "2026-12-28 11:34:20"
-    },
-    "q32": {
-      "title": "LLM Cost · Nebius",
-      "url": "https://llmcost.app/models/qwen2-5-32b",
-      "interval": 3600,
-      "checked": 1798428856.6157792,
-      "error": false,
-      "rows": [
-        {
-          "id": "q32",
-          "name": "Qwen2.5-32B",
-          "brand": "阿里云",
-          "p": [
-            0.06,
-            0.2
-          ],
-          "url": "https://llmcost.app/models/qwen2-5-32b",
-          "wp": 2,
-          "candidate": true,
-          "unit": "Token",
-          "currency": "USD",
-          "tag": "Nebius",
-          "code": "Qwen2.5-32B",
-          "note": "页面标注 Apr 7, 2026。仅供预算参考，请向上游确认可用性和账单。"
-        }
-      ],
-      "last": "2026-12-28 11:34:18"
-    },
-    "orn": {
-      "title": "Models.dev · RunInfra",
-      "url": "https://models.dev/models/deepreinforce/ornith-1.5-35b-a3b/",
-      "interval": 3600,
-      "checked": 1798450290.031401,
-      "error": false,
-      "rows": [
-        {
-          "id": "orn",
-          "name": "Ornith 1.5 35B A3B",
-          "brand": "Ornith",
-          "p": [
-            0.1,
-            0.4,
-            0.01
-          ],
-          "url": "https://models.dev/models/deepreinforce/ornith-1.5-35b-a3b/",
-          "wp": 22,
-          "code": "ornith-ai/Ornith-1.5-35B-A3B",
-          "unit": "Token",
-          "currency": "USD",
-          "tag": "RunInfra · 2026-08-23",
-          "referenceOnly": true,
-          "candidate": true,
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
           "cap": 262144,
-          "note": "第三方收录的历史价格，服务可用性和当前价格需向供应商确认。"
-        }
-      ],
-      "last": "2026-12-28 17:31:30"
-    },
-    "ltx": {
-      "title": "LTX 官网",
-      "url": "https://ltx.io/studio/platform/text-to-video-ai",
-      "interval": 3600,
-      "checked": 1798428857.569835,
-      "error": false,
-      "rows": [
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        },
         {
-          "id": "ltx",
-          "name": "LTX-2.5 Pro",
-          "brand": "Lightricks",
+          "id": "ortencent/hy4-flash",
+          "name": "Hy4-Flash-224B",
+          "wp": 18,
+          "brand": "OpenRouter",
+          "code": "tencent/hy4-flash",
           "p": [
-            0.12
+            0.035,
+            0.1405,
+            0.0015
           ],
-          "url": "https://ltx.io/studio/platform/text-to-video-ai",
-          "wp": 16,
-          "candidate": true,
-          "unit": "秒",
+          "url": "https://openrouter.ai/tencent/hy4-flash",
+          "candidate": false,
           "currency": "USD",
-          "tag": "文生视频 · 720p",
-          "code": "LTX-2.5 Pro",
-          "note": "按指定规格的成片秒数计费，未计其他素材和生成失败的费用。"
-        }
-      ],
-      "last": "2026-12-28 11:34:18"
-    },
-    "fal": {
-      "title": "fal",
-      "url": "https://fal.ai/models/minimax/h3/text-to-video",
-      "interval": 3600,
-      "checked": 1798428857.653476,
-      "error": false,
-      "rows": [
+          "tag": "公开 API 单价",
+          "tagEn": "Public API rate",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
+        },
         {
-          "id": "fal",
-          "name": "MiniMax H3",
-          "brand": "MiniMax",
+          "id": "orthinkingmachines/inkling-2-mini",
+          "name": "Inkling 26B",
+          "wp": 19,
+          "brand": "OpenRouter",
+          "code": "thinkingmachines/inkling-2-mini",
           "p": [
-            0.13
+            0.02475,
+            0.099,
+            0.01176
           ],
-          "url": "https://fal.ai/models/minimax/h3/text-to-video",
-          "wp": 21,
+          "url": "https://openrouter.ai/thinkingmachines/inkling-2-mini",
           "candidate": true,
-          "unit": "秒",
           "currency": "USD",
-          "tag": "文生视频 · 2K",
-          "code": "MiniMax H3",
-          "note": "按指定规格的成片秒数计费，未计其他素材和生成失败的费用。"
+          "tag": "待确认 Inkling 2 Mini",
+          "tagEn": "Verify Inkling 2 Mini",
+          "cap": 1048576,
+          "maxIn": null,
+          "note": "",
+          "noteEn": ""
         }
-      ],
-      "last": "2026-12-28 11:34:19"
+      ]
     }
   },
   "events": [],
